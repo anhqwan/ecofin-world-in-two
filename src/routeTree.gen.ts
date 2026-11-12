@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as MarketsRouteImport } from './routes/markets'
+import { Route as SavedRouteImport } from './routes/saved'
+import { Route as ArticleSlugRouteImport } from './routes/article.$slug'
+import { Route as KnowledgeIndexRouteImport } from './routes/knowledge.index'
+import { Route as KnowledgeSlugRouteImport } from './routes/knowledge.$slug'
+import { Route as NewsCategoryRouteImport } from './routes/news.$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketsRoute = MarketsRouteImport.update({
+  id: '/markets',
+  path: '/markets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticleSlugRoute = ArticleSlugRouteImport.update({
+  id: '/article/$slug',
+  path: '/article/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeIndexRoute = KnowledgeIndexRouteImport.update({
+  id: '/knowledge/',
+  path: '/knowledge/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeSlugRoute = KnowledgeSlugRouteImport.update({
+  id: '/knowledge/$slug',
+  path: '/knowledge/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsCategoryRoute = NewsCategoryRouteImport.update({
+  id: '/news/$category',
+  path: '/news/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/markets': typeof MarketsRoute
+  '/saved': typeof SavedRoute
+  '/article/$slug': typeof ArticleSlugRoute
+  '/knowledge/$slug': typeof KnowledgeSlugRoute
+  '/news/$category': typeof NewsCategoryRoute
+  '/knowledge/': typeof KnowledgeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/markets': typeof MarketsRoute
+  '/saved': typeof SavedRoute
+  '/article/$slug': typeof ArticleSlugRoute
+  '/knowledge/$slug': typeof KnowledgeSlugRoute
+  '/news/$category': typeof NewsCategoryRoute
+  '/knowledge': typeof KnowledgeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRoute
+  '/markets': typeof MarketsRoute
+  '/saved': typeof SavedRoute
+  '/article/$slug': typeof ArticleSlugRoute
+  '/knowledge/$slug': typeof KnowledgeSlugRoute
+  '/news/$category': typeof NewsCategoryRoute
+  '/knowledge/': typeof KnowledgeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/assistant'
+    | '/markets'
+    | '/saved'
+    | '/article/$slug'
+    | '/knowledge/$slug'
+    | '/news/$category'
+    | '/knowledge/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/assistant'
+    | '/markets'
+    | '/saved'
+    | '/article/$slug'
+    | '/knowledge/$slug'
+    | '/news/$category'
+    | '/knowledge'
+  id:
+    | '__root__'
+    | '/'
+    | '/assistant'
+    | '/markets'
+    | '/saved'
+    | '/article/$slug'
+    | '/knowledge/$slug'
+    | '/news/$category'
+    | '/knowledge/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssistantRoute: typeof AssistantRoute
+  MarketsRoute: typeof MarketsRoute
+  SavedRoute: typeof SavedRoute
+  ArticleSlugRoute: typeof ArticleSlugRoute
+  KnowledgeSlugRoute: typeof KnowledgeSlugRoute
+  NewsCategoryRoute: typeof NewsCategoryRoute
+  KnowledgeIndexRoute: typeof KnowledgeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/markets': {
+      id: '/markets'
+      path: '/markets'
+      fullPath: '/markets'
+      preLoaderRoute: typeof MarketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/article/$slug': {
+      id: '/article/$slug'
+      path: '/article/$slug'
+      fullPath: '/article/$slug'
+      preLoaderRoute: typeof ArticleSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge/': {
+      id: '/knowledge/'
+      path: '/knowledge'
+      fullPath: '/knowledge/'
+      preLoaderRoute: typeof KnowledgeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge/$slug': {
+      id: '/knowledge/$slug'
+      path: '/knowledge/$slug'
+      fullPath: '/knowledge/$slug'
+      preLoaderRoute: typeof KnowledgeSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$category': {
+      id: '/news/$category'
+      path: '/news/$category'
+      fullPath: '/news/$category'
+      preLoaderRoute: typeof NewsCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssistantRoute: AssistantRoute,
+  MarketsRoute: MarketsRoute,
+  SavedRoute: SavedRoute,
+  ArticleSlugRoute: ArticleSlugRoute,
+  KnowledgeSlugRoute: KnowledgeSlugRoute,
+  NewsCategoryRoute: NewsCategoryRoute,
+  KnowledgeIndexRoute: KnowledgeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
