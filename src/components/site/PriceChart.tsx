@@ -4,7 +4,7 @@ import { fmtNum } from "@/lib/format";
 
 export function PriceChart({ asset, range, onRange, height = 280 }: { asset: Asset; range: RangeKey; onRange?: (r: RangeKey) => void; height?: number }) {
   const data = getSeries(asset, range);
-  const up = data[data.length - 1].value >= data[0].value;
+  const up = (data[data.length - 1]?.value ?? 0) >= (data[0]?.value ?? 0);
   const color = up ? "var(--positive)" : "var(--negative)";
   return (
     <div>

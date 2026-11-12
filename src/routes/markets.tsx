@@ -8,7 +8,7 @@ import { fmtNum } from "@/lib/format";
 import { useList } from "@/lib/store";
 
 export const Route = createFileRoute("/markets")({
-  validateSearch: (s: Record<string, unknown>): { a?: string } => (typeof s.a === "string" ? { a: s.a } : {}),
+  validateSearch: (s: Record<string, unknown>): { a?: string } => (typeof s["a"] === "string" ? { a: s["a"] as string } : {}),
   head: () => ({ meta: [
     { title: "Thị trường — Chỉ số, hàng hóa, ngoại hối | Economy AI" },
     { name: "description", content: "Theo dõi VN-Index, S&P 500, vàng, dầu, tỷ giá, trái phiếu và Bitcoin với biểu đồ lịch sử (dữ liệu mẫu)." },

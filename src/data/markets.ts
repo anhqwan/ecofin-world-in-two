@@ -41,7 +41,7 @@ export function getSeries(a: Asset, range: RangeKey) {
   let seed = [...(a.id + range)].reduce((s, c) => s * 31 + c.charCodeAt(0), 7) % 2147483647;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5;
   const pts: number[] = [a.price];
-  for (let i = 1; i < n; i++) pts.unshift(pts[0] * (1 - rnd() * vol * 2 - vol * 0.05));
+  for (let i = 1; i < n; i++) pts.unshift(pts[0]! * (1 - rnd() * vol * 2 - vol * 0.05));
   return pts.map((v, i) => ({ i, label: `${i + 1}`, value: +v.toFixed(a.decimals + 1) }));
 }
 

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   const all = getArticles();
   const [cat, setCat] = useState<Category | "all">("all");
-  const [lead, ...rest] = all;
+  const lead = all[0]!; const rest = all.slice(1);
   const secondary = rest.slice(0, 3);
   const latest = all.filter((a) => cat === "all" || a.category === cat);
   const movers = [...getAssets()].sort((a, b) => Math.abs(b.change / b.price) - Math.abs(a.change / a.price)).slice(0, 5);
