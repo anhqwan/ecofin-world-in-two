@@ -46,7 +46,7 @@ export function NewsFront({
       ) : (
         <>
           <section aria-label="Top story" className="mt-10">
-            <LeadStory item={lead} now={now} />
+            <LeadStory item={lead} now={now} asH1={!title} />
           </section>
           {secondary.length > 0 && (
             <section

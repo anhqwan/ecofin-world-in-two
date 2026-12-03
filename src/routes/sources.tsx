@@ -1,5 +1,5 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { Freshness } from "@/components/news/Freshness";
 import { getSources } from "@/lib/news.functions";
 import { categoryLabel } from "@/lib/news/sources";
@@ -30,10 +30,32 @@ export const Route = createFileRoute("/sources")({
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(sourcesQuery),
   component: Sources,
-  errorComponent: () => (
-    <p className="py-20 text-center font-serif">Source status couldn't be loaded.</p>
+  errorComponent: SourcesError,
+  notFoundComponent: () => (
+    <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
+      <p className="font-serif text-xl text-ink">Page not found.</p>
+      <Link to="/" className="meta mt-3 inline-block underline">
+        Back to latest news
+      </Link>
+    </div>
   ),
 });
+
+function SourcesError() {
+  const router = useRouter();
+  return (
+    <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
+      <p className="font-serif text-xl text-ink">Source status couldn't be loaded.</p>
+      <button
+        type="button"
+        onClick={() => void router.invalidate()}
+        className="meta mt-4 border border-ink px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-background"
+      >
+        Try again
+      </button>
+    </div>
+  );
+}
 
 function Sources() {
   const { data } = useSuspenseQuery(sourcesQuery);

@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StoryRow } from "@/components/news/Story";
 import { getNews } from "@/lib/news.functions";
 import { useNow } from "@/lib/news/time";
@@ -35,8 +35,14 @@ function SearchPage() {
   const navigate = Route.useNavigate();
   const [text, setText] = useState(q);
   const now = useNow();
+  useEffect(() => {
+    setText(q);
+  }, [q]);
   const term = q.trim();
-  const { data, isFetching } = useQuery({ ...searchQuery(term), enabled: term.length > 1 });
+  const { data, isFetching, isError, refetch } = useQuery({
+    ...searchQuery(term),
+    enabled: term.length > 1,
+  });
   return (
     <div className="mx-auto max-w-[760px] px-5 pt-12 sm:px-8">
       <h1 className="text-[2.4rem] font-medium leading-none text-ink">Search</h1>
@@ -64,7 +70,16 @@ function SearchPage() {
       </form>
       <p className="meta mt-3">Searches the stories currently in the publishers' feeds.</p>
       <div className="mt-8">
+        {term.length === 1 && <p className="meta">Enter at least 2 characters to search.</p>}
         {term.length > 1 && isFetching && !data && <p className="meta">Searching…</p>}
+        {term.length > 1 && isError && (
+          <p className="meta">
+            Search couldn't reach the feeds.{" "}
+            <button type="button" onClick={() => void refetch()} className="underline text-ink">
+              Try again
+            </button>
+          </p>
+        )}
         {data && (
           <>
             <p className="meta mb-6">

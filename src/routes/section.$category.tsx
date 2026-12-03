@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { NewsFront } from "@/components/news/NewsFront";
 import { categoryLabel, isCategory } from "@/lib/news/sources";
 import { newsQuery } from "@/lib/news/queries";
@@ -35,12 +35,24 @@ export const Route = createFileRoute("/section/$category")({
       </Link>
     </div>
   ),
-  errorComponent: () => (
-    <p className="py-20 text-center font-serif">
-      This section couldn't be loaded. Please try again.
-    </p>
-  ),
+  errorComponent: SectionError,
 });
+
+function SectionError() {
+  const router = useRouter();
+  return (
+    <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
+      <p className="font-serif text-xl text-ink">This section couldn't be loaded.</p>
+      <button
+        type="button"
+        onClick={() => void router.invalidate()}
+        className="meta mt-4 border border-ink px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-background"
+      >
+        Try again
+      </button>
+    </div>
+  );
+}
 
 function Section() {
   const { category } = Route.useParams();

@@ -15,6 +15,62 @@ const NAMED: Record<string, string> = {
   rsquo: "’",
   ldquo: "“",
   rdquo: "”",
+  laquo: "«",
+  raquo: "»",
+  reg: "®",
+  copy: "©",
+  trade: "™",
+  euro: "€",
+  pound: "£",
+  yen: "¥",
+  bull: "•",
+  middot: "·",
+  Agrave: "À",
+  Aacute: "Á",
+  Acirc: "Â",
+  Atilde: "Ã",
+  Auml: "Ä",
+  Egrave: "È",
+  Eacute: "É",
+  Ecirc: "Ê",
+  Euml: "Ë",
+  Igrave: "Ì",
+  Iacute: "Í",
+  Icirc: "Î",
+  Iuml: "Ï",
+  Ograve: "Ò",
+  Oacute: "Ó",
+  Ocirc: "Ô",
+  Otilde: "Õ",
+  Ouml: "Ö",
+  Ugrave: "Ù",
+  Uacute: "Ú",
+  Ucirc: "Û",
+  Uuml: "Ü",
+  Yacute: "Ý",
+  agrave: "à",
+  aacute: "á",
+  acirc: "â",
+  atilde: "ã",
+  auml: "ä",
+  egrave: "è",
+  eacute: "é",
+  ecirc: "ê",
+  euml: "ë",
+  igrave: "ì",
+  iacute: "í",
+  icirc: "î",
+  iuml: "ï",
+  ograve: "ò",
+  oacute: "ó",
+  ocirc: "ô",
+  otilde: "õ",
+  ouml: "ö",
+  ugrave: "ù",
+  uacute: "ú",
+  ucirc: "û",
+  uuml: "ü",
+  yacute: "ý",
 };
 
 export function decodeEntities(s: string): string {
@@ -26,7 +82,7 @@ export function decodeEntities(s: string): string {
           e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
         return Number.isFinite(code) ? String.fromCodePoint(code) : m;
       }
-      return NAMED[e.toLowerCase()] ?? m;
+      return NAMED[e] ?? NAMED[e.toLowerCase()] ?? m;
     });
   }
   return out;
@@ -85,7 +141,10 @@ export function parseDate(raw: string | undefined, localOffsetMin = 0): string |
   if (!raw) return null;
   const v = raw.trim();
   const zoned = HAS_ZONE.test(v);
-  const t = zoned ? Date.parse(v) : Date.parse(`${v} UTC`) - localOffsetMin * 60000;
+  const isoZoneless = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(v);
+  const t = zoned
+    ? Date.parse(v)
+    : Date.parse(isoZoneless ? `${v.replace(" ", "T")}Z` : `${v} UTC`) - localOffsetMin * 60000;
   return Number.isFinite(t) ? new Date(t).toISOString() : null;
 }
 
@@ -168,16 +227,15 @@ export function itemsFromFeed(
     let desc = stripHtml(rawDesc);
     if (normalizeTitle(desc) === normalizeTitle(title)) desc = "";
     if (desc.length > MAX_DESC) desc = desc.slice(0, MAX_DESC).replace(/\s+\S*$/, "") + "…";
+    const enclosureType = attr(it["enclosure"], "type");
+    const enclosureImg =
+      !enclosureType || enclosureType.startsWith("image") ? attr(it["enclosure"], "url") : "";
     const imgRaw =
-      attr(it["enclosure"], "url") ||
+      enclosureImg ||
       attr(it["media:content"], "url") ||
       attr(it["media:thumbnail"], "url") ||
       (/<img[^>]+src=["']([^"']+)["']/i.exec(rawDesc)?.[1] ?? "");
-    const enclosureType = attr(it["enclosure"], "type");
-    const image =
-      imgRaw && (!enclosureType || enclosureType.startsWith("image"))
-        ? httpsImage(imgRaw)
-        : undefined;
+    const image = imgRaw ? httpsImage(imgRaw) : undefined;
     const item: NewsItem = {
       id: hashId(url),
       title,

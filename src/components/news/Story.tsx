@@ -68,16 +68,25 @@ const StoryLink = ({
   </Link>
 );
 
-export function LeadStory({ item, now }: { item: NewsItem; now: number | null }) {
+export function LeadStory({
+  item,
+  now,
+  asH1 = false,
+}: {
+  item: NewsItem;
+  now: number | null;
+  asH1?: boolean;
+}) {
+  const Heading = asH1 ? "h1" : "h2";
   return (
     <article
       className={`grid gap-6 ${item.image ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""}`}
     >
       <div className="order-2 flex flex-col justify-center lg:order-1">
         <StoryMeta item={item} now={now} showCategory />
-        <h2 className="mt-3 text-[2rem] font-medium leading-[1.08] text-ink sm:text-[2.6rem]">
+        <Heading className="mt-3 text-[2rem] font-medium leading-[1.08] text-ink sm:text-[2.6rem]">
           <StoryLink item={item}>{item.title}</StoryLink>
-        </h2>
+        </Heading>
         {item.description && (
           <p className="mt-4 font-serif text-[1.08rem] leading-relaxed text-foreground/80">
             {item.description}

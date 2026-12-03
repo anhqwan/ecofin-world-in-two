@@ -1,10 +1,10 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { StoryImage, StoryRow } from "@/components/news/Story";
 import { getStory } from "@/lib/news.functions";
 import { categoryLabel } from "@/lib/news/sources";
-import { absTime, useNow } from "@/lib/news/time";
+import { absTime, relTime, useNow } from "@/lib/news/time";
 
 const storyQuery = (id: string) =>
   queryOptions({
@@ -55,10 +55,24 @@ export const Route = createFileRoute("/story/$id")({
       </Link>
     </div>
   ),
-  errorComponent: () => (
-    <p className="py-20 text-center font-serif">This story couldn't be loaded. Please try again.</p>
-  ),
+  errorComponent: StoryError,
 });
+
+function StoryError() {
+  const router = useRouter();
+  return (
+    <div className="mx-auto max-w-[720px] px-5 py-20 text-center">
+      <p className="font-serif text-xl text-ink">This story couldn't be loaded.</p>
+      <button
+        type="button"
+        onClick={() => void router.invalidate()}
+        className="meta mt-4 border border-ink px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-background"
+      >
+        Try again
+      </button>
+    </div>
+  );
+}
 
 function Story() {
   const { id } = Route.useParams();
@@ -85,6 +99,7 @@ function Story() {
           </span>
           <span>
             Published <time dateTime={item.publishedAt}>{absTime(item.publishedAt)}</time>
+            {now ? ` (${relTime(item.publishedAt, now)})` : ""}
           </span>
         </div>
       </div>
