@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## EcoFin rules
+- Product is news-only (homepage, sections, story, search, sources). Retired routes stay as 301 redirects to `/`. Why: user narrowed scope; old links must not 404.
+- All stories come from publisher RSS feeds listed in `src/lib/news/sources.ts`; never add sample, invented or AI-written article content, times, authors or images. Why: trust is the product.
+- Feeds are fetched server-side in `src/lib/news/ingest.server.ts` with a bounded per-instance snapshot (10-min TTL, stale-while-revalidate, 5 concurrent fetches). Why: no storage/cron configured yet; Workers limit concurrent outbound requests.
+- Feeds whose dates lack a timezone are read in the publisher's local offset (Vietnamese feeds: GMT+7); items dated >30 min in the future are dropped. Why: Tuổi Trẻ omits zones.
+- Times render in fixed Asia/Ho_Chi_Minh zone; relative times only after hydration (`useNow`). Why: avoid hydration mismatch.

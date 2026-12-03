@@ -1,0 +1,110 @@
+import { XMLParser } from "fast-xml-parser";
+import { CACHE_TTL_MS, FEEDS, MANUAL_REFRESH_GAP_MS, type FeedSource } from "./sources";
+import { dedupeAndSort, itemsFromFeed } from "./normalize";
+import type { NewsItem, SourceStatus } from "./types";
+
+export interface Snapshot {
+  items: NewsItem[];
+  sources: SourceStatus[];
+  checkedAt: string;
+}
+
+// One bounded snapshot per server instance (replaced wholesale, never grows).
+// Instances can be recycled at any time; a cold instance simply fetches again.
+let snapshot: Snapshot | null = null;
+let inflight: Promise<Snapshot> | null = null;
+
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", parseTagValue: false, trimValues: true });
+const TIMEOUT_MS = 7000;
+const CONCURRENCY = 5; // stays under the runtime's limit on simultaneous outbound requests
+
+async function fetchFeed(feed: FeedSource): Promise<NewsItem[]> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(feed.url, {
+      signal: ctrl.signal,
+      headers: { "User-Agent": "EcoFin/1.0 (news reader; links to original articles)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5" },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const xml = await res.text();
+    const doc = parser.parse(xml) as Record<string, unknown>;
+    const items = itemsFromFeed(doc, feed);
+    if (items.length === 0) throw new Error("Feed returned no usable items");
+    return items;
+  } catch (e) {
+    if (e instanceof Error && e.name === "AbortError") throw new Error("Timed out");
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function pool<T, R>(list: T[], n: number, fn: (t: T) => Promise<R>): Promise<PromiseSettledResult<R>[]> {
+  const results: PromiseSettledResult<R>[] = new Array(list.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < list.length) {
+      const i = next++;
+      try {
+        results[i] = { status: "fulfilled", value: await fn(list[i]!) };
+      } catch (reason) {
+        results[i] = { status: "rejected", reason };
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(n, list.length) }, worker));
+  return results;
+}
+
+async function buildSnapshot(prev: Snapshot | null): Promise<Snapshot> {
+  const now = new Date().toISOString();
+  const results = await pool(FEEDS, CONCURRENCY, fetchFeed);
+  const all: NewsItem[] = [];
+  const sources: SourceStatus[] = FEEDS.map((feed, i) => {
+    const r = results[i]!;
+    const prevStatus = prev?.sources.find((s) => s.id === feed.id);
+    const base = { id: feed.id, publisher: feed.publisher, section: feed.section, url: feed.url, category: feed.category };
+    if (r.status === "fulfilled") {
+      all.push(...r.value);
+      const latest = r.value.reduce((m, it) => (it.publishedAt > m ? it.publishedAt : m), "");
+      return { ...base, ok: true, itemCount: r.value.length, lastSuccessAt: now, ...(latest ? { latestPublishedAt: latest } : {}) };
+    }
+    // Keep that source's previously fetched stories (still real, still dated) until it recovers.
+    const kept = prev?.items.filter((it) => it.sourceId === feed.id) ?? [];
+    all.push(...kept);
+    console.error(`[news] feed ${feed.id} failed:`, r.reason);
+    const status: SourceStatus = { ...base, ok: false, itemCount: kept.length, error: r.reason instanceof Error ? r.reason.message : "Unavailable" };
+    if (prevStatus?.lastSuccessAt) status.lastSuccessAt = prevStatus.lastSuccessAt;
+    if (prevStatus?.latestPublishedAt) status.latestPublishedAt = prevStatus.latestPublishedAt;
+    return status;
+  });
+  return { items: dedupeAndSort(all), sources, checkedAt: now };
+}
+
+function refresh(): Promise<Snapshot> {
+  if (!inflight) {
+    inflight = buildSnapshot(snapshot)
+      .then((s) => (snapshot = s))
+      .finally(() => (inflight = null));
+  }
+  return inflight;
+}
+
+export async function getSnapshot(): Promise<Snapshot> {
+  if (!snapshot) return refresh();
+  const age = Date.now() - Date.parse(snapshot.checkedAt);
+  if (age > CACHE_TTL_MS) {
+    // Serve the current copy now; refresh in the background unless it is very stale.
+    if (age > CACHE_TTL_MS * 3) return refresh();
+    void refresh().catch(() => undefined);
+  }
+  return snapshot;
+}
+
+export async function forceRefresh(): Promise<{ snapshot: Snapshot; refreshed: boolean }> {
+  if (snapshot && Date.now() - Date.parse(snapshot.checkedAt) < MANUAL_REFRESH_GAP_MS) {
+    return { snapshot, refreshed: false };
+  }
+  return { snapshot: await refresh(), refreshed: true };
+}

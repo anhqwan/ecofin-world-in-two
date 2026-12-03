@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "../components/site/Header";
-import { Ticker } from "../components/site/bits";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -84,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Economy AI — Kinh tế, Thị trường & Tri thức tài chính" },
-      { name: "description", content: "Nền tảng tin tức, dữ liệu thị trường và tri thức kinh tế – tài chính bằng tiếng Việt." },
-      { property: "og:title", content: "Economy AI" },
-      { property: "og:description", content: "Nền tảng tin tức, dữ liệu thị trường và tri thức kinh tế – tài chính." },
+      { title: "EcoFin — Economics & finance news" },
+      { name: "description", content: "Economics and finance headlines from Vietnamese and international publishers, linked to the original reporting." },
+      { property: "og:title", content: "EcoFin" },
+      { property: "og:description", content: "Economics and finance news from Vietnam and the world." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
           ],
@@ -98,8 +97,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -110,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
@@ -128,7 +127,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Ticker />
       <Header />
       <main className="min-h-[60vh]"><Outlet /></main>
       <Footer />

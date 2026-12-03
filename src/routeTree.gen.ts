@@ -13,10 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as SavedRouteImport } from './routes/saved'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as ArticleSlugRouteImport } from './routes/article.$slug'
 import { Route as KnowledgeIndexRouteImport } from './routes/knowledge.index'
 import { Route as KnowledgeSlugRouteImport } from './routes/knowledge.$slug'
 import { Route as NewsCategoryRouteImport } from './routes/news.$category'
+import { Route as SectionCategoryRouteImport } from './routes/section.$category'
+import { Route as StoryIdRouteImport } from './routes/story.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +40,16 @@ const MarketsRoute = MarketsRouteImport.update({
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SourcesRoute = SourcesRouteImport.update({
+  id: '/sources',
+  path: '/sources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArticleSlugRoute = ArticleSlugRouteImport.update({
@@ -58,15 +72,29 @@ const NewsCategoryRoute = NewsCategoryRouteImport.update({
   path: '/news/$category',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SectionCategoryRoute = SectionCategoryRouteImport.update({
+  id: '/section/$category',
+  path: '/section/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryIdRoute = StoryIdRouteImport.update({
+  id: '/story/$id',
+  path: '/story/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRoute
   '/markets': typeof MarketsRoute
   '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/sources': typeof SourcesRoute
   '/article/$slug': typeof ArticleSlugRoute
   '/knowledge/$slug': typeof KnowledgeSlugRoute
   '/news/$category': typeof NewsCategoryRoute
+  '/section/$category': typeof SectionCategoryRoute
+  '/story/$id': typeof StoryIdRoute
   '/knowledge/': typeof KnowledgeIndexRoute
 }
 export interface FileRoutesByTo {
@@ -74,9 +102,13 @@ export interface FileRoutesByTo {
   '/assistant': typeof AssistantRoute
   '/markets': typeof MarketsRoute
   '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/sources': typeof SourcesRoute
   '/article/$slug': typeof ArticleSlugRoute
   '/knowledge/$slug': typeof KnowledgeSlugRoute
   '/news/$category': typeof NewsCategoryRoute
+  '/section/$category': typeof SectionCategoryRoute
+  '/story/$id': typeof StoryIdRoute
   '/knowledge': typeof KnowledgeIndexRoute
 }
 export interface FileRoutesById {
@@ -85,9 +117,13 @@ export interface FileRoutesById {
   '/assistant': typeof AssistantRoute
   '/markets': typeof MarketsRoute
   '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/sources': typeof SourcesRoute
   '/article/$slug': typeof ArticleSlugRoute
   '/knowledge/$slug': typeof KnowledgeSlugRoute
   '/news/$category': typeof NewsCategoryRoute
+  '/section/$category': typeof SectionCategoryRoute
+  '/story/$id': typeof StoryIdRoute
   '/knowledge/': typeof KnowledgeIndexRoute
 }
 export interface FileRouteTypes {
@@ -97,9 +133,13 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/markets'
     | '/saved'
+    | '/search'
+    | '/sources'
     | '/article/$slug'
     | '/knowledge/$slug'
     | '/news/$category'
+    | '/section/$category'
+    | '/story/$id'
     | '/knowledge/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -107,9 +147,13 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/markets'
     | '/saved'
+    | '/search'
+    | '/sources'
     | '/article/$slug'
     | '/knowledge/$slug'
     | '/news/$category'
+    | '/section/$category'
+    | '/story/$id'
     | '/knowledge'
   id:
     | '__root__'
@@ -117,9 +161,13 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/markets'
     | '/saved'
+    | '/search'
+    | '/sources'
     | '/article/$slug'
     | '/knowledge/$slug'
     | '/news/$category'
+    | '/section/$category'
+    | '/story/$id'
     | '/knowledge/'
   fileRoutesById: FileRoutesById
 }
@@ -128,9 +176,13 @@ export interface RootRouteChildren {
   AssistantRoute: typeof AssistantRoute
   MarketsRoute: typeof MarketsRoute
   SavedRoute: typeof SavedRoute
+  SearchRoute: typeof SearchRoute
+  SourcesRoute: typeof SourcesRoute
   ArticleSlugRoute: typeof ArticleSlugRoute
   KnowledgeSlugRoute: typeof KnowledgeSlugRoute
   NewsCategoryRoute: typeof NewsCategoryRoute
+  SectionCategoryRoute: typeof SectionCategoryRoute
+  StoryIdRoute: typeof StoryIdRoute
   KnowledgeIndexRoute: typeof KnowledgeIndexRoute
 }
 
@@ -164,6 +216,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SavedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sources': {
+      id: '/sources'
+      path: '/sources'
+      fullPath: '/sources'
+      preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/article/$slug': {
       id: '/article/$slug'
       path: '/article/$slug'
@@ -192,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsCategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/section/$category': {
+      id: '/section/$category'
+      path: '/section/$category'
+      fullPath: '/section/$category'
+      preLoaderRoute: typeof SectionCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story/$id': {
+      id: '/story/$id'
+      path: '/story/$id'
+      fullPath: '/story/$id'
+      preLoaderRoute: typeof StoryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -200,9 +280,13 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantRoute: AssistantRoute,
   MarketsRoute: MarketsRoute,
   SavedRoute: SavedRoute,
+  SearchRoute: SearchRoute,
+  SourcesRoute: SourcesRoute,
   ArticleSlugRoute: ArticleSlugRoute,
   KnowledgeSlugRoute: KnowledgeSlugRoute,
   NewsCategoryRoute: NewsCategoryRoute,
+  SectionCategoryRoute: SectionCategoryRoute,
+  StoryIdRoute: StoryIdRoute,
   KnowledgeIndexRoute: KnowledgeIndexRoute,
 }
 export const routeTree = rootRouteImport

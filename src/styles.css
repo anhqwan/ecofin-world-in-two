@@ -73,14 +73,18 @@
   --color-positive: var(--positive);
   --color-negative: var(--negative);
   --color-highlight: var(--highlight);
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --font-display: "Newsreader", Georgia, serif;
+  --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Source Sans 3", system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.125rem;
-  --background: oklch(0.985 0.006 85);
+  --background: oklch(0.975 0.012 85);
+  --ink: oklch(0.22 0.035 255);
+  --rule: oklch(0.22 0.035 255);
   --foreground: oklch(0.2 0.03 260);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.03 260);
@@ -98,8 +102,8 @@
   --destructive-foreground: oklch(0.985 0 0);
   --positive: oklch(0.52 0.12 155);
   --negative: oklch(0.55 0.18 27);
-  --highlight: oklch(0.72 0.13 75);
-  --border: oklch(0.88 0.008 85);
+  --highlight: oklch(0.46 0.1 28);
+  --border: oklch(0.86 0.012 80);
   --input: oklch(0.88 0.008 85);
   --ring: oklch(0.27 0.075 260);
   --chart-1: oklch(0.27 0.075 260);
@@ -130,11 +134,12 @@
 
 @layer base {
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.012em; text-wrap: balance; }
 }
 @utility num { font-variant-numeric: tabular-nums; }
-@utility kicker { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--highlight); }
+@utility kicker { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--highlight); }
+@utility meta { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+@utility headline-link { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 0.2s; &:hover { background-size: 100% 1px; } }
 @utility prose-article {
-  font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.75;
-  & p { margin-bottom: 1.25em; }
+  font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.7;
 }
