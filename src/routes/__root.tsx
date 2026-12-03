@@ -84,12 +84,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "EcoFin — Economics & finance news" },
-      { name: "description", content: "Economics and finance headlines from Vietnamese and international publishers, linked to the original reporting." },
+      {
+        name: "description",
+        content:
+          "Economics and finance headlines from Vietnamese and international publishers, linked to the original reporting.",
+      },
       { property: "og:title", content: "EcoFin" },
-      { property: "og:description", content: "Economics and finance news from Vietnam and the world." },
+      {
+        property: "og:description",
+        content: "Economics and finance news from Vietnam and the world.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-          ],
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -97,7 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap",
+      },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
@@ -128,7 +138,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Header />
-      <main className="min-h-[60vh]"><Outlet /></main>
+      <main className="min-h-[60vh]">
+        <Outlet />
+      </main>
       <Footer />
       <Toaster />
     </QueryClientProvider>

@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
 
 const TZ = "Asia/Ho_Chi_Minh";
-const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, ...opts });
-const dateTime = fmt({ day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+const fmt = (opts: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: TZ, ...opts });
+const dateTime = fmt({
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
 const timeOnly = fmt({ hour: "2-digit", minute: "2-digit", hour12: false });
 const longDate = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
 

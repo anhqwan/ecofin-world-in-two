@@ -3,8 +3,18 @@ import { XMLParser } from "fast-xml-parser";
 import { canonicalUrl, dedupeAndSort, itemsFromFeed, parseDate } from "@/lib/news/normalize";
 import type { FeedSource } from "@/lib/news/sources";
 
-const feed: FeedSource = { id: "t", publisher: "Test Pub", section: "S", url: "https://x", category: "economy", lang: "en" };
-const parse = (xml: string) => new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", parseTagValue: false }).parse(xml) as Record<string, unknown>;
+const feed: FeedSource = {
+  id: "t",
+  publisher: "Test Pub",
+  section: "S",
+  url: "https://x",
+  category: "economy",
+  lang: "en",
+};
+const parse = (xml: string) =>
+  new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", parseTagValue: false }).parse(
+    xml,
+  ) as Record<string, unknown>;
 
 const RSS = `<?xml version="1.0"?><rss><channel>
 <item><title><![CDATA[Rates held &amp; steady]]></title><link>https://ex.com/a?utm_source=rss#top</link>

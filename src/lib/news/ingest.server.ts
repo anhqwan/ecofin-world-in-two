@@ -14,7 +14,12 @@ export interface Snapshot {
 let snapshot: Snapshot | null = null;
 let inflight: Promise<Snapshot> | null = null;
 
-const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", parseTagValue: false, trimValues: true });
+const parser = new XMLParser({
+  ignoreAttributes: false,
+  attributeNamePrefix: "@_",
+  parseTagValue: false,
+  trimValues: true,
+});
 const TIMEOUT_MS = 7000;
 const CONCURRENCY = 5; // stays under the runtime's limit on simultaneous outbound requests
 
@@ -24,7 +29,11 @@ async function fetchFeed(feed: FeedSource): Promise<NewsItem[]> {
   try {
     const res = await fetch(feed.url, {
       signal: ctrl.signal,
-      headers: { "User-Agent": "EcoFin/1.0 (news reader; links to original articles)", Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5" },
+      headers: {
+        "User-Agent": "EcoFin/1.0 (news reader; links to original articles)",
+        Accept:
+          "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5",
+      },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = await res.text();
@@ -40,7 +49,11 @@ async function fetchFeed(feed: FeedSource): Promise<NewsItem[]> {
   }
 }
 
-async function pool<T, R>(list: T[], n: number, fn: (t: T) => Promise<R>): Promise<PromiseSettledResult<R>[]> {
+async function pool<T, R>(
+  list: T[],
+  n: number,
+  fn: (t: T) => Promise<R>,
+): Promise<PromiseSettledResult<R>[]> {
   const results: PromiseSettledResult<R>[] = new Array(list.length);
   let next = 0;
   const worker = async () => {
@@ -64,17 +77,34 @@ async function buildSnapshot(prev: Snapshot | null): Promise<Snapshot> {
   const sources: SourceStatus[] = FEEDS.map((feed, i) => {
     const r = results[i]!;
     const prevStatus = prev?.sources.find((s) => s.id === feed.id);
-    const base = { id: feed.id, publisher: feed.publisher, section: feed.section, url: feed.url, category: feed.category };
+    const base = {
+      id: feed.id,
+      publisher: feed.publisher,
+      section: feed.section,
+      url: feed.url,
+      category: feed.category,
+    };
     if (r.status === "fulfilled") {
       all.push(...r.value);
       const latest = r.value.reduce((m, it) => (it.publishedAt > m ? it.publishedAt : m), "");
-      return { ...base, ok: true, itemCount: r.value.length, lastSuccessAt: now, ...(latest ? { latestPublishedAt: latest } : {}) };
+      return {
+        ...base,
+        ok: true,
+        itemCount: r.value.length,
+        lastSuccessAt: now,
+        ...(latest ? { latestPublishedAt: latest } : {}),
+      };
     }
     // Keep that source's previously fetched stories (still real, still dated) until it recovers.
     const kept = prev?.items.filter((it) => it.sourceId === feed.id) ?? [];
     all.push(...kept);
     console.error(`[news] feed ${feed.id} failed:`, r.reason);
-    const status: SourceStatus = { ...base, ok: false, itemCount: kept.length, error: r.reason instanceof Error ? r.reason.message : "Unavailable" };
+    const status: SourceStatus = {
+      ...base,
+      ok: false,
+      itemCount: kept.length,
+      error: r.reason instanceof Error ? r.reason.message : "Unavailable",
+    };
     if (prevStatus?.lastSuccessAt) status.lastSuccessAt = prevStatus.lastSuccessAt;
     if (prevStatus?.latestPublishedAt) status.latestPublishedAt = prevStatus.latestPublishedAt;
     return status;

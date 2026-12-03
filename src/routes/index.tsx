@@ -7,9 +7,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "EcoFin — Economics & finance news" },
-      { name: "description", content: "The latest economics and finance headlines from Vietnamese and international publishers, with links to the original reporting." },
+      {
+        name: "description",
+        content:
+          "The latest economics and finance headlines from Vietnamese and international publishers, with links to the original reporting.",
+      },
       { property: "og:title", content: "EcoFin — Economics & finance news" },
-      { property: "og:description", content: "Latest economics and finance headlines from Vietnam and the world." },
+      {
+        property: "og:description",
+        content: "Latest economics and finance headlines from Vietnam and the world.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

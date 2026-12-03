@@ -12,11 +12,20 @@ const meta = (s: Snapshot): NewsMeta => ({
 });
 
 export const getNews = createServerFn({ method: "GET" })
-  .inputValidator((d) => z.object({ category: z.string().optional(), q: z.string().max(200).optional(), limit: z.number().int().min(1).max(120).optional() }).parse(d ?? {}))
+  .inputValidator((d) =>
+    z
+      .object({
+        category: z.string().optional(),
+        q: z.string().max(200).optional(),
+        limit: z.number().int().min(1).max(120).optional(),
+      })
+      .parse(d ?? {}),
+  )
   .handler(async ({ data }) => {
     const s = await getSnapshot();
     let items = s.items;
-    if (data.category && isCategory(data.category)) items = items.filter((i) => i.category === data.category);
+    if (data.category && isCategory(data.category))
+      items = items.filter((i) => i.category === data.category);
     const q = data.q ? normalizeTitle(data.q) : "";
     if (q) {
       const terms = q.split(" ");
@@ -33,7 +42,9 @@ export const getStory = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const s = await getSnapshot();
     const item = s.items.find((i) => i.id === data.id) ?? null;
-    const related = item ? s.items.filter((i) => i.category === item.category && i.id !== item.id).slice(0, 6) : [];
+    const related = item
+      ? s.items.filter((i) => i.category === item.category && i.id !== item.id).slice(0, 6)
+      : [];
     return { item, related, meta: meta(s) };
   });
 

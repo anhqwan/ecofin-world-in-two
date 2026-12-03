@@ -5,22 +5,34 @@ import { getSources } from "@/lib/news.functions";
 import { categoryLabel } from "@/lib/news/sources";
 import { absTime } from "@/lib/news/time";
 
-const sourcesQuery = queryOptions({ queryKey: ["news", "sources"], queryFn: () => getSources(), staleTime: 60 * 1000 });
+const sourcesQuery = queryOptions({
+  queryKey: ["news", "sources"],
+  queryFn: () => getSources(),
+  staleTime: 60 * 1000,
+});
 
 export const Route = createFileRoute("/sources")({
   head: () => ({
     meta: [
       { title: "Sources & method — EcoFin" },
-      { name: "description", content: "Which publisher feeds EcoFin reads, how often, and whether each is responding." },
+      {
+        name: "description",
+        content: "Which publisher feeds EcoFin reads, how often, and whether each is responding.",
+      },
       { property: "og:title", content: "Sources & method — EcoFin" },
-      { property: "og:description", content: "The publisher feeds behind EcoFin and their current status." },
+      {
+        property: "og:description",
+        content: "The publisher feeds behind EcoFin and their current status.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(sourcesQuery),
   component: Sources,
-  errorComponent: () => <p className="py-20 text-center font-serif">Source status couldn't be loaded.</p>,
+  errorComponent: () => (
+    <p className="py-20 text-center font-serif">Source status couldn't be loaded.</p>
+  ),
 });
 
 function Sources() {
@@ -31,8 +43,17 @@ function Sources() {
       <div className="mx-auto max-w-[860px] pt-10">
         <h1 className="text-[2.4rem] font-medium leading-none text-ink">Sources &amp; method</h1>
         <div className="prose-article mt-6 space-y-4 text-[1.05rem] text-foreground/85">
-          <p>EcoFin reads the public RSS feeds listed below. Headlines, publication times, excerpts and images are shown as each publisher supplies them, and every story links to the original article.</p>
-          <p>Feeds are checked on the server when readers visit, at most about every 10 minutes. There is no background schedule yet, so after a quiet period the first visit triggers a fresh check. If a feed fails, its most recent stories stay visible and it is marked below.</p>
+          <p>
+            EcoFin reads the public RSS feeds listed below. Headlines, publication times, excerpts
+            and images are shown as each publisher supplies them, and every story links to the
+            original article.
+          </p>
+          <p>
+            Feeds are checked on the server when readers visit, at most about every 10 minutes.
+            There is no background schedule yet, so after a quiet period the first visit triggers a
+            fresh check. If a feed fails, its most recent stories stay visible and it is marked
+            below.
+          </p>
         </div>
         <table className="mt-10 w-full border-t border-ink text-left">
           <thead className="meta">
@@ -46,10 +67,30 @@ function Sources() {
           <tbody>
             {data.sources.map((s) => (
               <tr key={s.id} className="border-b border-border align-top text-[0.92rem]">
-                <td className="py-3 pr-4 font-semibold text-ink"><a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{s.publisher}</a><div className="meta font-normal">{categoryLabel(s.category)}</div></td>
+                <td className="py-3 pr-4 font-semibold text-ink">
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    {s.publisher}
+                  </a>
+                  <div className="meta font-normal">{categoryLabel(s.category)}</div>
+                </td>
                 <td className="py-3 pr-4">{s.section}</td>
-                <td className="meta hidden py-3 pr-4 sm:table-cell">{s.latestPublishedAt ? absTime(s.latestPublishedAt) : "—"}</td>
-                <td className="py-3">{s.ok ? <span>OK · {s.itemCount} stories</span> : <span className="text-highlight">Unavailable{s.error ? ` (${s.error})` : ""}</span>}</td>
+                <td className="meta hidden py-3 pr-4 sm:table-cell">
+                  {s.latestPublishedAt ? absTime(s.latestPublishedAt) : "—"}
+                </td>
+                <td className="py-3">
+                  {s.ok ? (
+                    <span>OK · {s.itemCount} stories</span>
+                  ) : (
+                    <span className="text-highlight">
+                      Unavailable{s.error ? ` (${s.error})` : ""}
+                    </span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

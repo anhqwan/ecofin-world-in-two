@@ -6,10 +6,16 @@ import { getNews } from "@/lib/news.functions";
 import { useNow } from "@/lib/news/time";
 
 const searchQuery = (q: string) =>
-  queryOptions({ queryKey: ["news", "search", q], queryFn: () => getNews({ data: { q, limit: 80 } }), staleTime: 2 * 60 * 1000 });
+  queryOptions({
+    queryKey: ["news", "search", q],
+    queryFn: () => getNews({ data: { q, limit: 80 } }),
+    staleTime: 2 * 60 * 1000,
+  });
 
 export const Route = createFileRoute("/search")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"].slice(0, 200) : "" }),
+  validateSearch: (s: Record<string, unknown>) => ({
+    q: typeof s["q"] === "string" ? s["q"].slice(0, 200) : "",
+  }),
   head: () => ({
     meta: [
       { title: "Search — EcoFin" },
@@ -42,17 +48,31 @@ function SearchPage() {
           void navigate({ to: ".", search: { q: text.trim() } });
         }}
       >
-        <label htmlFor="q" className="sr-only">Search headlines</label>
-        <input id="q" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search headlines and excerpts" className="min-w-0 flex-1 bg-transparent py-3 font-serif text-xl outline-hidden placeholder:text-muted-foreground" />
-        <button type="submit" className="shrink-0 px-2 font-sans text-sm font-semibold text-ink">Search</button>
+        <label htmlFor="q" className="sr-only">
+          Search headlines
+        </label>
+        <input
+          id="q"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Search headlines and excerpts"
+          className="min-w-0 flex-1 bg-transparent py-3 font-serif text-xl outline-hidden placeholder:text-muted-foreground"
+        />
+        <button type="submit" className="shrink-0 px-2 font-sans text-sm font-semibold text-ink">
+          Search
+        </button>
       </form>
       <p className="meta mt-3">Searches the stories currently in the publishers' feeds.</p>
       <div className="mt-8">
         {term.length > 1 && isFetching && !data && <p className="meta">Searching…</p>}
         {data && (
           <>
-            <p className="meta mb-6">{data.total} {data.total === 1 ? "story" : "stories"} for “{term}”</p>
-            {data.items.map((i) => <StoryRow key={i.id} item={i} now={now} />)}
+            <p className="meta mb-6">
+              {data.total} {data.total === 1 ? "story" : "stories"} for “{term}”
+            </p>
+            {data.items.map((i) => (
+              <StoryRow key={i.id} item={i} now={now} />
+            ))}
           </>
         )}
       </div>

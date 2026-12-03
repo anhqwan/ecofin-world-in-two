@@ -1,14 +1,29 @@
 import type { FeedSource } from "./sources";
 import type { NewsItem } from "./types";
 
-const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”" };
+const NAMED: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  hellip: "…",
+  ndash: "–",
+  mdash: "—",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+};
 
 export function decodeEntities(s: string): string {
   let out = s;
   for (let i = 0; i < 2 && out.includes("&"); i++) {
     out = out.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
       if (e[0] === "#") {
-        const code = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        const code =
+          e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
         return Number.isFinite(code) ? String.fromCodePoint(code) : m;
       }
       return NAMED[e.toLowerCase()] ?? m;
@@ -18,7 +33,9 @@ export function decodeEntities(s: string): string {
 }
 
 export const stripHtml = (s: string) =>
-  decodeEntities(s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+  decodeEntities(s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]*>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
 
 export const cleanTitle = (s: string) => stripHtml(s);
 
@@ -38,10 +55,17 @@ export function canonicalUrl(raw: string): string | null {
 }
 
 export const normalizeTitle = (s: string) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/gi, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 
 export function hashId(s: string): string {
-  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  let h1 = 0x811c9dc5,
+    h2 = 0x01000193;
   for (let i = 0; i < s.length; i++) {
     const c = s.charCodeAt(i);
     h1 = Math.imul(h1 ^ c, 16777619);
@@ -104,7 +128,8 @@ function atomLink(v: XmlNode): string {
     if (n && typeof n === "object") {
       const o = n as Record<string, unknown>;
       const rel = o["@_rel"];
-      if ((rel === undefined || rel === "alternate") && typeof o["@_href"] === "string") return o["@_href"] as string;
+      if ((rel === undefined || rel === "alternate") && typeof o["@_href"] === "string")
+        return o["@_href"] as string;
     }
   }
   return attr(v, "href");
@@ -113,19 +138,31 @@ function atomLink(v: XmlNode): string {
 const MAX_DESC = 420;
 
 /** Turn one parsed feed document into normalized items. */
-export function itemsFromFeed(doc: Record<string, unknown>, feed: FeedSource, limit = 30): NewsItem[] {
-  const rss = (doc["rss"] as Record<string, unknown> | undefined)?.["channel"] as Record<string, unknown> | undefined;
+export function itemsFromFeed(
+  doc: Record<string, unknown>,
+  feed: FeedSource,
+  limit = 30,
+): NewsItem[] {
+  const rss = (doc["rss"] as Record<string, unknown> | undefined)?.["channel"] as
+    Record<string, unknown> | undefined;
   const rdf = doc["rdf:RDF"] as Record<string, unknown> | undefined;
   const atom = doc["feed"] as Record<string, unknown> | undefined;
   const rawItems = rss?.["item"] ?? rdf?.["item"] ?? atom?.["entry"];
-  const list: Record<string, unknown>[] = Array.isArray(rawItems) ? rawItems : rawItems ? [rawItems as Record<string, unknown>] : [];
+  const list: Record<string, unknown>[] = Array.isArray(rawItems)
+    ? rawItems
+    : rawItems
+      ? [rawItems as Record<string, unknown>]
+      : [];
   const out: NewsItem[] = [];
   for (const it of list) {
     if (out.length >= limit) break;
     const title = cleanTitle(text(it["title"]));
     const link = atom ? atomLink(it["link"]) : text(it["link"]) || text(it["guid"]);
     const url = canonicalUrl(decodeEntities(link));
-    const publishedAt = parseDate(text(it["pubDate"]) || text(it["dc:date"]) || text(it["published"]) || text(it["updated"]), feed.lang === "vi" ? 420 : 0);
+    const publishedAt = parseDate(
+      text(it["pubDate"]) || text(it["dc:date"]) || text(it["published"]) || text(it["updated"]),
+      feed.lang === "vi" ? 420 : 0,
+    );
     if (!title || !url || !publishedAt || !isPlausible(publishedAt)) continue;
     const rawDesc = text(it["description"]) || text(it["summary"]) || text(it["content"]);
     let desc = stripHtml(rawDesc);
@@ -137,8 +174,19 @@ export function itemsFromFeed(doc: Record<string, unknown>, feed: FeedSource, li
       attr(it["media:thumbnail"], "url") ||
       (/<img[^>]+src=["']([^"']+)["']/i.exec(rawDesc)?.[1] ?? "");
     const enclosureType = attr(it["enclosure"], "type");
-    const image = imgRaw && (!enclosureType || enclosureType.startsWith("image")) ? httpsImage(imgRaw) : undefined;
-    const item: NewsItem = { id: hashId(url), title, url, source: feed.publisher, sourceId: feed.id, category: feed.category, publishedAt };
+    const image =
+      imgRaw && (!enclosureType || enclosureType.startsWith("image"))
+        ? httpsImage(imgRaw)
+        : undefined;
+    const item: NewsItem = {
+      id: hashId(url),
+      title,
+      url,
+      source: feed.publisher,
+      sourceId: feed.id,
+      category: feed.category,
+      publishedAt,
+    };
     if (desc) item.description = desc;
     if (image) item.image = image;
     out.push(item);

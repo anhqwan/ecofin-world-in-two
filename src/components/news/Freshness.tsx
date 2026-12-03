@@ -21,10 +21,14 @@ export function Freshness({ meta }: { meta: NewsMeta }) {
   return (
     <div className="meta flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border py-2.5">
       {meta.checkedAt && <span className="text-foreground/80">{longDay(meta.checkedAt)}</span>}
-      <span aria-hidden className="hidden sm:inline">·</span>
+      <span aria-hidden className="hidden sm:inline">
+        ·
+      </span>
       <span>
         Feeds last checked {meta.checkedAt ? clockTime(meta.checkedAt) : "—"}
-        {now && meta.checkedAt ? ` (${relTime(meta.checkedAt, now)})` : ""} · {meta.okSources}/{meta.totalSources} sources responding · rechecked about every 10 minutes while readers visit
+        {now && meta.checkedAt ? ` (${relTime(meta.checkedAt, now)})` : ""} · {meta.okSources}/
+        {meta.totalSources} sources responding · rechecked about every 10 minutes while readers
+        visit
       </span>
       <button
         type="button"
