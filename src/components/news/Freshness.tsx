@@ -19,8 +19,11 @@ export function Freshness({ meta }: { meta: NewsMeta }) {
     onError: () => toast("Couldn't reach the feeds. Try again shortly."),
   });
   return (
-    <div className="meta flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border py-2.5">
-      {meta.checkedAt && <span className="text-foreground/80">{longDay(meta.checkedAt)}</span>}
+    <div className="meta mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border pb-3">
+      <span className="inline-flex items-center gap-2 font-semibold text-navy">
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cobalt" />
+        {meta.checkedAt ? longDay(meta.checkedAt) : "Live feeds"}
+      </span>
       <span aria-hidden className="hidden sm:inline">
         ·
       </span>
@@ -34,7 +37,7 @@ export function Freshness({ meta }: { meta: NewsMeta }) {
         type="button"
         onClick={() => m.mutate()}
         disabled={m.isPending}
-        className="ml-auto inline-flex items-center gap-1.5 font-semibold text-foreground/80 hover:text-foreground disabled:opacity-50"
+        className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-cobalt/40 px-3 py-1 font-semibold text-cobalt transition-colors hover:bg-cobalt hover:text-primary-foreground disabled:opacity-50"
       >
         <RotateCw className={`h-3.5 w-3.5 ${m.isPending ? "animate-spin" : ""}`} />
         {m.isPending ? "Checking…" : "Check now"}

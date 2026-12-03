@@ -1,7 +1,7 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { StoryImage, StoryRow } from "@/components/news/Story";
+import { StoryImage, StoryRow, dedupeImages } from "@/components/news/Story";
 import { getStory } from "@/lib/news.functions";
 import { categoryLabel } from "@/lib/news/sources";
 import { absTime, relTime, useNow } from "@/lib/news/time";
@@ -81,53 +81,63 @@ function Story() {
   const item = data.item;
   if (!item) return null;
   return (
-    <article className="mx-auto max-w-[1200px] px-5 sm:px-8">
-      <div className="mx-auto max-w-[760px] pt-12">
+    <article className="mx-auto max-w-[1240px] px-5 sm:px-8">
+      <header className="mx-auto max-w-[880px] pt-12 text-center rise">
         <Link
           to="/section/$category"
           params={{ category: item.category }}
-          className="kicker hover:underline"
+          className="kicker inline-flex items-center gap-3 hover:text-navy"
         >
+          <span aria-hidden className="h-px w-8 bg-cobalt" />
           {categoryLabel(item.category)}
+          <span aria-hidden className="h-px w-8 bg-cobalt" />
         </Link>
-        <h1 className="mt-4 text-[2.1rem] font-medium leading-[1.1] text-ink sm:text-[3rem]">
+        <h1 className="mt-5 text-[2.4rem] font-bold leading-[1.04] tracking-[-0.025em] text-ink sm:text-[3.6rem]">
           {item.title}
         </h1>
-        <div className="meta mt-6 flex flex-wrap gap-x-6 gap-y-1 border-y border-border py-3">
+        <div className="meta mx-auto mt-7 flex max-w-[640px] flex-wrap justify-center gap-x-6 gap-y-1 border-y border-ink py-3">
           <span>
-            Source <strong className="font-semibold text-foreground">{item.source}</strong>
+            Source <strong className="font-semibold text-navy">{item.source}</strong>
           </span>
           <span>
             Published <time dateTime={item.publishedAt}>{absTime(item.publishedAt)}</time>
             {now ? ` (${relTime(item.publishedAt, now)})` : ""}
           </span>
         </div>
-      </div>
+      </header>
       {item.image && (
-        <figure className="mx-auto mt-8 max-w-[960px]">
-          <StoryImage src={item.image} ratio="16 / 9" priority />
-          <figcaption className="meta mt-2">Image: {item.source}</figcaption>
+        <figure className="mx-auto mt-10 max-w-[1040px]">
+          <StoryImage item={item} ratio="2 / 1" priority fallback={false} />
+          <figcaption className="meta mt-2 text-right">Image: {item.source}</figcaption>
         </figure>
       )}
-      <div className="mx-auto max-w-[760px]">
+      <div className="mx-auto max-w-[680px]">
         {item.description ? (
-          <section aria-label="Excerpt from the source" className="mt-8">
-            <p className="kicker text-muted-foreground">Excerpt from {item.source}'s feed</p>
-            <blockquote className="prose-article mt-3 border-l-2 border-highlight pl-5 text-foreground/90">
-              {item.description}
+          <section aria-label="Excerpt from the source" className="mt-12">
+            <p className="label-caps text-slate">Excerpt from {item.source}'s feed</p>
+            <blockquote className="relative mt-5 pl-10">
+              <span
+                aria-hidden
+                className="absolute -top-4 left-0 font-display text-[5rem] leading-none text-sky"
+              >
+                “
+              </span>
+              <p className="font-display text-[1.55rem] font-medium italic leading-[1.4] text-navy sm:text-[1.75rem]">
+                {item.description}
+              </p>
             </blockquote>
           </section>
         ) : (
-          <p className="meta mt-8">{item.source} did not include an excerpt with this story.</p>
+          <p className="meta mt-12">{item.source} did not include an excerpt with this story.</p>
         )}
         <a
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 flex items-center justify-between gap-4 border border-ink px-5 py-4 font-sans font-semibold text-ink transition-colors hover:bg-ink hover:text-background"
+          className="group mt-12 flex items-center justify-between gap-4 bg-navy px-6 py-5 font-sans font-semibold text-primary-foreground transition-colors hover:bg-cobalt"
         >
           <span>Read the full story at {item.source}</span>
-          <ArrowUpRight className="h-5 w-5 shrink-0" />
+          <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
         <p className="meta mt-3">
           EcoFin shows the publisher's headline and excerpt only. The full article, and its author,
@@ -135,13 +145,18 @@ function Story() {
         </p>
       </div>
       {data.related.length > 0 && (
-        <section className="mx-auto mt-16 max-w-[760px]">
-          <h2 className="mb-6 border-b border-ink pb-2 font-sans text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink">
+        <section
+          aria-labelledby="related-h"
+          className="mx-auto mt-20 max-w-[1040px] bg-ice px-6 py-8 sm:px-10"
+        >
+          <h2 id="related-h" className="label-caps mb-6 text-navy">
             More in {categoryLabel(item.category)}
           </h2>
-          {data.related.map((r) => (
-            <StoryRow key={r.id} item={r} now={now} showCategory={false} />
-          ))}
+          <div className="grid gap-x-10 md:grid-cols-2">
+            {dedupeImages(data.related, new Set(item.image ? [item.image] : [])).map((r) => (
+              <StoryRow key={r.id} item={r} now={now} showCategory={false} />
+            ))}
+          </div>
         </section>
       )}
     </article>

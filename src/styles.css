@@ -75,50 +75,62 @@
   --color-highlight: var(--highlight);
   --color-rule: var(--rule);
   --color-ink: var(--ink);
-  --font-display: "Newsreader", Georgia, serif;
-  --font-serif: "Newsreader", Georgia, serif;
-  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --color-navy: var(--navy);
+  --color-cobalt: var(--cobalt);
+  --color-sky: var(--sky);
+  --color-ice: var(--ice);
+  --color-slate: var(--slate);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.125rem;
-  --background: oklch(0.975 0.012 85);
-  --ink: oklch(0.22 0.035 255);
-  --rule: oklch(0.22 0.035 255);
-  --foreground: oklch(0.2 0.03 260);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.03 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.03 260);
-  --primary: oklch(0.27 0.075 260);
+  /* EcoFin palette: warm ivory paper, midnight navy ink, cobalt accent, sky/ice tints */
+  --background: oklch(0.975 0.013 85);
+  --ink: oklch(0.21 0.055 262);
+  --navy: oklch(0.25 0.075 262);
+  --cobalt: oklch(0.47 0.19 263);
+  --sky: oklch(0.8 0.075 240);
+  --ice: oklch(0.945 0.02 240);
+  --slate: oklch(0.52 0.03 255);
+  --rule: oklch(0.21 0.055 262);
+  --foreground: oklch(0.22 0.04 262);
+  --card: oklch(0.99 0.006 85);
+  --card-foreground: oklch(0.22 0.04 262);
+  --popover: oklch(0.99 0.006 85);
+  --popover-foreground: oklch(0.22 0.04 262);
+  --primary: oklch(0.47 0.19 263);
   --primary-foreground: oklch(0.985 0.006 85);
-  --secondary: oklch(0.955 0.008 85);
-  --secondary-foreground: oklch(0.27 0.075 260);
-  --muted: oklch(0.95 0.007 85);
-  --muted-foreground: oklch(0.5 0.02 260);
-  --accent: oklch(0.93 0.02 250);
-  --accent-foreground: oklch(0.27 0.075 260);
+  --secondary: oklch(0.945 0.02 240);
+  --secondary-foreground: oklch(0.25 0.075 262);
+  --muted: oklch(0.94 0.012 80);
+  --muted-foreground: oklch(0.5 0.03 255);
+  --accent: oklch(0.945 0.02 240);
+  --accent-foreground: oklch(0.25 0.075 262);
   --destructive: oklch(0.55 0.18 27);
   --destructive-foreground: oklch(0.985 0 0);
   --positive: oklch(0.52 0.12 155);
   --negative: oklch(0.55 0.18 27);
-  --highlight: oklch(0.46 0.1 28);
-  --border: oklch(0.86 0.012 80);
-  --input: oklch(0.88 0.008 85);
-  --ring: oklch(0.27 0.075 260);
-  --chart-1: oklch(0.27 0.075 260);
-  --chart-2: oklch(0.52 0.12 155);
-  --chart-3: oklch(0.55 0.18 27);
+  --highlight: oklch(0.47 0.19 263);
+  --border: oklch(0.86 0.018 245);
+  --input: oklch(0.86 0.018 245);
+  --ring: oklch(0.47 0.19 263);
+  --chart-1: oklch(0.25 0.075 262);
+  --chart-2: oklch(0.47 0.19 263);
+  --chart-3: oklch(0.8 0.075 240);
   --chart-4: oklch(0.72 0.13 75);
-  --chart-5: oklch(0.6 0.05 260);
+  --chart-5: oklch(0.52 0.03 255);
   --sidebar: oklch(0.985 0.006 85);
-  --sidebar-foreground: oklch(0.2 0.03 260);
-  --sidebar-primary: oklch(0.27 0.075 260);
+  --sidebar-foreground: oklch(0.22 0.04 262);
+  --sidebar-primary: oklch(0.25 0.075 262);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.95 0.007 85);
-  --sidebar-accent-foreground: oklch(0.27 0.075 260);
-  --sidebar-border: oklch(0.88 0.008 85);
-  --sidebar-ring: oklch(0.27 0.075 260);
+  --sidebar-accent: oklch(0.945 0.02 240);
+  --sidebar-accent-foreground: oklch(0.25 0.075 262);
+  --sidebar-border: oklch(0.86 0.018 245);
+  --sidebar-ring: oklch(0.47 0.19 263);
+  --gradient-wordmark: linear-gradient(100deg, var(--navy) 35%, var(--cobalt) 100%);
 }
 
 @layer base {
@@ -137,9 +149,19 @@
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.012em; text-wrap: balance; }
 }
 @utility num { font-variant-numeric: tabular-nums; }
-@utility kicker { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--highlight); }
-@utility meta { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.01em; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-@utility headline-link { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 0.2s; &:hover { background-size: 100% 1px; } }
-@utility prose-article {
-  font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.7;
+@utility kicker { font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cobalt); }
+@utility meta { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.01em; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+@utility label-caps { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+@utility headline-link { text-decoration: none; background-image: linear-gradient(var(--cobalt), var(--cobalt)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 0.3s ease, color 0.2s; &:hover { background-size: 100% 1px; color: var(--navy); } }
+@utility prose-article { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.7; }
+@utility wordmark-text { background-image: var(--gradient-wordmark); background-clip: text; color: transparent; }
+@utility img-zoom { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s; }
+@utility skeleton { background: linear-gradient(90deg, var(--ice), var(--card), var(--ice)); background-size: 200% 100%; animation: ecofin-shimmer 1.6s linear infinite; }
+@utility rise { animation: ecofin-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes ecofin-shimmer { to { background-position: -200% 0; } }
+@keyframes ecofin-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
