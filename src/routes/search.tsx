@@ -2,6 +2,7 @@ import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { StoryRow } from "@/components/news/Story";
+import { useLang } from "@/lib/i18n/context";
 import { getNews } from "@/lib/news.functions";
 import { useNow } from "@/lib/news/time";
 
@@ -35,6 +36,7 @@ function SearchPage() {
   const navigate = Route.useNavigate();
   const [text, setText] = useState(q);
   const now = useNow();
+  const { t } = useLang();
   useEffect(() => {
     setText(q);
   }, [q]);
@@ -44,8 +46,10 @@ function SearchPage() {
     enabled: term.length > 1,
   });
   return (
-    <div className="mx-auto max-w-[760px] px-5 pt-12 sm:px-8">
-      <h1 className="text-[2.4rem] font-medium leading-none text-ink">Search</h1>
+    <div className="mx-auto max-w-[780px] px-4 pt-8 sm:px-8 sm:pt-12">
+      <h1 className="text-[clamp(2rem,5vw,3rem)] font-bold italic leading-none text-ink">
+        {t.search.title}
+      </h1>
       <form
         role="search"
         className="mt-6 flex border-b-2 border-ink"
@@ -55,36 +59,40 @@ function SearchPage() {
         }}
       >
         <label htmlFor="q" className="sr-only">
-          Search headlines
+          {t.search.labelAria}
         </label>
         <input
           id="q"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Search headlines and excerpts"
-          className="min-w-0 flex-1 bg-transparent py-3 font-serif text-xl outline-hidden placeholder:text-muted-foreground"
+          placeholder={t.search.placeholder}
+          className="min-w-0 flex-1 bg-transparent py-3 font-serif text-lg outline-hidden placeholder:text-muted-foreground sm:text-xl"
         />
-        <button type="submit" className="shrink-0 px-2 font-sans text-sm font-semibold text-ink">
-          Search
+        <button
+          type="submit"
+          className="shrink-0 px-3 font-sans text-xs font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:text-cobalt"
+        >
+          {t.search.submit}
         </button>
       </form>
-      <p className="meta mt-3">Searches the stories currently in the publishers' feeds.</p>
+      <p className="meta mt-3">{t.search.helper}</p>
       <div className="mt-8">
-        {term.length === 1 && <p className="meta">Enter at least 2 characters to search.</p>}
-        {term.length > 1 && isFetching && !data && <p className="meta">Searching…</p>}
+        {term.length === 1 && <p className="meta">{t.search.minChars}</p>}
+        {term.length > 1 && isFetching && !data && <p className="meta">{t.search.searching}</p>}
         {term.length > 1 && isError && (
           <p className="meta">
-            Search couldn't reach the feeds.{" "}
-            <button type="button" onClick={() => void refetch()} className="underline text-ink">
-              Try again
+            {t.search.error}{" "}
+            <button type="button" onClick={() => void refetch()} className="text-ink underline">
+              {t.common.tryAgain}
             </button>
           </p>
         )}
         {data && (
           <>
-            <p className="meta mb-6">
-              {data.total} {data.total === 1 ? "story" : "stories"} for “{term}”
-            </p>
+            <p className="meta mb-6">{t.search.resultsCount(data.total, term)}</p>
+            {data.total === 0 && (
+              <p className="font-serif text-lg text-slate">{t.search.noResults(term)}</p>
+            )}
             {data.items.map((i) => (
               <StoryRow key={i.id} item={i} now={now} />
             ))}

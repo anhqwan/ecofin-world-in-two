@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { categoryLabel } from "@/lib/news/sources";
+import { useLang } from "@/lib/i18n/context";
+import { formatAbsTime, formatRelTime } from "@/lib/i18n/format";
 import type { NewsItem } from "@/lib/news/types";
-import { absTime, relTime } from "@/lib/news/time";
 
 /** Typographic stand-in when a story has no image or it fails to load. Uses only real data. */
 export function ImageFallback({
@@ -16,6 +16,7 @@ export function ImageFallback({
   className?: string;
   tone?: "ice" | "navy";
 }) {
+  const { lang, t, catLabel } = useLang();
   const dark = tone === "navy";
   return (
     <div
@@ -40,13 +41,13 @@ export function ImageFallback({
         {item.source.charAt(0)}
       </span>
       <div className="relative flex h-full flex-col justify-between p-5 @md:p-9 @2xl:p-12">
-        <span className={`kicker ${dark ? "text-sky" : ""}`}>No image available</span>
+        <span className={`kicker ${dark ? "text-sky" : ""}`}>{t.story.noImage}</span>
         <p
           className={`hidden font-display text-[clamp(1.4rem,9cqw,4.5rem)] font-bold italic leading-[0.95] tracking-[-0.02em] @xs:block ${
             dark ? "text-primary-foreground/90" : "text-navy/80"
           }`}
         >
-          {categoryLabel(item.category)}
+          {catLabel(item.category)}
         </p>
         <span className="flex items-end justify-between gap-3">
           <span>
@@ -59,7 +60,7 @@ export function ImageFallback({
             dateTime={item.publishedAt}
             className="hidden font-sans text-[0.68rem] uppercase tracking-[0.12em] opacity-70 @sm:block"
           >
-            {absTime(item.publishedAt)}
+            {formatAbsTime(item.publishedAt, lang)}
           </time>
         </span>
       </div>
@@ -117,14 +118,19 @@ export function StoryMeta({
   showCategory?: boolean;
   className?: string;
 }) {
+  const { lang, t, catLabel, storyLang } = useLang();
+  const origLang = storyLang(item.sourceId);
   return (
     <p className={`meta flex flex-wrap items-center gap-x-2 gap-y-1 ${className}`}>
-      {showCategory && <span className="kicker">{categoryLabel(item.category)}</span>}
+      {showCategory && <span className="kicker">{catLabel(item.category)}</span>}
       {showCategory && <span aria-hidden className="h-2.5 w-px bg-border" />}
+      <span className="lang-tag" title={t.story.originalLang(origLang)}>
+        {origLang.toUpperCase()}
+      </span>
       <span className="font-semibold text-navy">{item.source}</span>
       <span aria-hidden>·</span>
-      <time dateTime={item.publishedAt} title={absTime(item.publishedAt)}>
-        {now ? relTime(item.publishedAt, now) : absTime(item.publishedAt)}
+      <time dateTime={item.publishedAt} title={formatAbsTime(item.publishedAt, lang)}>
+        {now ? formatRelTime(item.publishedAt, now, lang) : formatAbsTime(item.publishedAt, lang)}
       </time>
     </p>
   );
@@ -149,24 +155,26 @@ export function LeadStory({
   item,
   now,
   asH1 = false,
+  showCategory = true,
 }: {
   item: NewsItem;
   now: number | null;
   asH1?: boolean;
+  showCategory?: boolean;
 }) {
   const Heading = asH1 ? "h1" : "h2";
   return (
     <article className="group rise">
       <StoryImage item={item} ratio="16 / 10" priority />
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]">
-        <div>
-          <StoryMeta item={item} now={now} showCategory />
-          <Heading className="mt-3 text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.02em] text-ink sm:text-[3.2rem]">
+      <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14.5rem)] lg:gap-6">
+        <div className="min-w-0">
+          <StoryMeta item={item} now={now} showCategory={showCategory} />
+          <Heading className="mt-2.5 text-[clamp(1.65rem,4.8vw,3.15rem)] font-bold italic leading-[1.06] tracking-[-0.02em] text-ink sm:mt-3">
             <StoryLink item={item}>{item.title}</StoryLink>
           </Heading>
         </div>
         {item.description && (
-          <p className="border-l-2 border-cobalt pl-4 font-serif text-[1rem] italic leading-relaxed text-foreground/80 lg:mt-8 line-clamp-6">
+          <p className="line-clamp-5 border-l-2 border-cobalt pl-4 font-serif text-[0.98rem] leading-relaxed text-foreground/85 lg:mt-8 lg:line-clamp-6">
             {item.description}
           </p>
         )}
@@ -191,9 +199,59 @@ export function SecondaryStory({
     <article className="group">
       <StoryImage item={item} ratio={ratio} className="mb-4" />
       <StoryMeta item={item} now={now} showCategory={showCategory} />
-      <h3 className="mt-2 text-[1.3rem] font-semibold leading-[1.15] text-ink">
+      <h3 className="mt-2 text-[1.22rem] font-semibold leading-[1.18] text-ink sm:text-[1.3rem]">
         <StoryLink item={item}>{item.title}</StoryLink>
       </h3>
+    </article>
+  );
+}
+
+/** Text-led feature treatment (Economy & Policy): large serif headline + excerpt, no thumbnail. */
+export function FeatureTextStory({
+  item,
+  now,
+  showCategory = false,
+}: {
+  item: NewsItem;
+  now: number | null;
+  showCategory?: boolean;
+}) {
+  return (
+    <article className="border-l-2 border-cobalt pl-5">
+      <StoryMeta item={item} now={now} showCategory={showCategory} />
+      <h3 className="mt-2.5 text-[1.5rem] font-bold leading-[1.12] text-ink sm:text-[1.85rem]">
+        <StoryLink item={item}>{item.title}</StoryLink>
+      </h3>
+      {item.description && (
+        <p className="mt-3 line-clamp-4 font-serif text-[1rem] leading-relaxed text-foreground/80">
+          {item.description}
+        </p>
+      )}
+    </article>
+  );
+}
+
+/** Compact numbered row for dense financial & market desks. */
+export function DenseNumberedRow({
+  item,
+  now,
+  n,
+}: {
+  item: NewsItem;
+  now: number | null;
+  n: number;
+}) {
+  return (
+    <article className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-3 border-b border-border py-3.5 first:pt-0 last:border-b-0">
+      <span className="num font-display text-[1.45rem] font-bold italic leading-none text-cobalt/80">
+        {String(n).padStart(2, "0")}
+      </span>
+      <div className="min-w-0">
+        <h3 className="text-[1.05rem] font-semibold leading-snug text-ink sm:text-[1.12rem]">
+          <StoryLink item={item}>{item.title}</StoryLink>
+        </h3>
+        <StoryMeta item={item} now={now} className="mt-1.5" />
+      </div>
     </article>
   );
 }
@@ -260,11 +318,12 @@ export function dedupeImages(items: NewsItem[], seen = new Set<string>()): NewsI
 }
 
 export function StorySkeleton() {
+  const { t } = useLang();
   return (
     <div
-      className="mx-auto max-w-[1240px] px-5 pt-10 sm:px-8"
+      className="mx-auto max-w-[1240px] px-4 pt-8 sm:px-8 sm:pt-10"
       aria-busy="true"
-      aria-label="Loading stories"
+      aria-label={t.common.loadingStories}
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
         <div>

@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { NewsFront } from "@/components/news/NewsFront";
+import { HomeFront } from "@/components/news/HomeFront";
+import { useLang } from "@/lib/i18n/context";
 import { newsQuery } from "@/lib/news/queries";
 
 export const Route = createFileRoute("/")({
@@ -24,27 +25,33 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(newsQuery()),
   component: Home,
   errorComponent: HomeError,
-  notFoundComponent: () => (
+  notFoundComponent: HomeNotFound,
+});
+
+function HomeNotFound() {
+  const { t } = useLang();
+  return (
     <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
-      <p className="font-serif text-xl text-ink">Page not found.</p>
+      <p className="font-serif text-xl text-ink">{t.common.notFoundTitle}</p>
       <Link to="/" className="meta mt-3 inline-block underline">
-        Back to latest news
+        {t.common.backToLatest}
       </Link>
     </div>
-  ),
-});
+  );
+}
 
 function HomeError() {
   const router = useRouter();
+  const { t } = useLang();
   return (
     <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
-      <p className="font-serif text-xl text-ink">Couldn't load the latest headlines right now.</p>
+      <p className="font-serif text-xl text-ink">{t.common.homeError}</p>
       <button
         type="button"
         onClick={() => void router.invalidate()}
         className="meta mt-4 border border-ink px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-background"
       >
-        Try again
+        {t.common.tryAgain}
       </button>
     </div>
   );
@@ -52,5 +59,5 @@ function HomeError() {
 
 function Home() {
   const { data } = useSuspenseQuery(newsQuery());
-  return <NewsFront items={data.items} meta={data.meta} />;
+  return <HomeFront items={data.items} meta={data.meta} />;
 }

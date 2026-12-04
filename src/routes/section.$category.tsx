@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
-import { NewsFront } from "@/components/news/NewsFront";
+import { SectionFront } from "@/components/news/SectionFront";
+import { useLang } from "@/lib/i18n/context";
 import { categoryLabel, isCategory } from "@/lib/news/sources";
 import { newsQuery } from "@/lib/news/queries";
 
@@ -27,28 +28,34 @@ export const Route = createFileRoute("/section/$category")({
     };
   },
   component: Section,
-  notFoundComponent: () => (
-    <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
-      <p className="font-serif text-xl">This section doesn't exist.</p>
-      <Link to="/" className="meta mt-3 inline-block underline">
-        Back to latest news
-      </Link>
-    </div>
-  ),
+  notFoundComponent: SectionNotFound,
   errorComponent: SectionError,
 });
 
-function SectionError() {
-  const router = useRouter();
+function SectionNotFound() {
+  const { t } = useLang();
   return (
     <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
-      <p className="font-serif text-xl text-ink">This section couldn't be loaded.</p>
+      <p className="font-serif text-xl text-ink">{t.section.notFound}</p>
+      <Link to="/" className="meta mt-3 inline-block underline">
+        {t.common.backToLatest}
+      </Link>
+    </div>
+  );
+}
+
+function SectionError() {
+  const router = useRouter();
+  const { t } = useLang();
+  return (
+    <div className="mx-auto max-w-[1200px] px-5 py-20 text-center sm:px-8">
+      <p className="font-serif text-xl text-ink">{t.section.loadError}</p>
       <button
         type="button"
         onClick={() => void router.invalidate()}
         className="meta mt-4 border border-ink px-4 py-2 font-semibold text-ink hover:bg-ink hover:text-background"
       >
-        Try again
+        {t.common.tryAgain}
       </button>
     </div>
   );
@@ -56,7 +63,7 @@ function SectionError() {
 
 function Section() {
   const { category } = Route.useParams();
-  const { label } = Route.useLoaderData();
   const { data } = useSuspenseQuery(newsQuery(category));
-  return <NewsFront items={data.items} meta={data.meta} title={label} showCategory={false} />;
+  if (!isCategory(category)) return null;
+  return <SectionFront category={category} items={data.items} meta={data.meta} />;
 }

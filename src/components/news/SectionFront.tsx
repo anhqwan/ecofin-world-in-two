@@ -1,0 +1,180 @@
+import { Link } from "@tanstack/react-router";
+import { useLang } from "@/lib/i18n/context";
+import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
+import type { NewsItem, NewsMeta } from "@/lib/news/types";
+import { useNow } from "@/lib/news/time";
+import { Freshness } from "./Freshness";
+import { EmptyNews } from "./NewsFront";
+import {
+  DenseNumberedRow,
+  FeatureTextStory,
+  LeadStory,
+  SecondaryStory,
+  StoryLink,
+  StoryMeta,
+  StoryRow,
+  dedupeImages,
+} from "./Story";
+
+export function SectionFront({
+  category,
+  items: raw,
+  meta,
+}: {
+  category: CategoryId;
+  items: NewsItem[];
+  meta: NewsMeta;
+}) {
+  const now = useNow();
+  const { t, catLabel, catIntro } = useLang();
+  const items = dedupeImages(raw);
+
+  const lead = items.find((i) => i.image) ?? items[0];
+  const rest = items.filter((i) => i !== lead);
+  const isDense = category === "finance" || category === "markets";
+  const isPolicy = category === "economy";
+  const sideCount = isDense ? 4 : 3;
+  const side = rest.slice(0, sideCount);
+  const remaining = rest.slice(sideCount);
+
+  return (
+    <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
+      <Freshness meta={meta} />
+
+      <header className="mt-7 grid gap-4 border-b-2 border-ink pb-6 sm:mt-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+        <div className="min-w-0">
+          <p className="kicker">{t.section.kicker}</p>
+          <h1 className="mt-2 text-[clamp(2.25rem,6vw,4.4rem)] font-bold italic leading-[0.98] tracking-[-0.03em] text-ink">
+            {catLabel(category)}
+          </h1>
+          <p className="mt-3 max-w-2xl font-serif text-[1.05rem] leading-relaxed text-slate">
+            {catIntro(category)}
+          </p>
+        </div>
+        <p className="meta sm:text-right">
+          {t.section.count(raw.length)}
+          <br />
+          {t.section.newestFirst}
+        </p>
+      </header>
+
+      {!lead ? (
+        <div className="mt-10">
+          <EmptyNews message={t.home.empty} />
+        </div>
+      ) : (
+        <>
+          {/* Section lead + category-specific secondary treatment */}
+          <section
+            aria-label={t.section.featured}
+            className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border"
+          >
+            <div className="lg:pr-10">
+              <LeadStory item={lead} now={now} showCategory={false} />
+            </div>
+
+            {side.length > 0 && (
+              <div className="lg:pl-10">
+                <p className="label-caps mb-5 border-b border-border pb-2 text-navy">
+                  {t.section.featured}
+                </p>
+                {isDense ? (
+                  <div>
+                    {side.map((s, idx) => (
+                      <DenseNumberedRow key={s.id} item={s} now={now} n={idx + 1} />
+                    ))}
+                  </div>
+                ) : isPolicy ? (
+                  <div className="space-y-6">
+                    {side[0] && <FeatureTextStory item={side[0]} now={now} />}
+                    {side.slice(1).map((s) => (
+                      <article key={s.id} className="border-t border-border pt-5">
+                        <StoryMeta item={s} now={now} />
+                        <h3 className="mt-1.5 text-[1.2rem] font-semibold leading-snug text-ink">
+                          <StoryLink item={s}>{s.title}</StoryLink>
+                        </h3>
+                        {s.description && (
+                          <p className="mt-2 line-clamp-2 font-serif text-[0.94rem] leading-relaxed text-muted-foreground">
+                            {s.description}
+                          </p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-1">
+                    {side[0] && (
+                      <SecondaryStory
+                        item={side[0]}
+                        now={now}
+                        ratio="16 / 10"
+                        showCategory={false}
+                      />
+                    )}
+                    {side.slice(1).map((s) => (
+                      <article key={s.id} className="border-t border-border pt-5">
+                        <StoryMeta item={s} now={now} />
+                        <h3 className="mt-1.5 text-[1.18rem] font-semibold leading-snug text-ink">
+                          <StoryLink item={s}>{s.title}</StoryLink>
+                        </h3>
+                        {s.description && (
+                          <p className="mt-2 line-clamp-2 font-serif text-[0.94rem] leading-relaxed text-muted-foreground">
+                            {s.description}
+                          </p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+
+          {/* All headlines in section + sidebar */}
+          {remaining.length > 0 && (
+            <section
+              aria-labelledby="section-all-h"
+              className="mt-14 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]"
+            >
+              <div>
+                <h2
+                  id="section-all-h"
+                  className="label-caps flex items-center gap-2.5 border-t-2 border-ink pt-3"
+                >
+                  <span aria-hidden className="h-2 w-2 bg-cobalt" />
+                  {t.section.allHeadlines}
+                </h2>
+                <div className="mt-6">
+                  {remaining.map((s) => (
+                    <StoryRow key={s.id} item={s} now={now} showCategory={false} />
+                  ))}
+                </div>
+              </div>
+              <aside className="hidden lg:block">
+                <div className="sticky top-6 space-y-6">
+                  <nav aria-label={t.home.browseAria} className="border-t-2 border-ink pt-3">
+                    <p className="label-caps">{t.home.browse}</p>
+                    <ul className="mt-2">
+                      {CATEGORIES.map((c) => (
+                        <li key={c.id} className="border-b border-border">
+                          <Link
+                            to="/section/$category"
+                            params={{ category: c.id }}
+                            className="flex justify-between py-2.5 font-display text-[1.1rem] text-ink transition-colors hover:text-cobalt"
+                            activeProps={{ className: "italic text-cobalt" }}
+                          >
+                            {catLabel(c.id)} <span aria-hidden>→</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                </div>
+              </aside>
+            </section>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

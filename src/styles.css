@@ -153,7 +153,9 @@
 @utility meta { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.01em; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 @utility label-caps { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
 @utility headline-link { text-decoration: none; background-image: linear-gradient(var(--cobalt), var(--cobalt)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 0.3s ease, color 0.2s; &:hover { background-size: 100% 1px; color: var(--navy); } }
-@utility prose-article { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.7; }
+@utility prose-article { font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.75; max-width: 65ch; }
+@utility lang-tag { font-family: var(--font-sans); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.1rem 0.35rem; border: 1px solid var(--border); color: var(--navy); background: var(--card); line-height: 1.3; }
+@utility nav-fade { mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 24px), transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 24px), transparent 100%); }
 @utility wordmark-text { background-image: var(--gradient-wordmark); background-clip: text; color: transparent; }
 @utility img-zoom { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s; }
 @utility skeleton { background: linear-gradient(90deg, var(--ice), var(--card), var(--ice)); background-size: 200% 100%; animation: ecofin-shimmer 1.6s linear infinite; }
