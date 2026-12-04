@@ -3,6 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { StoryRow } from "@/components/news/Story";
 import { useLang } from "@/lib/i18n/context";
+import { en } from "@/lib/i18n/en";
+import { getLangPreference } from "@/lib/i18n/lang.functions";
+import { vi } from "@/lib/i18n/vi";
 import { getNews } from "@/lib/news.functions";
 import { useNow } from "@/lib/news/time";
 
@@ -17,17 +20,21 @@ export const Route = createFileRoute("/search")({
   validateSearch: (s: Record<string, unknown>) => ({
     q: typeof s["q"] === "string" ? s["q"].slice(0, 200) : "",
   }),
-  head: () => ({
-    meta: [
-      { title: "Search — EcoFin" },
-      { name: "description", content: "Search current economics and finance headlines on EcoFin." },
-      { property: "og:title", content: "Search — EcoFin" },
-      { property: "og:description", content: "Search current economics and finance headlines." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  loader: async () => ({ lang: await getLangPreference() }),
+  head: ({ loaderData }) => {
+    const t = loaderData?.lang === "en" ? en : vi;
+    return {
+      meta: [
+        { title: t.search.headTitle },
+        { name: "description", content: t.search.headDesc },
+        { property: "og:title", content: t.search.headTitle },
+        { property: "og:description", content: t.search.headDesc },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+        { name: "robots", content: "noindex" },
+      ],
+    };
+  },
   component: SearchPage,
 });
 

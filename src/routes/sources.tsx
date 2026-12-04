@@ -2,7 +2,10 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { Freshness } from "@/components/news/Freshness";
 import { useLang } from "@/lib/i18n/context";
+import { en } from "@/lib/i18n/en";
 import { formatAbsTime } from "@/lib/i18n/format";
+import { getLangPreference } from "@/lib/i18n/lang.functions";
+import { vi } from "@/lib/i18n/vi";
 import { getSources } from "@/lib/news.functions";
 
 const sourcesQuery = queryOptions({
@@ -12,23 +15,26 @@ const sourcesQuery = queryOptions({
 });
 
 export const Route = createFileRoute("/sources")({
-  head: () => ({
-    meta: [
-      { title: "Sources & method — EcoFin" },
-      {
-        name: "description",
-        content: "Which publisher feeds EcoFin reads, how often, and whether each is responding.",
-      },
-      { property: "og:title", content: "Sources & method — EcoFin" },
-      {
-        property: "og:description",
-        content: "The publisher feeds behind EcoFin and their current status.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(sourcesQuery),
+  loader: async ({ context }) => {
+    const [lang] = await Promise.all([
+      getLangPreference(),
+      context.queryClient.ensureQueryData(sourcesQuery),
+    ]);
+    return { lang };
+  },
+  head: ({ loaderData }) => {
+    const t = loaderData?.lang === "en" ? en : vi;
+    return {
+      meta: [
+        { title: t.sources.headTitle },
+        { name: "description", content: t.sources.headDesc },
+        { property: "og:title", content: t.sources.headTitle },
+        { property: "og:description", content: t.sources.headDesc },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
   component: Sources,
   errorComponent: SourcesError,
   notFoundComponent: SourcesNotFound,
@@ -115,10 +121,7 @@ function Sources() {
                     {s.ok ? (
                       <span>{t.sources.okStatus(s.itemCount)}</span>
                     ) : (
-                      <span className="text-highlight">
-                        {t.sources.unavailable}
-                        {s.error ? ` (${s.error})` : ""}
-                      </span>
+                      <span className="text-highlight">{t.sources.unavailable}</span>
                     )}
                   </td>
                 </tr>

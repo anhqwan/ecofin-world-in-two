@@ -2,27 +2,32 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { HomeFront } from "@/components/news/HomeFront";
 import { useLang } from "@/lib/i18n/context";
+import { en } from "@/lib/i18n/en";
+import { getLangPreference } from "@/lib/i18n/lang.functions";
+import { vi } from "@/lib/i18n/vi";
 import { newsQuery } from "@/lib/news/queries";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "EcoFin — Economics & finance news" },
-      {
-        name: "description",
-        content:
-          "The latest economics and finance headlines from Vietnamese and international publishers, with links to the original reporting.",
-      },
-      { property: "og:title", content: "EcoFin — Economics & finance news" },
-      {
-        property: "og:description",
-        content: "Latest economics and finance headlines from Vietnam and the world.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(newsQuery()),
+  loader: async ({ context }) => {
+    const [lang] = await Promise.all([
+      getLangPreference(),
+      context.queryClient.ensureQueryData(newsQuery()),
+    ]);
+    return { lang };
+  },
+  head: ({ loaderData }) => {
+    const t = loaderData?.lang === "en" ? en : vi;
+    return {
+      meta: [
+        { title: t.siteTitle },
+        { name: "description", content: t.siteDescription },
+        { property: "og:title", content: t.siteTitle },
+        { property: "og:description", content: t.siteDescription },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
   component: Home,
   errorComponent: HomeError,
   notFoundComponent: HomeNotFound,

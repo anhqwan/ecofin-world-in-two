@@ -2,26 +2,35 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { SectionFront } from "@/components/news/SectionFront";
 import { useLang } from "@/lib/i18n/context";
-import { categoryLabel, isCategory } from "@/lib/news/sources";
+import { en } from "@/lib/i18n/en";
+import { getLangPreference } from "@/lib/i18n/lang.functions";
+import { vi } from "@/lib/i18n/vi";
+import { isCategory } from "@/lib/news/sources";
 import { newsQuery } from "@/lib/news/queries";
 
 export const Route = createFileRoute("/section/$category")({
   loader: async ({ context, params }) => {
     if (!isCategory(params.category)) throw notFound();
-    await context.queryClient.ensureQueryData(newsQuery(params.category));
-    return { label: categoryLabel(params.category) };
+    const [lang] = await Promise.all([
+      getLangPreference(),
+      context.queryClient.ensureQueryData(newsQuery(params.category)),
+    ]);
+    const dict = lang === "en" ? en : vi;
+    const label = dict.categories[params.category];
+    return {
+      title: dict.section.headTitle(label),
+      description: dict.section.headDesc(label),
+    };
   },
   head: ({ loaderData }) => {
-    const t = loaderData ? `${loaderData.label} — EcoFin` : "Section — EcoFin";
-    const d = loaderData
-      ? `Latest ${loaderData.label} news from Vietnamese and international publishers.`
-      : "EcoFin news section.";
+    const title = loaderData?.title ?? vi.section.headTitle(vi.section.kicker);
+    const description = loaderData?.description ?? vi.siteDescription;
     return {
       meta: [
-        { title: t },
-        { name: "description", content: d },
-        { property: "og:title", content: t },
-        { property: "og:description", content: d },
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },
       ],

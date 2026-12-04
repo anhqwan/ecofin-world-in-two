@@ -51,7 +51,7 @@ export const vi = {
   },
   home: {
     topStories: "Tiêu điểm",
-    topStoriesNote: "Chọn tự động theo thời gian và cân bằng nguồn",
+    topStoriesNote: "Tự động theo thời gian, cân bằng nguồn và ngôn ngữ VI/EN",
     alsoLeading: "Đáng chú ý khác",
     moreTopAria: "Tin tiêu điểm khác",
     topStoryAria: "Tin chính",
@@ -81,6 +81,8 @@ export const vi = {
       `Tin tức ${label} mới nhất từ các tòa soạn Việt Nam và quốc tế trên EcoFin.`,
   },
   story: {
+    headTitleFallback: "Bản tin — EcoFin",
+    headDescription: (src: string) => `Bản tin từ ${src}, với liên kết tới bài viết gốc.`,
     source: "Nguồn",
     published: "Xuất bản",
     originalLang: (lang: "vi" | "en") =>

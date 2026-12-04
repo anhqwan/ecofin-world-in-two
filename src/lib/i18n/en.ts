@@ -51,7 +51,7 @@ export const en = {
   },
   home: {
     topStories: "Top Stories",
-    topStoriesNote: "Selected automatically by recency and source balance",
+    topStoriesNote: "Automatic: recency, source balance and VI/EN balance",
     alsoLeading: "Also leading now",
     moreTopAria: "More top stories",
     topStoryAria: "Top story",
@@ -82,6 +82,8 @@ export const en = {
       `Latest ${label} news from Vietnamese and international publishers on EcoFin.`,
   },
   story: {
+    headTitleFallback: "Story — EcoFin",
+    headDescription: (src: string) => `A story from ${src}, linked to the original report.`,
     source: "Source",
     published: "Published",
     originalLang: (lang: "vi" | "en") =>

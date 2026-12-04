@@ -4,8 +4,11 @@ import { ArrowUpRight } from "lucide-react";
 import { StoryImage, StoryLink, StoryMeta, StoryRow, dedupeImages } from "@/components/news/Story";
 import { useImageDimensions } from "@/components/news/useImageDimensions";
 import { useLang } from "@/lib/i18n/context";
+import { en } from "@/lib/i18n/en";
 import { COVER_IMAGE_MIN, imageMeetsSlot } from "@/lib/imageQuality";
 import { formatAbsTime, formatRelTime } from "@/lib/i18n/format";
+import { getLangPreference } from "@/lib/i18n/lang.functions";
+import { vi } from "@/lib/i18n/vi";
 import { getStory } from "@/lib/news.functions";
 import { newsQuery } from "@/lib/news/queries";
 import { useNow } from "@/lib/news/time";
@@ -19,17 +22,23 @@ const storyQuery = (id: string) =>
 
 export const Route = createFileRoute("/story/$id")({
   loader: async ({ context, params }) => {
-    const r = await context.queryClient.ensureQueryData(storyQuery(params.id));
+    const [r, lang] = await Promise.all([
+      context.queryClient.ensureQueryData(storyQuery(params.id)),
+      getLangPreference(),
+    ]);
     if (!r.item) throw notFound();
+    const dict = lang === "en" ? en : vi;
     return {
       title: r.item.title,
-      description: r.item.description ?? `${r.item.source} report`,
+      description: r.item.description ?? dict.story.headDescription(r.item.source),
       image: r.item.image,
     };
   },
   head: ({ loaderData }) => {
     if (!loaderData)
-      return { meta: [{ title: "Story — EcoFin" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [{ title: vi.story.headTitleFallback }, { name: "robots", content: "noindex" }],
+      };
     const t = `${loaderData.title} — EcoFin`;
     return {
       meta: [
