@@ -3,7 +3,9 @@ import { useLang } from "@/lib/i18n/context";
 import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
 import type { NewsItem, NewsMeta } from "@/lib/news/types";
 import { useNow } from "@/lib/news/time";
+import { chooseAdequateLead } from "@/lib/imageQuality";
 import { Freshness } from "./Freshness";
+import { useImageDimensions } from "./useImageDimensions";
 import { EmptyNews } from "./NewsFront";
 import {
   DenseNumberedRow,
@@ -29,8 +31,14 @@ export function SectionFront({
   const { t, catLabel, catIntro } = useLang();
   const items = dedupeImages(raw);
 
-  const lead = items.find((i) => i.image) ?? items[0];
-  const rest = items.filter((i) => i !== lead);
+  const initialLead = items.find((i) => i.image) ?? items[0];
+  const leadOptions = initialLead
+    ? [initialLead, ...items.filter((i) => i.id !== initialLead.id && i.image).slice(0, 7)]
+    : [];
+  const leadImageUrls = leadOptions.map((item) => item.image);
+  const measurements = useImageDimensions(leadImageUrls);
+  const lead = chooseAdequateLead(leadOptions, measurements);
+  const rest = items.filter((i) => i.id !== lead?.id);
   const isDense = category === "finance" || category === "markets";
   const isPolicy = category === "economy";
   const sideCount = isDense ? 4 : 3;

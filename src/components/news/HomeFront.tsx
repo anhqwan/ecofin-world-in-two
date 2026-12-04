@@ -5,6 +5,8 @@ import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
 import type { NewsItem, NewsMeta } from "@/lib/news/types";
 import { useNow } from "@/lib/news/time";
 import { selectTopStories } from "@/lib/ranking";
+import { chooseAdequateLead } from "@/lib/imageQuality";
+import { useImageDimensions } from "./useImageDimensions";
 import { Freshness } from "./Freshness";
 import { EmptyNews } from "./NewsFront";
 import {
@@ -59,8 +61,16 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const { t, catLabel } = useLang();
   const items = dedupeImages(raw);
 
-  const { lead, side, ranked, topIds } = selectTopStories(items);
-  const used = new Set<string>(topIds);
+  const selection = selectTopStories(items);
+  const candidateImages = selection.top.map((item) => item.image);
+  const measurements = useImageDimensions(candidateImages);
+  const lead = chooseAdequateLead(selection.top, measurements);
+  const orderedTop = lead
+    ? [lead, ...selection.top.filter((item) => item.id !== lead.id)]
+    : selection.top;
+  const side = orderedTop.slice(1, 3);
+  const ranked = orderedTop.slice(3);
+  const used = new Set<string>(selection.topIds);
 
   const takeCategory = (cat: CategoryId, count: number) => {
     const list = items.filter((i) => i.category === cat && !used.has(i.id)).slice(0, count);

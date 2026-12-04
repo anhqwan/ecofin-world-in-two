@@ -2,7 +2,9 @@ import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { StoryImage, StoryLink, StoryMeta, StoryRow, dedupeImages } from "@/components/news/Story";
+import { useImageDimensions } from "@/components/news/useImageDimensions";
 import { useLang } from "@/lib/i18n/context";
+import { COVER_IMAGE_MIN, imageMeetsSlot } from "@/lib/imageQuality";
 import { formatAbsTime, formatRelTime } from "@/lib/i18n/format";
 import { getStory } from "@/lib/news.functions";
 import { newsQuery } from "@/lib/news/queries";
@@ -86,10 +88,15 @@ function Story() {
   const { data: allNews } = useQuery(newsQuery());
   const now = useNow();
   const { lang, t, catLabel, storyLang } = useLang();
+  const coverImages = [data.item?.image];
+  const coverMeasurements = useImageDimensions(coverImages);
   const item = data.item;
   if (!item) return null;
 
   const origLang = storyLang(item.sourceId);
+  const coverSize = item.image ? coverMeasurements[item.image] : undefined;
+  const coverUnsuitable =
+    coverSize === null || (coverSize !== undefined && !imageMeetsSlot(coverSize, COVER_IMAGE_MIN));
   const seenImgs = new Set(item.image ? [item.image] : []);
   const related = dedupeImages(data.related, seenImgs);
   const relatedIds = new Set([item.id, ...related.map((r) => r.id)]);
@@ -137,10 +144,18 @@ function Story() {
       </header>
       {item.image && (
         <figure className="mx-auto mt-8 max-w-[1000px] sm:mt-10">
-          <StoryImage item={item} ratio="16 / 9" priority fallback={false} />
-          <figcaption className="meta mt-2 text-right">
-            {t.story.imageCredit(item.source)}
-          </figcaption>
+          <StoryImage
+            item={item}
+            ratio="16 / 9"
+            priority
+            minWidth={COVER_IMAGE_MIN.width}
+            minHeight={COVER_IMAGE_MIN.height}
+          />
+          {!coverUnsuitable && (
+            <figcaption className="meta mt-2 text-right">
+              {t.story.imageCredit(item.source)}
+            </figcaption>
+          )}
         </figure>
       )}
       <div className="mx-auto max-w-[65ch]">

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n/context";
 import { formatAbsTime, formatRelTime } from "@/lib/i18n/format";
+import { imageMeetsSlot } from "@/lib/imageQuality";
 import type { NewsItem } from "@/lib/news/types";
 
 /** Typographic stand-in when a story has no image or it fails to load. Uses only real data. */
@@ -74,21 +75,36 @@ export function StoryImage({
   priority = false,
   className = "",
   fallback = true,
+  minWidth = 1,
+  minHeight = 1,
 }: {
   item: NewsItem;
   ratio: string;
   priority?: boolean;
   className?: string;
   fallback?: boolean;
+  minWidth?: number;
+  minHeight?: number;
 }) {
-  const [failed, setFailed] = useState(false);
+  const [rejectedSrc, setRejectedSrc] = useState<string | null>(null);
   const ref = useRef<HTMLImageElement>(null);
-  // An image that failed before hydration never fires onError; detect it after mount.
+
+  // Catch failures that happened before hydration and reject small images for large slots.
   useEffect(() => {
     const el = ref.current;
-    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
-  }, []);
-  if (!item.image || failed)
+    if (!el?.complete || !item.image) return;
+    if (
+      el.naturalWidth === 0 ||
+      !imageMeetsSlot(
+        { width: el.naturalWidth, height: el.naturalHeight },
+        { width: minWidth, height: minHeight },
+      )
+    ) {
+      setRejectedSrc(item.image);
+    }
+  }, [item.image, minWidth, minHeight]);
+
+  if (!item.image || rejectedSrc === item.image)
     return fallback ? <ImageFallback item={item} ratio={ratio} className={className} /> : null;
   return (
     <div className={`overflow-hidden bg-ice ${className}`} style={{ aspectRatio: ratio }}>
@@ -100,7 +116,18 @@ export function StoryImage({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
-        onError={() => setFailed(true)}
+        onLoad={(event) => {
+          const image = event.currentTarget;
+          if (
+            !imageMeetsSlot(
+              { width: image.naturalWidth, height: image.naturalHeight },
+              { width: minWidth, height: minHeight },
+            )
+          ) {
+            setRejectedSrc(item.image ?? null);
+          }
+        }}
+        onError={() => setRejectedSrc(item.image ?? null)}
         className="img-zoom h-full w-full object-cover group-hover:scale-[1.03]"
       />
     </div>
@@ -165,7 +192,7 @@ export function LeadStory({
   const Heading = asH1 ? "h1" : "h2";
   return (
     <article className="group rise">
-      <StoryImage item={item} ratio="16 / 10" priority />
+      <StoryImage item={item} ratio="16 / 10" priority minWidth={720} minHeight={405} />
       <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14.5rem)] lg:gap-6">
         <div className="min-w-0">
           <StoryMeta item={item} now={now} showCategory={showCategory} />
