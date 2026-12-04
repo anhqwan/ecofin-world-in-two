@@ -8,6 +8,7 @@ export interface ImageSize {
 export type ImageMeasurements = Readonly<Record<string, ImageSize | null | undefined>>;
 
 export const LEAD_IMAGE_MIN = { width: 720, height: 405 } as const;
+export const SECONDARY_IMAGE_MIN = { width: 480, height: 270 } as const;
 export const COVER_IMAGE_MIN = { width: 900, height: 506 } as const;
 
 export function imageMeetsSlot(

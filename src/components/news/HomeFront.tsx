@@ -5,7 +5,7 @@ import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
 import type { NewsItem, NewsMeta } from "@/lib/news/types";
 import { useNow } from "@/lib/news/time";
 import { selectTopStories } from "@/lib/ranking";
-import { chooseAdequateLead } from "@/lib/imageQuality";
+import { SECONDARY_IMAGE_MIN, chooseAdequateLead } from "@/lib/imageQuality";
 import { useImageDimensions } from "./useImageDimensions";
 import { Freshness } from "./Freshness";
 import { EmptyNews } from "./NewsFront";
@@ -68,8 +68,12 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const orderedTop = lead
     ? [lead, ...selection.top.filter((item) => item.id !== lead.id)]
     : selection.top;
-  const side = orderedTop.slice(1, 3);
-  const ranked = orderedTop.slice(3);
+  const sideLead = chooseAdequateLead(orderedTop.slice(1), measurements, SECONDARY_IMAGE_MIN);
+  const orderedRemainder = sideLead
+    ? [sideLead, ...orderedTop.slice(1).filter((item) => item.id !== sideLead.id)]
+    : orderedTop.slice(1);
+  const side = orderedRemainder.slice(0, 2);
+  const ranked = orderedRemainder.slice(2);
   const used = new Set<string>(selection.topIds);
 
   const takeCategory = (cat: CategoryId, count: number) => {
@@ -115,7 +119,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
               </div>
               {side.length > 0 && (
                 <div
-                  className="flex flex-col gap-7 lg:pl-10"
+                  className="flex flex-col gap-7 sm:grid sm:grid-cols-2 lg:flex lg:flex-col lg:pl-10"
                   aria-label={t.home.moreTopAria}
                   role="group"
                 >
@@ -174,6 +178,8 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                           now={now}
                           ratio="16 / 9"
                           showCategory={false}
+                          minImageWidth={720}
+                          minImageHeight={405}
                         />
                       </div>
                     )}

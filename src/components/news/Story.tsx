@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n/context";
 import { formatAbsTime, formatRelTime } from "@/lib/i18n/format";
-import { imageMeetsSlot } from "@/lib/imageQuality";
+import { SECONDARY_IMAGE_MIN, imageMeetsSlot } from "@/lib/imageQuality";
 import type { NewsItem } from "@/lib/news/types";
 
 /** Typographic stand-in when a story has no image or it fails to load. Uses only real data. */
@@ -216,15 +216,25 @@ export function SecondaryStory({
   now,
   ratio = "4 / 3",
   showCategory = true,
+  minImageWidth = SECONDARY_IMAGE_MIN.width,
+  minImageHeight = SECONDARY_IMAGE_MIN.height,
 }: {
   item: NewsItem;
   now: number | null;
   ratio?: string;
   showCategory?: boolean;
+  minImageWidth?: number;
+  minImageHeight?: number;
 }) {
   return (
     <article className="group">
-      <StoryImage item={item} ratio={ratio} className="mb-4" />
+      <StoryImage
+        item={item}
+        ratio={ratio}
+        className="mb-4"
+        minWidth={minImageWidth}
+        minHeight={minImageHeight}
+      />
       <StoryMeta item={item} now={now} showCategory={showCategory} />
       <h3 className="mt-2 text-[1.22rem] font-semibold leading-[1.18] text-ink sm:text-[1.3rem]">
         <StoryLink item={item}>{item.title}</StoryLink>

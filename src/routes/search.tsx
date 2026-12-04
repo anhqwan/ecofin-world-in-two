@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { StoryRow } from "@/components/news/Story";
+import { StoryRow, dedupeImages } from "@/components/news/Story";
 import { useLang } from "@/lib/i18n/context";
 import { en } from "@/lib/i18n/en";
 import { getLangPreference } from "@/lib/i18n/lang.functions";
@@ -100,7 +100,7 @@ function SearchPage() {
             {data.total === 0 && (
               <p className="font-serif text-lg text-slate">{t.search.noResults(term)}</p>
             )}
-            {data.items.map((i) => (
+            {dedupeImages(data.items).map((i) => (
               <StoryRow key={i.id} item={i} now={now} />
             ))}
           </>

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { FEEDS, type CategoryId } from "@/lib/news/sources";
 import { en } from "./en";
@@ -35,6 +36,7 @@ export function LangProvider({
   children: ReactNode;
 }) {
   const [lang, setLangState] = useState<Lang>(initialLang);
+  const router = useRouter();
   const persistCookie = useServerFn(setLangPreference);
 
   useEffect(() => {
@@ -57,9 +59,11 @@ export function LangProvider({
         document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
         document.documentElement.lang = next;
       }
-      void persistCookie({ data: { lang: next } }).catch(() => {});
+      void persistCookie({ data: { lang: next } })
+        .then(() => router.invalidate())
+        .catch(() => {});
     },
-    [persistCookie],
+    [persistCookie, router],
   );
 
   const t = DICTS[lang];
