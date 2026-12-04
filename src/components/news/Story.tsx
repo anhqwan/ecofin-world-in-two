@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categoryLabel } from "@/lib/news/sources";
 import type { NewsItem } from "@/lib/news/types";
 import { absTime, relTime } from "@/lib/news/time";
@@ -21,24 +21,48 @@ export function ImageFallback({
     <div
       aria-hidden
       style={{ aspectRatio: ratio }}
-      className={`relative flex flex-col justify-between overflow-hidden p-4 ${
+      className={`@container relative overflow-hidden ${
         dark ? "bg-navy text-primary-foreground" : "bg-ice text-navy"
       } ${className}`}
     >
-      <span className={`kicker ${dark ? "text-sky" : ""}`}>{categoryLabel(item.category)}</span>
+      {/* fine editorial rules */}
       <span
-        className={`pointer-events-none absolute -bottom-[0.18em] right-2 font-display text-[7rem] font-bold italic leading-none ${
-          dark ? "text-sky/25" : "text-sky/60"
+        className={`absolute inset-3 border ${dark ? "border-sky/20" : "border-cobalt/15"} @md:inset-5`}
+      />
+      <span
+        className={`absolute inset-x-3 top-[38%] h-px ${dark ? "bg-sky/15" : "bg-cobalt/10"} @md:inset-x-5`}
+      />
+      <span
+        className={`pointer-events-none absolute -bottom-[0.2em] right-3 font-display text-[clamp(3rem,45cqw,16rem)] font-bold italic leading-none ${
+          dark ? "text-sky/20" : "text-sky/55"
         }`}
       >
         {item.source.charAt(0)}
       </span>
-      <span className="relative">
-        <span className={`block h-px w-10 ${dark ? "bg-sky" : "bg-cobalt"}`} />
-        <span className="mt-2 block font-sans text-[0.7rem] font-semibold uppercase tracking-[0.14em]">
-          {item.source}
+      <div className="relative flex h-full flex-col justify-between p-5 @md:p-9 @2xl:p-12">
+        <span className={`kicker ${dark ? "text-sky" : ""}`}>No image available</span>
+        <p
+          className={`hidden font-display text-[clamp(1.4rem,9cqw,4.5rem)] font-bold italic leading-[0.95] tracking-[-0.02em] @xs:block ${
+            dark ? "text-primary-foreground/90" : "text-navy/80"
+          }`}
+        >
+          {categoryLabel(item.category)}
+        </p>
+        <span className="flex items-end justify-between gap-3">
+          <span>
+            <span className={`block h-px w-10 ${dark ? "bg-sky" : "bg-cobalt"}`} />
+            <span className="mt-2 block font-sans text-[0.7rem] font-semibold uppercase tracking-[0.14em]">
+              {item.source}
+            </span>
+          </span>
+          <time
+            dateTime={item.publishedAt}
+            className="hidden font-sans text-[0.68rem] uppercase tracking-[0.12em] opacity-70 @sm:block"
+          >
+            {absTime(item.publishedAt)}
+          </time>
         </span>
-      </span>
+      </div>
     </div>
   );
 }
@@ -57,11 +81,18 @@ export function StoryImage({
   fallback?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+  // An image that failed before hydration never fires onError; detect it after mount.
+  useEffect(() => {
+    const el = ref.current;
+    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
+  }, []);
   if (!item.image || failed)
     return fallback ? <ImageFallback item={item} ratio={ratio} className={className} /> : null;
   return (
     <div className={`overflow-hidden bg-ice ${className}`} style={{ aspectRatio: ratio }}>
       <img
+        ref={ref}
         src={item.image}
         alt=""
         referrerPolicy="no-referrer"
