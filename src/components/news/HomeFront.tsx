@@ -6,7 +6,12 @@ import type { NewsItem, NewsMeta } from "@/lib/news/types";
 import { useNow } from "@/lib/news/time";
 import { selectTopStories } from "@/lib/ranking";
 import { dedupeImages } from "@/lib/imageDedupe";
-import { SECONDARY_IMAGE_MIN, chooseAdequateLead } from "@/lib/imageQuality";
+import {
+  LEAD_IMAGE_MIN,
+  SECONDARY_IMAGE_MIN,
+  chooseAdequateLead,
+  imageMeetsSlot,
+} from "@/lib/imageQuality";
 import { useImageDimensions } from "./useImageDimensions";
 import { Freshness } from "./Freshness";
 import { EmptyNews } from "./NewsFront";
@@ -60,19 +65,33 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const now = useNow();
   const { t, catLabel } = useLang();
   const selection = selectTopStories(raw);
-  const displayOrder = [
-    ...selection.top,
-    ...raw.filter((item) => !selection.topIds.has(item.id)),
-  ];
+  const displayOrder = [...selection.top, ...raw.filter((item) => !selection.topIds.has(item.id))];
   const items = dedupeImages(displayOrder, new Set(), raw);
   const displayById = new Map(items.map((item) => [item.id, item]));
   const rankedTop = selection.top.map((item) => displayById.get(item.id) ?? item);
-  const candidateImages = rankedTop.map((item) => item.image);
+  const candidateImages = rankedTop.flatMap((item) => [item.image, item.imageOriginal]);
   const measurements = useImageDimensions(candidateImages);
-  const lead = chooseAdequateLead(rankedTop, measurements);
-  const orderedTop = lead
-    ? [lead, ...rankedTop.filter((item) => item.id !== lead.id)]
-    : rankedTop;
+  const lead = chooseAdequateLead(
+    rankedTop,
+    measurements,
+    LEAD_IMAGE_MIN,
+    (item) => !item.sourceId.startsWith("cafef-"),
+  );
+  const heroItem = lead ? { ...lead } : undefined;
+  if (heroItem?.sourceId.startsWith("cafef-")) {
+    delete heroItem.image;
+    delete heroItem.imageOriginal;
+  }
+  const leadSize = heroItem?.image ? measurements[heroItem.image] : undefined;
+  const leadOriginalSize = heroItem?.imageOriginal
+    ? measurements[heroItem.imageOriginal]
+    : undefined;
+  const showLeadCredit = Boolean(
+    heroItem?.image &&
+    (imageMeetsSlot(leadSize, LEAD_IMAGE_MIN) ||
+      (leadSize === null && imageMeetsSlot(leadOriginalSize, LEAD_IMAGE_MIN))),
+  );
+  const orderedTop = lead ? [lead, ...rankedTop.filter((item) => item.id !== lead.id)] : rankedTop;
   const sideLead = chooseAdequateLead(orderedTop.slice(1), measurements, SECONDARY_IMAGE_MIN);
   const orderedRemainder = sideLead
     ? [sideLead, ...orderedTop.slice(1).filter((item) => item.id !== sideLead.id)]
@@ -105,13 +124,13 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
     <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
       <Freshness meta={meta} />
 
-      {!lead ? (
+      {!heroItem ? (
         <div className="mt-10">
           <EmptyNews message={t.home.empty} />
         </div>
       ) : (
         <>
-          {/* TOP STORIES — transparent, balanced VI/EN & Vietnam/World lead composition */}
+          {/* TOP STORIES — automatic recency ranking with a source cap */}
           <section aria-labelledby="top-stories-h" className="mt-6 sm:mt-8">
             <SectionRule
               id="top-stories-h"
@@ -120,7 +139,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
             />
             <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
               <div className="lg:pr-10">
-                <LeadStory item={lead} now={now} asH1 />
+                <LeadStory item={heroItem} now={now} asH1 showImageCredit={showLeadCredit} />
               </div>
               {side.length > 0 && (
                 <div

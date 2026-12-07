@@ -98,15 +98,19 @@ function Story() {
   const { data: allNews } = useQuery(newsQuery());
   const now = useNow();
   const { lang, t, catLabel, storyLang } = useLang();
-  const coverImages = [data.item?.image];
+  const coverImages = [data.item?.image, data.item?.imageOriginal];
   const coverMeasurements = useImageDimensions(coverImages);
   const item = data.item;
   if (!item) return null;
 
   const origLang = storyLang(item.sourceId);
   const coverSize = item.image ? coverMeasurements[item.image] : undefined;
+  const originalCoverSize = item.imageOriginal ? coverMeasurements[item.imageOriginal] : undefined;
+  const effectiveCoverSize =
+    coverSize === null && item.imageOriginal ? originalCoverSize : coverSize;
   const coverUnsuitable =
-    coverSize === null || (coverSize !== undefined && !imageMeetsSlot(coverSize, COVER_IMAGE_MIN));
+    effectiveCoverSize === null ||
+    (effectiveCoverSize !== undefined && !imageMeetsSlot(effectiveCoverSize, COVER_IMAGE_MIN));
   const seenImgs = new Set(item.image ? [item.image] : []);
   const related = dedupeImages(data.related, seenImgs);
   const relatedIds = new Set([item.id, ...related.map((r) => r.id)]);
@@ -151,6 +155,7 @@ function Story() {
           </span>
           <span>{t.story.originalLang(origLang)}</span>
         </div>
+        {origLang !== lang && <p className="meta mt-3">{t.story.translationNote(origLang)}</p>}
       </header>
       {item.image && (
         <figure className="mx-auto mt-8 max-w-[1000px] sm:mt-10">

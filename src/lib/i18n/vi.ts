@@ -51,7 +51,7 @@ export const vi = {
   },
   home: {
     topStories: "Tiêu điểm",
-    topStoriesNote: "Tự động theo thời gian, cân bằng nguồn và ngôn ngữ VI/EN",
+    topStoriesNote: "Tự động theo thời gian và đa dạng nguồn",
     alsoLeading: "Đáng chú ý khác",
     moreTopAria: "Tin tiêu điểm khác",
     topStoryAria: "Tin chính",
@@ -86,7 +86,11 @@ export const vi = {
     source: "Nguồn",
     published: "Xuất bản",
     originalLang: (lang: "vi" | "en") =>
-      lang === "vi" ? "Bản gốc tiếng Việt" : "Original in English",
+      lang === "vi" ? "Bản gốc tiếng Việt" : "Bản gốc tiếng Anh",
+    translationNote: (lang: "vi" | "en") =>
+      lang === "vi"
+        ? "Bản gốc bằng tiếng Việt; chưa có bản dịch"
+        : "Bản gốc bằng tiếng Anh; chưa có bản dịch",
     imageCredit: (src: string) => `Ảnh: ${src}`,
     excerptLabel: (src: string) => `Trích dẫn từ nguồn RSS của ${src}`,
     excerptAria: "Trích dẫn từ tòa soạn gốc",

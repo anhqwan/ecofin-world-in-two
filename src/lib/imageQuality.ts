@@ -27,16 +27,19 @@ export function chooseAdequateLead(
   rankedItems: NewsItem[],
   measurements: ImageMeasurements,
   minimum: ImageSize = LEAD_IMAGE_MIN,
+  canUseImage: (item: NewsItem) => boolean = () => true,
 ): NewsItem | undefined {
   const current = rankedItems[0];
   if (!current?.image) return current;
 
   const currentSize = measurements[current.image];
-  if (!currentSize || imageMeetsSlot(currentSize, minimum)) return current;
+  if (canUseImage(current) && (!currentSize || imageMeetsSlot(currentSize, minimum))) {
+    return current;
+  }
 
   return (
     rankedItems.slice(1).find((item) => {
-      if (!item.image) return false;
+      if (!item.image || !canUseImage(item)) return false;
       return imageMeetsSlot(measurements[item.image], minimum);
     }) ?? current
   );

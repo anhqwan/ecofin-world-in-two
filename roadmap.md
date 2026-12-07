@@ -6,6 +6,6 @@
 - [x] Phase 2 final pass: browser QA at 1280/1024/768/390px in VI and EN
 - [x] Phase 2 final pass: check source health without changing ingestion (15/15 current; earlier failure not retained)
 - [x] Phase 2 Build 1 checkpoint 1: A1 image extraction + A3 display-order image deduplication
-- [ ] Phase 2 Build 1 checkpoint 2: A2 verified image variants + A5 hero credit + D ranking + language note
+- [x] Phase 2 Build 1 checkpoint 2: A2 verified image variants + A5 hero credit + D ranking + language note
 - [ ] Phase 2 Build 1: run tests, typecheck, lint, and 1280px/390px browser smoke checks
 - [ ] Optional: scheduled background refresh + stored archive (needs a database table and a schedule; not set up)

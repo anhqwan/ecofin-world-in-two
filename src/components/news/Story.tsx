@@ -87,30 +87,43 @@ export function StoryImage({
   minHeight?: number;
 }) {
   const [rejectedSrc, setRejectedSrc] = useState<string | null>(null);
+  const [retriedImage, setRetriedImage] = useState<string | null>(null);
   const ref = useRef<HTMLImageElement>(null);
+  const activeSrc =
+    item.image && item.imageOriginal && retriedImage === item.image
+      ? item.imageOriginal
+      : item.image;
 
   // Catch failures that happened before hydration and reject small images for large slots.
   useEffect(() => {
     const el = ref.current;
-    if (!el?.complete || !item.image) return;
+    if (!el?.complete || !activeSrc) return;
+    if (el.naturalWidth === 0) {
+      if (item.image && item.imageOriginal && activeSrc === item.image) {
+        setRetriedImage(item.image);
+      } else {
+        setRejectedSrc(activeSrc);
+      }
+      return;
+    }
     if (
-      el.naturalWidth === 0 ||
       !imageMeetsSlot(
         { width: el.naturalWidth, height: el.naturalHeight },
         { width: minWidth, height: minHeight },
       )
     ) {
-      setRejectedSrc(item.image);
+      setRejectedSrc(activeSrc);
     }
-  }, [item.image, minWidth, minHeight]);
+  }, [activeSrc, item.image, item.imageOriginal, minWidth, minHeight]);
 
-  if (!item.image || rejectedSrc === item.image)
+  if (!activeSrc || rejectedSrc === activeSrc)
     return fallback ? <ImageFallback item={item} ratio={ratio} className={className} /> : null;
   return (
     <div className={`overflow-hidden bg-ice ${className}`} style={{ aspectRatio: ratio }}>
       <img
         ref={ref}
-        src={item.image}
+        key={activeSrc}
+        src={activeSrc}
         alt=""
         referrerPolicy="no-referrer"
         loading={priority ? "eager" : "lazy"}
@@ -124,10 +137,16 @@ export function StoryImage({
               { width: minWidth, height: minHeight },
             )
           ) {
-            setRejectedSrc(item.image ?? null);
+            setRejectedSrc(activeSrc);
           }
         }}
-        onError={() => setRejectedSrc(item.image ?? null)}
+        onError={() => {
+          if (item.image && item.imageOriginal && activeSrc === item.image) {
+            setRetriedImage(item.image);
+          } else {
+            setRejectedSrc(activeSrc);
+          }
+        }}
         className="img-zoom h-full w-full object-cover group-hover:scale-[1.03]"
       />
     </div>
@@ -183,16 +202,22 @@ export function LeadStory({
   now,
   asH1 = false,
   showCategory = true,
+  showImageCredit = false,
 }: {
   item: NewsItem;
   now: number | null;
   asH1?: boolean;
   showCategory?: boolean;
+  showImageCredit?: boolean;
 }) {
+  const { t } = useLang();
   const Heading = asH1 ? "h1" : "h2";
   return (
     <article className="group rise">
       <StoryImage item={item} ratio="16 / 10" priority minWidth={720} minHeight={405} />
+      {showImageCredit && item.image && (
+        <p className="meta mt-2 text-right">{t.story.imageCredit(item.source)}</p>
+      )}
       <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14.5rem)] lg:gap-6">
         <div className="min-w-0">
           <StoryMeta item={item} now={now} showCategory={showCategory} />

@@ -17,10 +17,13 @@ const parse = (xml: string) =>
     xml,
   ) as Record<string, unknown>;
 
-const item = (body: string) => itemsFromFeed(
-  parse(`<rss><channel><item><title>Real feed story</title><link>https://example.com/story</link><pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>${body}</item></channel></rss>`),
-  feed,
-)[0];
+const item = (body: string) =>
+  itemsFromFeed(
+    parse(
+      `<rss><channel><item><title>Real feed story</title><link>https://example.com/story</link><pubDate>Wed, 02 Dec 2026 08:00:00 +0700</pubDate>${body}</item></channel></rss>`,
+    ),
+    feed,
+  )[0];
 
 describe("publisher image extraction", () => {
   it("chooses the large declared media:content over a small thumbnail", () => {
@@ -56,7 +59,9 @@ describe("publisher image extraction", () => {
   });
 
   it("falls back to a description image when no media field is available", () => {
-    const result = item(`<description><![CDATA[<img src="https://img.example.com/fallback.jpg" />Excerpt]]></description>`);
+    const result = item(
+      `<description><![CDATA[<img src="https://img.example.com/fallback.jpg" />Excerpt]]></description>`,
+    );
     expect(result?.image).toBe("https://img.example.com/fallback.jpg");
   });
 });

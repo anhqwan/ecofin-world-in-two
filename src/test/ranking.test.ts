@@ -30,18 +30,8 @@ describe("selectTopStories", () => {
           publishedAt: new Date(BASE - i * 60_000).toISOString(),
         }),
       ),
-      makeItem({
-        id: "vne-1",
-        source: "VnExpress",
-        sourceId: "vnexpress-kinh-doanh",
-        category: "vietnam",
-      }),
-      makeItem({
-        id: "tt-1",
-        source: "Tuổi Trẻ",
-        sourceId: "tuoitre-kinh-doanh",
-        category: "vietnam",
-      }),
+      makeItem({ id: "vne-1", source: "VnExpress", sourceId: "vnexpress-kinh-doanh" }),
+      makeItem({ id: "tt-1", source: "Tuổi Trẻ", sourceId: "tuoitre-kinh-doanh" }),
       makeItem({ id: "bbc-1", source: "BBC News", sourceId: "bbc-business", category: "world" }),
       makeItem({ id: "cnbc-1", source: "CNBC", sourceId: "cnbc-finance", category: "finance" }),
       makeItem({
@@ -53,73 +43,49 @@ describe("selectTopStories", () => {
     ];
 
     const { top } = selectTopStories(items, BASE);
-    expect(top.length).toBe(7);
-    const cafefCount = top.filter((i) => i.source === "CafeF").length;
-    expect(cafefCount).toBeLessThanOrEqual(2);
+    expect(top).toHaveLength(7);
+    expect(top.filter((item) => item.source === "CafeF")).toHaveLength(2);
   });
 
-  it("alternates Vietnamese and English sources and guarantees both Vietnam and World", () => {
-    const items: NewsItem[] = [
+  it("orders equally composed stories by recency without language or region balancing", () => {
+    const items = [
       makeItem({
-        id: "vi-1",
-        source: "VnExpress",
-        sourceId: "vnexpress-kinh-doanh",
-        category: "vietnam",
-        publishedAt: new Date(BASE - 60_000).toISOString(),
-      }),
-      makeItem({
-        id: "vi-2",
-        source: "Tuổi Trẻ",
-        sourceId: "tuoitre-kinh-doanh",
-        category: "vietnam",
-        publishedAt: new Date(BASE - 120_000).toISOString(),
-      }),
-      makeItem({
-        id: "vi-3",
-        source: "Thanh Niên",
-        sourceId: "thanhnien-kinh-te",
-        category: "vietnam",
-        publishedAt: new Date(BASE - 180_000).toISOString(),
-      }),
-      makeItem({
-        id: "vi-4",
-        source: "VnEconomy",
-        sourceId: "vneconomy-tai-chinh",
-        category: "finance",
-        publishedAt: new Date(BASE - 240_000).toISOString(),
-      }),
-      makeItem({
-        id: "en-1",
+        id: "older",
         source: "BBC News",
         sourceId: "bbc-business",
         category: "world",
-        publishedAt: new Date(BASE - 300_000).toISOString(),
+        publishedAt: new Date(BASE - 120_000).toISOString(),
       }),
       makeItem({
-        id: "en-2",
-        source: "CNBC",
-        sourceId: "cnbc-finance",
-        category: "finance",
-        publishedAt: new Date(BASE - 360_000).toISOString(),
+        id: "newest",
+        source: "VnExpress",
+        sourceId: "vnexpress-kinh-doanh",
+        publishedAt: new Date(BASE - 30_000).toISOString(),
       }),
       makeItem({
-        id: "en-3",
-        source: "Federal Reserve",
-        sourceId: "fed-press",
-        category: "economy",
-        publishedAt: new Date(BASE - 420_000).toISOString(),
+        id: "middle",
+        source: "Tuổi Trẻ",
+        sourceId: "tuoitre-kinh-doanh",
+        publishedAt: new Date(BASE - 60_000).toISOString(),
       }),
     ];
 
-    const { top, lead } = selectTopStories(items, BASE);
-    expect(top.length).toBe(7);
-    expect(lead?.id).toBe("vi-1");
-    expect(top.some((i) => i.category === "vietnam")).toBe(true);
-    expect(top.some((i) => i.category === "world")).toBe(true);
-    const enCount = top.filter((i) =>
-      ["bbc-business", "cnbc-finance", "fed-press"].includes(i.sourceId),
-    ).length;
-    expect(enCount).toBe(3);
+    const { top } = selectTopStories(items, BASE);
+    expect(top.map((item) => item.id)).toEqual(["newest", "middle", "older"]);
+  });
+
+  it("returns deterministic output for the same snapshot", () => {
+    const items = ["one", "two", "three", "four"].map((id, index) =>
+      makeItem({
+        id,
+        source: `Publisher ${id}`,
+        sourceId: `source-${id}`,
+        publishedAt: new Date(BASE - index * 60_000).toISOString(),
+      }),
+    );
+    const first = selectTopStories(items, BASE);
+    const second = selectTopStories(items, BASE);
+    expect(second.top.map((item) => item.id)).toEqual(first.top.map((item) => item.id));
   });
 
   it("prefers a story with an image for the lead slot", () => {
@@ -135,8 +101,8 @@ describe("selectTopStories", () => {
   });
 
   it("handles empty input without throwing", () => {
-    const res = selectTopStories([], BASE);
-    expect(res.lead).toBeUndefined();
-    expect(res.top).toEqual([]);
+    const result = selectTopStories([], BASE);
+    expect(result.lead).toBeUndefined();
+    expect(result.top).toEqual([]);
   });
 });

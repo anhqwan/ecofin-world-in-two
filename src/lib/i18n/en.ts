@@ -51,7 +51,7 @@ export const en = {
   },
   home: {
     topStories: "Top Stories",
-    topStoriesNote: "Automatic: recency, source balance and VI/EN balance",
+    topStoriesNote: "Automatically ranked by recency and source diversity",
     alsoLeading: "Also leading now",
     moreTopAria: "More top stories",
     topStoryAria: "Top story",
@@ -88,6 +88,10 @@ export const en = {
     published: "Published",
     originalLang: (lang: "vi" | "en") =>
       lang === "vi" ? "Original in Vietnamese" : "Original in English",
+    translationNote: (lang: "vi" | "en") =>
+      lang === "vi"
+        ? "Original in Vietnamese; no translation yet"
+        : "Original in English; no translation yet",
     imageCredit: (src: string) => `Image: ${src}`,
     excerptLabel: (src: string) => `Excerpt from ${src}'s feed`,
     excerptAria: "Excerpt from the source",

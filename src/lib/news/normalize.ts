@@ -1,3 +1,4 @@
+import { largerImageVariant } from "./imageVariants";
 import type { FeedSource } from "./sources";
 import type { NewsItem } from "./types";
 
@@ -189,8 +190,8 @@ interface ImageCandidate {
 
 const asNodes = (value: XmlNode): Record<string, unknown>[] => {
   const list = Array.isArray(value) ? value : [value];
-  return list.filter(
-    (node): node is Record<string, unknown> => Boolean(node && typeof node === "object"),
+  return list.filter((node): node is Record<string, unknown> =>
+    Boolean(node && typeof node === "object"),
   );
 };
 
@@ -355,6 +356,7 @@ export function itemsFromFeed(
     if (normalizeTitle(desc) === normalizeTitle(title)) desc = "";
     if (desc.length > MAX_DESC) desc = desc.slice(0, MAX_DESC).replace(/\s+\S*$/, "") + "…";
     const image = selectItemImage(it, rawDesc);
+    const variant = image ? largerImageVariant(image, feed.id) : undefined;
     const item: NewsItem = {
       id: hashId(url),
       title,
@@ -365,7 +367,10 @@ export function itemsFromFeed(
       publishedAt,
     };
     if (desc) item.description = desc;
-    if (image) item.image = image;
+    if (variant) {
+      item.image = variant.image;
+      if (variant.imageOriginal) item.imageOriginal = variant.imageOriginal;
+    }
     out.push(item);
   }
   return out;

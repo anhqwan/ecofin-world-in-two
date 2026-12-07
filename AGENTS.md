@@ -36,4 +36,4 @@ use the editor.
 - Feeds whose dates lack a timezone are read in the publisher's local offset (Vietnamese feeds: GMT+7); items dated >30 min in the future are dropped. Why: Tuổi Trẻ omits zones.
 - Times render in fixed Asia/Ho_Chi_Minh zone; relative times only after hydration (`useNow`). Why: avoid hydration mismatch.
 - UI language defaults to Vietnamese (`vi`) and persists via the `ecofin_lang` cookie (`src/lib/i18n/lang.functions.ts`); story headlines and excerpts stay in the publisher's original language with a VI/EN tag. Why: avoids SSR hydration flash and keeps attribution honest.
-- Homepage Top Stories are selected deterministically in the UI layer (`src/lib/ranking.ts`) by recency, source cap, and VI/EN + Vietnam/World balance. Why: prevents one high-volume feed from crowding out others without claiming human curation.
+- Homepage Top Stories are selected deterministically in the UI layer (`src/lib/ranking.ts`) by recency, small image/excerpt bonuses, and a two-story source cap. Why: prevents one high-volume feed from crowding out others without claiming human curation or regional/language balancing.
