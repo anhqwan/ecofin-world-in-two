@@ -341,19 +341,6 @@ export function StoryRow({
   );
 }
 
-/** Drop repeated image URLs on one page (UI only; data untouched). */
-export function dedupeImages(items: NewsItem[], seen = new Set<string>()): NewsItem[] {
-  return items.map((i) => {
-    if (!i.image) return i;
-    if (seen.has(i.image)) {
-      const { image: _drop, ...noImage } = i;
-      return noImage;
-    }
-    seen.add(i.image);
-    return i;
-  });
-}
-
 export function StorySkeleton() {
   const { t } = useLang();
   return (

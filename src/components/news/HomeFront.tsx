@@ -5,6 +5,7 @@ import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
 import type { NewsItem, NewsMeta } from "@/lib/news/types";
 import { useNow } from "@/lib/news/time";
 import { selectTopStories } from "@/lib/ranking";
+import { dedupeImages } from "@/lib/imageDedupe";
 import { SECONDARY_IMAGE_MIN, chooseAdequateLead } from "@/lib/imageQuality";
 import { useImageDimensions } from "./useImageDimensions";
 import { Freshness } from "./Freshness";
@@ -18,7 +19,6 @@ import {
   StoryLink,
   StoryMeta,
   StoryRow,
-  dedupeImages,
 } from "./Story";
 
 function SectionRule({
@@ -59,15 +59,20 @@ function SectionRule({
 export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsMeta }) {
   const now = useNow();
   const { t, catLabel } = useLang();
-  const items = dedupeImages(raw);
-
-  const selection = selectTopStories(items);
-  const candidateImages = selection.top.map((item) => item.image);
+  const selection = selectTopStories(raw);
+  const displayOrder = [
+    ...selection.top,
+    ...raw.filter((item) => !selection.topIds.has(item.id)),
+  ];
+  const items = dedupeImages(displayOrder, new Set(), raw);
+  const displayById = new Map(items.map((item) => [item.id, item]));
+  const rankedTop = selection.top.map((item) => displayById.get(item.id) ?? item);
+  const candidateImages = rankedTop.map((item) => item.image);
   const measurements = useImageDimensions(candidateImages);
-  const lead = chooseAdequateLead(selection.top, measurements);
+  const lead = chooseAdequateLead(rankedTop, measurements);
   const orderedTop = lead
-    ? [lead, ...selection.top.filter((item) => item.id !== lead.id)]
-    : selection.top;
+    ? [lead, ...rankedTop.filter((item) => item.id !== lead.id)]
+    : rankedTop;
   const sideLead = chooseAdequateLead(orderedTop.slice(1), measurements, SECONDARY_IMAGE_MIN);
   const orderedRemainder = sideLead
     ? [sideLead, ...orderedTop.slice(1).filter((item) => item.id !== sideLead.id)]

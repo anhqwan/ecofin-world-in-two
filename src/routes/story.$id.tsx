@@ -1,8 +1,9 @@
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { StoryImage, StoryLink, StoryMeta, StoryRow, dedupeImages } from "@/components/news/Story";
+import { StoryImage, StoryLink, StoryMeta, StoryRow } from "@/components/news/Story";
 import { useImageDimensions } from "@/components/news/useImageDimensions";
+import { dedupeImages } from "@/lib/imageDedupe";
 import { useLang } from "@/lib/i18n/context";
 import { en } from "@/lib/i18n/en";
 import { COVER_IMAGE_MIN, imageMeetsSlot } from "@/lib/imageQuality";

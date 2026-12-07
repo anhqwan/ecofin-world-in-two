@@ -10,6 +10,8 @@ export interface NewsItem {
   publishedAt: string;
   description?: string;
   image?: string;
+  /** Original publisher URL when a verified larger variant is used for display. */
+  imageOriginal?: string;
 }
 
 export interface SourceStatus {

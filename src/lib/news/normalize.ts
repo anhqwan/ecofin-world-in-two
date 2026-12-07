@@ -180,6 +180,133 @@ const httpsImage = (u: string) => {
   return c && c.startsWith("https://") ? c : undefined;
 };
 
+interface ImageCandidate {
+  url: string;
+  priority: number;
+  width?: number;
+  height?: number;
+}
+
+const asNodes = (value: XmlNode): Record<string, unknown>[] => {
+  const list = Array.isArray(value) ? value : [value];
+  return list.filter(
+    (node): node is Record<string, unknown> => Boolean(node && typeof node === "object"),
+  );
+};
+
+const declaredSize = (value: string): number | undefined => {
+  if (!value) return undefined;
+  const size = Number.parseInt(value, 10);
+  return Number.isFinite(size) && size > 0 ? size : undefined;
+};
+
+const EXCLUDED_IMAGE_FORMAT = /\.(?:gif|svg|ico)(?:$|[?#])/i;
+const EXCLUDED_IMAGE_PATH =
+  /(?:^|\/)(?:pixel|tracking|tracker|spacer|favicon|sprite|1x1)(?:[./_-]|$)/i;
+
+function isExcludedImage(url: string): boolean {
+  if (EXCLUDED_IMAGE_FORMAT.test(url)) return true;
+  try {
+    return EXCLUDED_IMAGE_PATH.test(new URL(url).pathname);
+  } catch {
+    return EXCLUDED_IMAGE_PATH.test(url);
+  }
+}
+
+function imageCandidate(value: XmlNode, priority: number): ImageCandidate | null {
+  const url = attr(value, "url");
+  if (!url) return null;
+  const width = declaredSize(attr(value, "width"));
+  const height = declaredSize(attr(value, "height"));
+  return {
+    url,
+    priority,
+    ...(width !== undefined ? { width } : {}),
+    ...(height !== undefined ? { height } : {}),
+  };
+}
+
+function descriptionImageCandidates(html: string): ImageCandidate[] {
+  const candidates: ImageCandidate[] = [];
+  for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = match[0];
+    const readAttr = (name: string) =>
+      new RegExp(`\\b${name}\\s*=\\s*["']([^"']+)["']`, "i").exec(tag)?.[1] ?? "";
+    const url = readAttr("src");
+    if (!url) continue;
+    const width = declaredSize(readAttr("width"));
+    const height = declaredSize(readAttr("height"));
+    candidates.push({
+      url,
+      priority: 2,
+      ...(width !== undefined ? { width } : {}),
+      ...(height !== undefined ? { height } : {}),
+    });
+  }
+  return candidates;
+}
+
+/** Select the best legitimate publisher image without changing the story data contract. */
+export function selectItemImage(item: Record<string, unknown>, rawDescription: string) {
+  const candidates: ImageCandidate[] = [];
+  const groups = asNodes(item["media:group"]);
+
+  for (const node of asNodes(item["enclosure"])) {
+    const type = attr(node, "type");
+    if (!type || type.startsWith("image")) {
+      const candidate = imageCandidate(node, 0);
+      if (candidate) candidates.push(candidate);
+    }
+  }
+  for (const node of [item, ...groups]) {
+    for (const value of asNodes(node["media:content"])) {
+      const candidate = imageCandidate(value, 0);
+      if (candidate) candidates.push(candidate);
+    }
+    for (const value of asNodes(node["media:thumbnail"])) {
+      const candidate = imageCandidate(value, 1);
+      if (candidate) candidates.push(candidate);
+    }
+  }
+  candidates.push(...descriptionImageCandidates(rawDescription));
+
+  const unique = new Map<string, ImageCandidate>();
+  for (const candidate of candidates) {
+    const url = httpsImage(candidate.url);
+    if (!url || isExcludedImage(url)) continue;
+    if (
+      (candidate.width !== undefined && candidate.width < 100) ||
+      (candidate.height !== undefined && candidate.height < 100)
+    ) {
+      continue;
+    }
+    const existing = unique.get(url);
+    if (!existing) {
+      unique.set(url, { ...candidate, url });
+      continue;
+    }
+    const width = Math.max(existing.width ?? 0, candidate.width ?? 0);
+    const height = Math.max(existing.height ?? 0, candidate.height ?? 0);
+    unique.set(url, {
+      url,
+      priority: Math.min(existing.priority, candidate.priority),
+      ...(width > 0 ? { width } : {}),
+      ...(height > 0 ? { height } : {}),
+    });
+  }
+
+  const valid = [...unique.values()];
+  const withDeclaredArea = valid.filter(
+    (candidate) => candidate.width !== undefined && candidate.height !== undefined,
+  );
+  const pool = withDeclaredArea.length > 0 ? withDeclaredArea : valid;
+  return pool.sort((a, b) => {
+    const areaA = (a.width ?? 0) * (a.height ?? 0);
+    const areaB = (b.width ?? 0) * (b.height ?? 0);
+    return areaB - areaA || a.priority - b.priority;
+  })[0]?.url;
+}
+
 function atomLink(v: XmlNode): string {
   const list = Array.isArray(v) ? v : [v];
   for (const n of list) {
@@ -227,15 +354,7 @@ export function itemsFromFeed(
     let desc = stripHtml(rawDesc);
     if (normalizeTitle(desc) === normalizeTitle(title)) desc = "";
     if (desc.length > MAX_DESC) desc = desc.slice(0, MAX_DESC).replace(/\s+\S*$/, "") + "…";
-    const enclosureType = attr(it["enclosure"], "type");
-    const enclosureImg =
-      !enclosureType || enclosureType.startsWith("image") ? attr(it["enclosure"], "url") : "";
-    const imgRaw =
-      enclosureImg ||
-      attr(it["media:content"], "url") ||
-      attr(it["media:thumbnail"], "url") ||
-      (/<img[^>]+src=["']([^"']+)["']/i.exec(rawDesc)?.[1] ?? "");
-    const image = imgRaw ? httpsImage(imgRaw) : undefined;
+    const image = selectItemImage(it, rawDesc);
     const item: NewsItem = {
       id: hashId(url),
       title,

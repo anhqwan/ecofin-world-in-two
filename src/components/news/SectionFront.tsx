@@ -3,6 +3,7 @@ import { useLang } from "@/lib/i18n/context";
 import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
 import type { NewsItem, NewsMeta } from "@/lib/news/types";
 import { useNow } from "@/lib/news/time";
+import { dedupeImages } from "@/lib/imageDedupe";
 import { chooseAdequateLead } from "@/lib/imageQuality";
 import { Freshness } from "./Freshness";
 import { useImageDimensions } from "./useImageDimensions";
@@ -15,7 +16,6 @@ import {
   StoryLink,
   StoryMeta,
   StoryRow,
-  dedupeImages,
 } from "./Story";
 
 export function SectionFront({

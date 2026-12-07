@@ -1,7 +1,8 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { StoryRow, dedupeImages } from "@/components/news/Story";
+import { StoryRow } from "@/components/news/Story";
+import { dedupeImages } from "@/lib/imageDedupe";
 import { useLang } from "@/lib/i18n/context";
 import { en } from "@/lib/i18n/en";
 import { getLangPreference } from "@/lib/i18n/lang.functions";
