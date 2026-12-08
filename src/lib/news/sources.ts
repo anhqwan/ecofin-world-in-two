@@ -1,5 +1,5 @@
 // Single place to maintain feeds. Each feed is a publisher's own RSS link;
-// the category comes from the section the publisher filed the story under.
+// category is a publisher-section hint; article geography can conservatively override it.
 export const CATEGORIES = [
   { id: "vietnam", label: "Vietnam" },
   { id: "world", label: "World" },
@@ -22,7 +22,7 @@ export interface FeedSource {
   lang: "vi" | "en";
 }
 
-export const FEEDS: FeedSource[] = [
+export const FEEDS = [
   {
     id: "vnexpress-kinh-doanh",
     publisher: "VnExpress",
@@ -143,7 +143,9 @@ export const FEEDS: FeedSource[] = [
     category: "world",
     lang: "vi",
   },
-];
+] as const satisfies readonly FeedSource[];
+
+export type FeedId = (typeof FEEDS)[number]["id"];
 
 /** How long a fetched snapshot is served before feeds are checked again. */
 export const CACHE_TTL_MS = 10 * 60 * 1000;

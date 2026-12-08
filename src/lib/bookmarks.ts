@@ -1,25 +1,37 @@
 import { z } from "zod";
 import { canonicalUrl } from "@/lib/news/normalize";
 import type { NewsItem } from "@/lib/news/types";
-import { getSourceLang } from "@/lib/i18n/context";
+import { FEEDS } from "@/lib/news/sources";
+import { classifiedStory } from "@/lib/news/classification";
 
-const webUrl = z.string().max(4096).url().refine((value) => {
-  const url = new URL(value);
-  return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password;
-});
+const webUrl = z
+  .string()
+  .trim()
+  .max(4096)
+  .url()
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password;
+    } catch {
+      return false;
+    }
+  });
 const imageUrl = webUrl.refine((value) => value.startsWith("https://"));
-export const bookmarkSchema = z.object({
-  story_id: z.string().min(1).max(128),
-  headline: z.string().trim().min(1).max(2000),
-  publisher: z.string().trim().min(1).max(200),
-  source_id: z.string().min(1).max(100),
-  original_url: webUrl,
-  image_url: imageUrl.nullable(),
-  image_original_url: imageUrl.nullable(),
-  category: z.enum(["vietnam", "world", "economy", "finance", "markets"]),
-  language: z.enum(["vi", "en"]),
-  published_at: z.string().datetime({ offset: true }),
-}).strict();
+export const bookmarkSchema = z
+  .object({
+    story_id: z.string().min(1).max(128),
+    headline: z.string().trim().min(1).max(2000),
+    publisher: z.string().trim().min(1).max(200),
+    source_id: z.string().min(1).max(100),
+    original_url: webUrl,
+    image_url: imageUrl.nullable(),
+    image_original_url: imageUrl.nullable(),
+    category: z.enum(["vietnam", "world", "economy", "finance", "markets"]),
+    language: z.enum(["vi", "en"]),
+    published_at: z.string().datetime({ offset: true }),
+  })
+  .strict();
 export type BookmarkSnapshot = z.infer<typeof bookmarkSchema>;
 
 /** Canonical publisher URL, not a mutable headline or a short hash, is the unique key. */
@@ -41,8 +53,8 @@ export function bookmarkSnapshot(item: NewsItem): BookmarkSnapshot {
     original_url: item.url,
     image_url: item.image ?? null,
     image_original_url: item.imageOriginal ?? null,
-    category: item.category,
-    language: getSourceLang(item.sourceId),
+    category: classifiedStory(item).category,
+    language: FEEDS.find((feed) => feed.id === item.sourceId)?.lang ?? "vi",
     published_at: item.publishedAt,
   });
 }
@@ -55,11 +67,15 @@ export function ownedBookmark(userId: string, input: unknown) {
 }
 
 export function bookmarkStory(snapshot: BookmarkSnapshot): NewsItem {
-  return {
-    id: snapshot.story_id, title: snapshot.headline, source: snapshot.publisher,
-    sourceId: snapshot.source_id, url: snapshot.original_url,
-    category: snapshot.category, publishedAt: snapshot.published_at,
+  return classifiedStory({
+    id: snapshot.story_id,
+    title: snapshot.headline,
+    source: snapshot.publisher,
+    sourceId: snapshot.source_id,
+    url: snapshot.original_url,
+    category: snapshot.category,
+    publishedAt: snapshot.published_at,
     ...(snapshot.image_url ? { image: snapshot.image_url } : {}),
     ...(snapshot.image_original_url ? { imageOriginal: snapshot.image_original_url } : {}),
-  };
+  });
 }

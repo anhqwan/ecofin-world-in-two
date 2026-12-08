@@ -1,4 +1,6 @@
 import type { Lang } from "./context";
+import { vi } from "./vi";
+import { en } from "./en";
 
 const TZ = "Asia/Ho_Chi_Minh";
 
@@ -43,18 +45,10 @@ export const formatLongDay = (iso: string, lang: Lang) => day[lang].format(new D
 
 export function formatRelTime(iso: string, now: number, lang: Lang): string {
   const m = Math.round((now - Date.parse(iso)) / 60000);
-  if (lang === "vi") {
-    if (m < 1) return "vừa xong";
-    if (m < 60) return `${m} phút trước`;
-    const h = Math.round(m / 60);
-    if (h < 24) return `${h} giờ trước`;
-    const d = Math.round(h / 24);
-    return `${d} ngày trước`;
-  }
-  if (m < 1) return "just now";
-  if (m < 60) return `${m} min ago`;
+  const t = (lang === "vi" ? vi : en).relativeTime;
+  if (m < 1) return t.now;
+  if (m < 60) return t.minutes(m);
   const h = Math.round(m / 60);
-  if (h < 24) return `${h} hr ago`;
-  const d = Math.round(h / 24);
-  return `${d} day${d > 1 ? "s" : ""} ago`;
+  if (h < 24) return t.hours(h);
+  return t.days(Math.round(h / 24));
 }

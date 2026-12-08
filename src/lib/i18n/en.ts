@@ -1,4 +1,5 @@
-import type { CategoryId } from "@/lib/news/sources";
+import type { CategoryId, FeedId } from "@/lib/news/sources";
+import type { Dictionary } from "./vi";
 
 export const en = {
   langCode: "en" as const,
@@ -38,6 +39,29 @@ export const en = {
     finance: "Banking, credit, currencies and capital flows across Vietnam and abroad.",
     markets: "Equities, listed companies and market movements.",
   } satisfies Record<CategoryId, string>,
+  sourceSections: {
+    "vnexpress-kinh-doanh": "Business",
+    "tuoitre-kinh-doanh": "Business",
+    "thanhnien-kinh-te": "Economy",
+    "cafef-vi-mo": "Macroeconomics & Investment",
+    "fed-press": "Press releases",
+    "ecb-press": "Press releases",
+    "cafef-ngan-hang": "Finance & Banking",
+    "vneconomy-tai-chinh": "Finance",
+    "cnbc-finance": "Finance",
+    "cafef-chung-khoan": "Stocks",
+    "vneconomy-chung-khoan": "Stocks",
+    "cafef-doanh-nghiep": "Companies",
+    "bbc-business": "Business",
+    "cafef-quoc-te": "International finance",
+    "vneconomy-the-gioi": "World economy",
+  } satisfies Record<FeedId, string>,
+  relativeTime: {
+    now: "just now",
+    minutes: (n: number) => `${n} min ago`,
+    hours: (n: number) => `${n} hr ago`,
+    days: (n: number) => `${n} day${n === 1 ? "" : "s"} ago`,
+  },
   freshness: {
     liveFeeds: "Live feeds",
     checkedAt: "Feeds last checked",
@@ -141,7 +165,39 @@ export const en = {
   footer: {
     note: "Headlines and excerpts come from each publisher's public RSS feed and link to the original reporting. All stories belong to their publishers.",
   },
+  reader: {
+    account: "Reader account",
+    signIn: "Sign in",
+    signUp: "Create account",
+    signOut: "Sign out",
+    accountDescription: "Your EcoFin reader account and private saved articles.",
+    savedArticles: "Saved articles",
+    savedDescription:
+      "Your private collection of publisher headlines and links, kept even when feeds change.",
+    save: "Save article",
+    unsave: "Remove saved article",
+    signInToSave: "Sign in to save articles",
+    savedSuccess: "Article saved",
+    removed: "Article removed",
+    bookmarkError: "Could not update or load saved articles. Please try again.",
+    empty: "No saved articles yet.",
+    loading: "Loading your account…",
+    email: "Email address",
+    emailIntro: "Receive a secure email link. No password needed.",
+    sendLink: "Send email link",
+    sending: "Sending…",
+    checkEmail: "Check your email",
+    emailSent:
+      "If this address is eligible, an email link will arrive shortly. Check spam too; you are not signed in until you open the link.",
+    useAnotherEmail: "Use another email",
+    newReader: "New reader? Create an account",
+    existingReader: "Already registered? Sign in",
+    authError:
+      "Could not sign you in. Check your email address, account status, or email link and try again.",
+  },
   common: {
+    notifications: "Notifications",
+    closeNotification: "Close notification",
     notFoundTitle: "Page not found",
     notFoundBody: "The page you're looking for doesn't exist or has been moved.",
     goHome: "Go home",
@@ -152,4 +208,4 @@ export const en = {
     tryAgain: "Try again",
     loadingStories: "Loading stories",
   },
-} as const;
+} as const satisfies Dictionary;

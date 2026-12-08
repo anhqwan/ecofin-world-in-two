@@ -1,4 +1,4 @@
-import type { CategoryId } from "@/lib/news/sources";
+import type { CategoryId, FeedId } from "@/lib/news/sources";
 
 export const vi = {
   langCode: "vi" as const,
@@ -38,6 +38,29 @@ export const vi = {
     finance: "Ngân hàng, tín dụng, tỷ giá và dòng vốn tài chính trong và ngoài nước.",
     markets: "Chứng khoán, doanh nghiệp niêm yết và diễn biến thị trường vốn.",
   } satisfies Record<CategoryId, string>,
+  sourceSections: {
+    "vnexpress-kinh-doanh": "Kinh doanh",
+    "tuoitre-kinh-doanh": "Kinh doanh",
+    "thanhnien-kinh-te": "Kinh tế",
+    "cafef-vi-mo": "Vĩ mô – Đầu tư",
+    "fed-press": "Thông cáo báo chí",
+    "ecb-press": "Thông cáo báo chí",
+    "cafef-ngan-hang": "Tài chính – Ngân hàng",
+    "vneconomy-tai-chinh": "Tài chính",
+    "cnbc-finance": "Tài chính",
+    "cafef-chung-khoan": "Chứng khoán",
+    "vneconomy-chung-khoan": "Chứng khoán",
+    "cafef-doanh-nghiep": "Doanh nghiệp",
+    "bbc-business": "Kinh doanh",
+    "cafef-quoc-te": "Tài chính quốc tế",
+    "vneconomy-the-gioi": "Kinh tế thế giới",
+  } satisfies Record<FeedId, string>,
+  relativeTime: {
+    now: "vừa xong",
+    minutes: (n: number) => `${n} phút trước`,
+    hours: (n: number) => `${n} giờ trước`,
+    days: (n: number) => `${n} ngày trước`,
+  },
   freshness: {
     liveFeeds: "Nguồn tin trực tiếp",
     checkedAt: "Kiểm tra lúc",
@@ -140,7 +163,39 @@ export const vi = {
   footer: {
     note: "Tiêu đề và đoạn trích được lấy từ nguồn RSS công khai của từng tòa soạn và dẫn trực tiếp về bài gốc. Bản quyền nội dung thuộc về các tòa soạn.",
   },
+  reader: {
+    account: "Tài khoản độc giả",
+    signIn: "Đăng nhập",
+    signUp: "Tạo tài khoản",
+    signOut: "Đăng xuất",
+    accountDescription: "Tài khoản độc giả EcoFin và các bài viết đã lưu riêng tư.",
+    savedArticles: "Bài viết đã lưu",
+    savedDescription:
+      "Bộ sưu tập riêng tư gồm tiêu đề và liên kết bài gốc, được giữ lại khi nguồn tin thay đổi.",
+    save: "Lưu bài viết",
+    unsave: "Bỏ lưu bài viết",
+    signInToSave: "Đăng nhập để lưu bài viết",
+    savedSuccess: "Đã lưu bài viết",
+    removed: "Đã bỏ lưu bài viết",
+    bookmarkError: "Không thể cập nhật hoặc tải bài viết đã lưu. Vui lòng thử lại.",
+    empty: "Bạn chưa lưu bài viết nào.",
+    loading: "Đang tải tài khoản…",
+    email: "Địa chỉ email",
+    emailIntro: "Nhận liên kết email bảo mật. Không cần mật khẩu.",
+    sendLink: "Gửi liên kết email",
+    sending: "Đang gửi…",
+    checkEmail: "Kiểm tra email của bạn",
+    emailSent:
+      "Nếu địa chỉ đủ điều kiện, liên kết email sẽ đến trong ít phút. Kiểm tra cả thư rác; bạn chỉ đăng nhập sau khi mở liên kết.",
+    useAnotherEmail: "Dùng email khác",
+    newReader: "Độc giả mới? Tạo tài khoản",
+    existingReader: "Đã có tài khoản? Đăng nhập",
+    authError:
+      "Không thể đăng nhập. Kiểm tra địa chỉ email, trạng thái tài khoản hoặc liên kết email rồi thử lại.",
+  },
   common: {
+    notifications: "Thông báo",
+    closeNotification: "Đóng thông báo",
     notFoundTitle: "Không tìm thấy trang",
     notFoundBody: "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
     goHome: "Về trang chủ",
@@ -153,4 +208,9 @@ export const vi = {
   },
 } as const;
 
-export type Dictionary = typeof vi;
+export type DictionaryShape<T> = {
+  [K in keyof T]: T[K] extends (...args: infer A) => infer R
+    ? (...args: A) => R extends string ? string : R
+    : T[K] extends string ? string : T[K] extends object ? DictionaryShape<T[K]> : T[K];
+};
+export type Dictionary = DictionaryShape<typeof vi>;

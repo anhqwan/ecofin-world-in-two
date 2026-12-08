@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Quality fix: complete interface localization audit and typed source-section labels
+- [ ] Quality fix: reproduce Phở Thìn and conservatively classify article geography across cached and saved snapshots
+- [ ] Quality fix: tests, lint, managed build and VI/EN desktop/mobile browser checks; report exact limits
 - [x] EcoFin pivot: news-only pages, live RSS ingestion, editorial design
 - [x] Phase 2 final pass: prevent low-resolution images in large slots
 - [x] Phase 2 final pass: complete bilingual UI across pages and states
@@ -16,3 +19,19 @@
   - [ ] Separate production build: manual build commands prohibited by the environment; production-command result unavailable
   - QA details: `docs/phase-2-build-1-qa.md`
 - [ ] Optional: scheduled background refresh + stored archive (needs a database table and a schedule; not set up)
+
+## Phase 3 Build 1 — reader accounts and bookmarks only
+- [x] Repair missing VI/EN account labels and mount reader provider; connect account entry and save controls
+- [x] Verify existing bookmark schema/RLS and restricted grants in this remix (read-only); baseline applied in previous workspace
+- [ ] Copied migration provenance: third-workspace journal is empty and baseline SQL absent; no repair or rerun authorized
+- [x] Harden account cache isolation, bookmark validation and URL-keyed snapshot display
+- [x] Full tests: 55/55, including mocked email flows, sessions and bookmark authorization
+- [x] Final full lint after latest test additions: 0 errors, 9 Fast Refresh warnings (2026-12-08)
+- [x] Signed-out browser smoke at 1280px/390px in VI/EN: home, story, Finance, search, sources, auth and saved prompts; no overflow/errors
+  - Previous-workspace results/screenshots confirmed from conversation evidence only; local browser artifacts absent in this remix, no rerun
+- [ ] Live signed-in save/read/remove: unverified; user prohibits test-account creation and real-account changes
+- [ ] Independent TypeScript / production commands: prohibited by environment; use managed build signal only
+- [x] Fresh managed build status in third-workspace remix: build OK at 2026-12-08T01:34:59Z
+- [x] Add implementation/QA report
+- [x] Commit safe QA/documentation checkpoint (no application or backend changes)
+- QA constraint: no test users or real-account changes; no auth-session command, real email submissions, or live bookmark writes.

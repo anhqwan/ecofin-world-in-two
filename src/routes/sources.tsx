@@ -71,7 +71,7 @@ function SourcesError() {
 
 function Sources() {
   const { data } = useSuspenseQuery(sourcesQuery);
-  const { lang, t, catLabel, storyLang } = useLang();
+  const { lang, t, catLabel, storyLang, sourceSection } = useLang();
   return (
     <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
       <Freshness meta={data.meta} />
@@ -110,7 +110,7 @@ function Sources() {
                     </a>
                     <div className="meta font-normal">{catLabel(s.category)}</div>
                   </td>
-                  <td className="py-3 pr-4">{s.section}</td>
+                  <td className="py-3 pr-4">{sourceSection(s.id)}</td>
                   <td className="py-3 pr-4">
                     <span className="lang-tag">{storyLang(s.id).toUpperCase()}</span>
                   </td>

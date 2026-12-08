@@ -1,6 +1,7 @@
 import { XMLParser } from "fast-xml-parser";
 import { CACHE_TTL_MS, FEEDS, MANUAL_REFRESH_GAP_MS, type FeedSource } from "./sources";
 import { dedupeAndSort, itemsFromFeed } from "./normalize";
+import { classifiedStory } from "./classification";
 import type { NewsItem, SourceStatus } from "./types";
 
 export interface Snapshot {
@@ -52,7 +53,7 @@ async function fetchFeed(feed: FeedSource): Promise<NewsItem[]> {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchAllFeeds(feeds: FeedSource[]): Promise<PromiseSettledResult<NewsItem[]>[]> {
+async function fetchAllFeeds(feeds: readonly FeedSource[]): Promise<PromiseSettledResult<NewsItem[]>[]> {
   const results: PromiseSettledResult<NewsItem[]>[] = new Array(feeds.length);
   const byHost = new Map<string, number[]>();
   feeds.forEach((f, i) => {
@@ -65,12 +66,16 @@ async function fetchAllFeeds(feeds: FeedSource[]): Promise<PromiseSettledResult<
   let next = 0;
   const worker = async () => {
     while (next < queues.length) {
-      const indices = queues[next++]!;
+      const indices = queues[next++];
+      if (!indices) continue;
       for (let k = 0; k < indices.length; k++) {
-        const i = indices[k]!;
+        const i = indices[k];
+        if (i === undefined) continue;
+        const feed = feeds[i];
+        if (!feed) continue;
         if (k > 0) await sleep(HOST_GAP_MS);
         try {
-          results[i] = { status: "fulfilled", value: await fetchFeed(feeds[i]!) };
+          results[i] = { status: "fulfilled", value: await fetchFeed(feed) };
         } catch (reason) {
           results[i] = { status: "rejected", reason };
         }
@@ -86,7 +91,7 @@ async function buildSnapshot(prev: Snapshot | null): Promise<Snapshot> {
   const results = await fetchAllFeeds(FEEDS);
   const all: NewsItem[] = [];
   const sources: SourceStatus[] = FEEDS.map((feed, i) => {
-    const r = results[i]!;
+    const r = results[i];
     const prevStatus = prev?.sources.find((s) => s.id === feed.id);
     const base = {
       id: feed.id,
@@ -95,7 +100,7 @@ async function buildSnapshot(prev: Snapshot | null): Promise<Snapshot> {
       url: feed.url,
       category: feed.category,
     };
-    if (r.status === "fulfilled") {
+    if (r?.status === "fulfilled") {
       all.push(...r.value);
       const latest = r.value.reduce((m, it) => (it.publishedAt > m ? it.publishedAt : m), "");
       return {
@@ -107,14 +112,15 @@ async function buildSnapshot(prev: Snapshot | null): Promise<Snapshot> {
       };
     }
     // Keep that source's previously fetched stories (still real, still dated) until it recovers.
-    const kept = prev?.items.filter((it) => it.sourceId === feed.id) ?? [];
+    const kept = prev?.items.filter((it) => it.sourceId === feed.id).map(classifiedStory) ?? [];
     all.push(...kept);
-    console.error(`[news] feed ${feed.id} failed:`, r.reason);
+    const reason = r?.status === "rejected" ? r.reason : new Error("Unavailable");
+    console.error(`[news] feed ${feed.id} failed:`, reason);
     const status: SourceStatus = {
       ...base,
       ok: false,
       itemCount: kept.length,
-      error: r.reason instanceof Error ? r.reason.message : "Unavailable",
+      error: reason instanceof Error ? reason.message : "Unavailable",
     };
     if (prevStatus?.lastSuccessAt) status.lastSuccessAt = prevStatus.lastSuccessAt;
     if (prevStatus?.latestPublishedAt) status.latestPublishedAt = prevStatus.latestPublishedAt;
@@ -134,6 +140,7 @@ function refresh(): Promise<Snapshot> {
 
 export async function getSnapshot(): Promise<Snapshot> {
   if (!snapshot) return refresh();
+  snapshot = { ...snapshot, items: snapshot.items.map(classifiedStory) };
   const age = Date.now() - Date.parse(snapshot.checkedAt);
   if (snapshot.items.length === 0 && age > 30 * 1000) return refresh();
   if (age > CACHE_TTL_MS) {
