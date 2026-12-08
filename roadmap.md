@@ -8,4 +8,11 @@
 - [x] Phase 2 Build 1 checkpoint 1: A1 image extraction + A3 display-order image deduplication
 - [x] Phase 2 Build 1 checkpoint 2: A2 verified image variants + A5 hero credit + D ranking + language note
 - [ ] Phase 2 Build 1: run tests, typecheck, lint, and 1280px/390px browser smoke checks
+  - [x] Full Vitest suite: 34/34 tests passed (2026-12-08)
+  - [x] ESLint: 0 errors; 8 existing Fast Refresh warnings (2026-12-08)
+  - [x] Focused browser smoke: home, Finance section, story at 1280px/390px in VI/EN; language persistence, navigation, images/fallbacks, no overflow or normal console/runtime errors (2026-12-08)
+  - [x] Reviewed environment-managed build signal: build OK (2026-12-08)
+  - [ ] Separate TypeScript check: manual typecheck commands prohibited by the environment; independent result unavailable
+  - [ ] Separate production build: manual build commands prohibited by the environment; production-command result unavailable
+  - QA details: `docs/phase-2-build-1-qa.md`
 - [ ] Optional: scheduled background refresh + stored archive (needs a database table and a schedule; not set up)
