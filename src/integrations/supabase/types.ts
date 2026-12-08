@@ -14,7 +14,55 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      reader_bookmarks: {
+        Row: {
+          canonical_url: string
+          category: string
+          headline: string
+          image_original_url: string | null
+          image_url: string | null
+          language: string
+          original_url: string
+          published_at: string
+          publisher: string
+          saved_at: string
+          source_id: string
+          story_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          canonical_url: string
+          category: string
+          headline: string
+          image_original_url?: string | null
+          image_url?: string | null
+          language: string
+          original_url: string
+          published_at: string
+          publisher: string
+          saved_at?: string
+          source_id: string
+          story_id: string
+          user_id: string
+        }
+        Update: {
+          canonical_url?: string
+          category?: string
+          headline?: string
+          image_original_url?: string | null
+          image_url?: string | null
+          language?: string
+          original_url?: string
+          published_at?: string
+          publisher?: string
+          saved_at?: string
+          source_id?: string
+          story_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
