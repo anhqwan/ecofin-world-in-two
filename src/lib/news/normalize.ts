@@ -1,5 +1,4 @@
 import { largerImageVariant } from "./imageVariants";
-import { classifyArticle } from "./classification";
 import type { FeedSource } from "./sources";
 import type { NewsItem } from "./types";
 
@@ -353,7 +352,6 @@ export function itemsFromFeed(
     );
     if (!title || !url || !publishedAt || !isPlausible(publishedAt)) continue;
     const rawDesc = text(it["description"]) || text(it["summary"]) || text(it["content"]);
-    const classification = classifyArticle({ title, description: stripHtml(rawDesc), url, sourceId: feed.id, category: feed.category });
     let desc = stripHtml(rawDesc);
     if (normalizeTitle(desc) === normalizeTitle(title)) desc = "";
     if (desc.length > MAX_DESC) desc = desc.slice(0, MAX_DESC).replace(/\s+\S*$/, "") + "…";
@@ -365,8 +363,7 @@ export function itemsFromFeed(
       url,
       source: feed.publisher,
       sourceId: feed.id,
-      category: classification.category,
-      classificationReason: classification.reason,
+      category: feed.category,
       publishedAt,
     };
     if (desc) item.description = desc;

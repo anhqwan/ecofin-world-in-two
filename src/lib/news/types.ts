@@ -7,8 +7,6 @@ export interface NewsItem {
   source: string;
   sourceId: string;
   category: CategoryId;
-  /** Internal diagnostic; publisher section remains unchanged in source status. */
-  classificationReason?: string;
   publishedAt: string;
   description?: string;
   image?: string;
