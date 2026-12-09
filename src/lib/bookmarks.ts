@@ -2,7 +2,6 @@ import { z } from "zod";
 import { canonicalUrl } from "@/lib/news/normalize";
 import type { NewsItem } from "@/lib/news/types";
 import { FEEDS } from "@/lib/news/sources";
-import { classifiedStory } from "@/lib/news/classification";
 
 const webUrl = z
   .string()
@@ -53,7 +52,7 @@ export function bookmarkSnapshot(item: NewsItem): BookmarkSnapshot {
     original_url: item.url,
     image_url: item.image ?? null,
     image_original_url: item.imageOriginal ?? null,
-    category: classifiedStory(item).category,
+    category: item.category,
     language: FEEDS.find((feed) => feed.id === item.sourceId)?.lang ?? "vi",
     published_at: item.publishedAt,
   });
@@ -67,7 +66,7 @@ export function ownedBookmark(userId: string, input: unknown) {
 }
 
 export function bookmarkStory(snapshot: BookmarkSnapshot): NewsItem {
-  return classifiedStory({
+  return {
     id: snapshot.story_id,
     title: snapshot.headline,
     source: snapshot.publisher,
@@ -77,5 +76,5 @@ export function bookmarkStory(snapshot: BookmarkSnapshot): NewsItem {
     publishedAt: snapshot.published_at,
     ...(snapshot.image_url ? { image: snapshot.image_url } : {}),
     ...(snapshot.image_original_url ? { imageOriginal: snapshot.image_original_url } : {}),
-  });
+  };
 }

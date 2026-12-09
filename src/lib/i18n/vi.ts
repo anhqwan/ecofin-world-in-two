@@ -1,4 +1,4 @@
-import type { CategoryId, FeedId } from "@/lib/news/sources";
+import type { CategoryId } from "@/lib/news/sources";
 
 export const vi = {
   langCode: "vi" as const,
@@ -38,29 +38,6 @@ export const vi = {
     finance: "Ngân hàng, tín dụng, tỷ giá và dòng vốn tài chính trong và ngoài nước.",
     markets: "Chứng khoán, doanh nghiệp niêm yết và diễn biến thị trường vốn.",
   } satisfies Record<CategoryId, string>,
-  sourceSections: {
-    "vnexpress-kinh-doanh": "Kinh doanh",
-    "tuoitre-kinh-doanh": "Kinh doanh",
-    "thanhnien-kinh-te": "Kinh tế",
-    "cafef-vi-mo": "Vĩ mô – Đầu tư",
-    "fed-press": "Thông cáo báo chí",
-    "ecb-press": "Thông cáo báo chí",
-    "cafef-ngan-hang": "Tài chính – Ngân hàng",
-    "vneconomy-tai-chinh": "Tài chính",
-    "cnbc-finance": "Tài chính",
-    "cafef-chung-khoan": "Chứng khoán",
-    "vneconomy-chung-khoan": "Chứng khoán",
-    "cafef-doanh-nghiep": "Doanh nghiệp",
-    "bbc-business": "Kinh doanh",
-    "cafef-quoc-te": "Tài chính quốc tế",
-    "vneconomy-the-gioi": "Kinh tế thế giới",
-  } satisfies Record<FeedId, string>,
-  relativeTime: {
-    now: "vừa xong",
-    minutes: (n: number) => `${n} phút trước`,
-    hours: (n: number) => `${n} giờ trước`,
-    days: (n: number) => `${n} ngày trước`,
-  },
   freshness: {
     liveFeeds: "Nguồn tin trực tiếp",
     checkedAt: "Kiểm tra lúc",
@@ -80,9 +57,12 @@ export const vi = {
     topStoryAria: "Tin chính",
     desksHeading: "Theo chuyên mục",
     viewAll: "Xem tất cả",
-    forYouTitle: "Dành cho bạn — sắp ra mắt",
-    forYouNote: "Chưa có cá nhân hoá. Mục này hiện chỉ là các chuyên mục để bạn duyệt nhanh.",
+    browseSectionsTitle: "Duyệt chuyên mục",
+    browseSectionsNote: "Chuyển thẳng đến chuyên mục biên tập bạn muốn đọc.",
     latest: "Mới cập nhật",
+    showMore: "Hiển thị thêm",
+    showLess: "Thu gọn",
+    latestRemaining: (n: number) => `Còn ${n} tin`,
     aboutTitle: "Về các bản tin này",
     aboutBody:
       "Mọi tiêu đề đều giữ nguyên từ tòa soạn gốc cùng thời điểm xuất bản. Đoạn trích lấy trực tiếp từ nguồn RSS. Nhấn vào từng tin để đọc toàn bộ bài viết tại trang gốc.",
@@ -140,6 +120,10 @@ export const vi = {
     searching: "Đang tìm…",
     error: "Không thể kết nối tới nguồn tin để tìm kiếm.",
     resultsCount: (n: number, term: string) => `${n} bản tin cho “${term}”`,
+    showingCount: (shown: number, total: number) => `Đang hiển thị ${shown}/${total} tin`,
+    loadMore: "Tải thêm",
+    loadingMore: "Đang tải thêm…",
+    loadMoreError: "Không thể tải thêm kết quả.",
     noResults: (term: string) => `Không tìm thấy bản tin nào khớp với “${term}”.`,
   },
   sources: {
@@ -150,14 +134,16 @@ export const vi = {
     intro1:
       "EcoFin đọc trực tiếp các nguồn RSS công khai dưới đây. Tiêu đề, thời điểm xuất bản, đoạn trích và hình ảnh được giữ nguyên theo tòa soạn cung cấp, và mọi bản tin đều dẫn về bài gốc.",
     intro2:
-      "Các nguồn tin được kiểm tra trên máy chủ khi có người đọc truy cập, tối đa khoảng 10 phút một lần. Chưa có lịch chạy ngầm tự động, nên sau khoảng lặng lượt truy cập đầu tiên sẽ kích hoạt kiểm tra mới. Nếu một nguồn gián đoạn, các tin mới nhất trước đó vẫn được giữ lại và trạng thái sẽ hiển thị bên dưới.",
+      "Các nguồn tin được kiểm tra trên máy chủ khi có người đọc truy cập, khoảng 10 phút một lần. Bạn có thể yêu cầu kiểm tra thủ công sớm hơn, nhưng các yêu cầu lặp lại sẽ tạm thời bị giới hạn tần suất. Không có tiến trình lên lịch chạy ngầm. Nếu một nguồn gián đoạn, các tin mới nhất trước đó vẫn được giữ lại và trạng thái sẽ hiển thị bên dưới.",
     colPublisher: "Tòa soạn",
     colSection: "Mục gốc",
     colLang: "Ngôn ngữ",
     colLatest: "Tin mới nhất",
     colStatus: "Trạng thái",
     okStatus: (n: number) => `Ổn định · ${n} tin`,
-    unavailable: "Gián đoạn",
+    unavailable: "Không khả dụng",
+    lastSuccess: (time: string) => `Kiểm tra thành công gần nhất: ${time}`,
+    retainedStatus: (n: number) => `Vẫn hiển thị ${n} tin đã giữ lại`,
     loadError: "Không thể tải trạng thái nguồn tin.",
   },
   footer: {
@@ -178,6 +164,9 @@ export const vi = {
     savedSuccess: "Đã lưu bài viết",
     removed: "Đã bỏ lưu bài viết",
     bookmarkError: "Không thể cập nhật hoặc tải bài viết đã lưu. Vui lòng thử lại.",
+    pendingStorageError: "Trình duyệt không thể ghi nhớ yêu cầu lưu. Sau khi đăng nhập, hãy quay lại bài viết và lưu lại.",
+    pendingSaving: "Đang lưu bài viết trước khi quay lại…",
+    pendingSaveError: "Chưa thể hoàn tất việc lưu. Yêu cầu vẫn được giữ trong trình duyệt này; vui lòng thử lại.",
     empty: "Bạn chưa lưu bài viết nào.",
     loading: "Đang tải tài khoản…",
     email: "Địa chỉ email",
@@ -194,8 +183,6 @@ export const vi = {
       "Không thể đăng nhập. Kiểm tra địa chỉ email, trạng thái tài khoản hoặc liên kết email rồi thử lại.",
   },
   common: {
-    notifications: "Thông báo",
-    closeNotification: "Đóng thông báo",
     notFoundTitle: "Không tìm thấy trang",
     notFoundBody: "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
     goHome: "Về trang chủ",
@@ -208,9 +195,4 @@ export const vi = {
   },
 } as const;
 
-export type DictionaryShape<T> = {
-  [K in keyof T]: T[K] extends (...args: infer A) => infer R
-    ? (...args: A) => R extends string ? string : R
-    : T[K] extends string ? string : T[K] extends object ? DictionaryShape<T[K]> : T[K];
-};
-export type Dictionary = DictionaryShape<typeof vi>;
+export type Dictionary = typeof vi;

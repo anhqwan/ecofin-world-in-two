@@ -24,7 +24,6 @@ interface LangContextValue {
   catLabel: (id: CategoryId) => string;
   catIntro: (id: CategoryId) => string;
   storyLang: (sourceId: string) => Lang;
-  sourceSection: (sourceId: string) => string;
 }
 
 const LangContext = createContext<LangContextValue | null>(null);
@@ -75,7 +74,6 @@ export function LangProvider({
     catLabel: (id) => t.categories[id],
     catIntro: (id) => t.categoryIntros[id],
     storyLang: getSourceLang,
-    sourceSection: (id) => t.sourceSections[FEEDS.find((f) => f.id === id)?.id ?? "bbc-business"],
   };
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
@@ -92,7 +90,6 @@ export function useLang(): LangContextValue {
       catLabel: (id) => t.categories[id],
       catIntro: (id) => t.categoryIntros[id],
       storyLang: getSourceLang,
-    sourceSection: (id) => t.sourceSections[FEEDS.find((f) => f.id === id)?.id ?? "bbc-business"],
     };
   }
   return ctx;

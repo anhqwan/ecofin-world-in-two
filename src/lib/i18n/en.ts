@@ -1,5 +1,4 @@
-import type { CategoryId, FeedId } from "@/lib/news/sources";
-import type { Dictionary } from "./vi";
+import type { CategoryId } from "@/lib/news/sources";
 
 export const en = {
   langCode: "en" as const,
@@ -39,34 +38,11 @@ export const en = {
     finance: "Banking, credit, currencies and capital flows across Vietnam and abroad.",
     markets: "Equities, listed companies and market movements.",
   } satisfies Record<CategoryId, string>,
-  sourceSections: {
-    "vnexpress-kinh-doanh": "Business",
-    "tuoitre-kinh-doanh": "Business",
-    "thanhnien-kinh-te": "Economy",
-    "cafef-vi-mo": "Macroeconomics & Investment",
-    "fed-press": "Press releases",
-    "ecb-press": "Press releases",
-    "cafef-ngan-hang": "Finance & Banking",
-    "vneconomy-tai-chinh": "Finance",
-    "cnbc-finance": "Finance",
-    "cafef-chung-khoan": "Stocks",
-    "vneconomy-chung-khoan": "Stocks",
-    "cafef-doanh-nghiep": "Companies",
-    "bbc-business": "Business",
-    "cafef-quoc-te": "International finance",
-    "vneconomy-the-gioi": "World economy",
-  } satisfies Record<FeedId, string>,
-  relativeTime: {
-    now: "just now",
-    minutes: (n: number) => `${n} min ago`,
-    hours: (n: number) => `${n} hr ago`,
-    days: (n: number) => `${n} day${n === 1 ? "" : "s"} ago`,
-  },
   freshness: {
     liveFeeds: "Live feeds",
     checkedAt: "Feeds last checked",
     sourcesOk: (ok: number, total: number) => `${ok}/${total} sources responding`,
-    recheckedNote: "rechecked about every 10 minutes while readers visit",
+    recheckedNote: "automatically rechecked about every 10 minutes while readers visit",
     checkNow: "Check now",
     checking: "Checking…",
     toastRefreshed: "Feeds checked again",
@@ -81,9 +57,12 @@ export const en = {
     topStoryAria: "Top story",
     desksHeading: "Across the sections",
     viewAll: "View all",
-    forYouTitle: "For You — coming soon",
-    forYouNote: "Not personalized yet. For now this is a quick way to browse sections.",
+    browseSectionsTitle: "Browse sections",
+    browseSectionsNote: "Jump directly to an editorial section.",
     latest: "Latest",
+    showMore: "Show more",
+    showLess: "Show less",
+    latestRemaining: (n: number) => `${n} ${n === 1 ? "story" : "stories"} remaining`,
     aboutTitle: "About these stories",
     aboutBody:
       "Every headline here is the publisher's own, with its original publication time. Excerpts are taken from the publisher's feed. Follow any story to read the full report at its source.",
@@ -143,6 +122,10 @@ export const en = {
     error: "Search couldn't reach the feeds.",
     resultsCount: (n: number, term: string) =>
       `${n} ${n === 1 ? "story" : "stories"} for “${term}”`,
+    showingCount: (shown: number, total: number) => `Showing ${shown} of ${total}`,
+    loadMore: "Load more",
+    loadingMore: "Loading more…",
+    loadMoreError: "Couldn't load more results.",
     noResults: (term: string) => `No stories matched “${term}”.`,
   },
   sources: {
@@ -152,7 +135,7 @@ export const en = {
     intro1:
       "EcoFin reads the public RSS feeds listed below. Headlines, publication times, excerpts and images are shown as each publisher supplies them, and every story links to the original article.",
     intro2:
-      "Feeds are checked on the server when readers visit, at most about every 10 minutes. There is no background schedule yet, so after a quiet period the first visit triggers a fresh check. If a feed fails, its most recent stories stay visible and it is marked below.",
+      "Feeds are checked on the server when readers visit, approximately every 10 minutes. You can request a manual check sooner, but repeated requests are temporarily rate-limited. There is no background scheduler. If a feed fails, its most recent stories stay visible and it is marked below.",
     colPublisher: "Publisher",
     colSection: "Section",
     colLang: "Lang",
@@ -160,6 +143,8 @@ export const en = {
     colStatus: "Status",
     okStatus: (n: number) => `OK · ${n} stories`,
     unavailable: "Unavailable",
+    lastSuccess: (time: string) => `Last successful check: ${time}`,
+    retainedStatus: (n: number) => `${n} retained ${n === 1 ? "story" : "stories"} still shown`,
     loadError: "Source status couldn't be loaded.",
   },
   footer: {
@@ -180,6 +165,9 @@ export const en = {
     savedSuccess: "Article saved",
     removed: "Article removed",
     bookmarkError: "Could not update or load saved articles. Please try again.",
+    pendingStorageError: "This browser could not remember your Save. After signing in, return to the article and save it again.",
+    pendingSaving: "Saving your article before returning…",
+    pendingSaveError: "Could not finish your Save. Your request is kept in this browser; try again.",
     empty: "No saved articles yet.",
     loading: "Loading your account…",
     email: "Email address",
@@ -196,8 +184,6 @@ export const en = {
       "Could not sign you in. Check your email address, account status, or email link and try again.",
   },
   common: {
-    notifications: "Notifications",
-    closeNotification: "Close notification",
     notFoundTitle: "Page not found",
     notFoundBody: "The page you're looking for doesn't exist or has been moved.",
     goHome: "Go home",
@@ -208,4 +194,4 @@ export const en = {
     tryAgain: "Try again",
     loadingStories: "Loading stories",
   },
-} as const satisfies Dictionary;
+} as const;
