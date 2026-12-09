@@ -19,6 +19,7 @@ import { getLangPreference } from "../lib/i18n/lang.functions";
 import { vi } from "../lib/i18n/vi";
 import { Header, Footer } from "../components/site/Header";
 import { Toaster } from "../components/ui/sonner";
+import { ReaderProvider } from "../lib/reader";
 
 function NotFoundComponent() {
   const { t } = useLang();
@@ -139,13 +140,15 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LangProvider initialLang={lang}>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Header />
-        <main className="min-h-[60vh]">
-          <Outlet />
-        </main>
-        <Footer />
-        <Toaster />
+        <ReaderProvider>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Header />
+          <main className="min-h-[60vh]">
+            <Outlet />
+          </main>
+          <Footer />
+          <Toaster />
+        </ReaderProvider>
       </LangProvider>
     </QueryClientProvider>
   );

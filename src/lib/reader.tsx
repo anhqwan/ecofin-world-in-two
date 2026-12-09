@@ -20,13 +20,22 @@ function useReaderState() {
     let version = 0;
     const validateUser = async () => {
       const current = ++version;
-      const { data, error } = await supabase.auth.getUser();
-      if (!alive || version !== current) return;
-      setUser(data.user);
-      setAuthError(Boolean(error && error.name !== "AuthSessionMissingError"));
-      setReady(true);
+      try {
+        const { data, error } = await supabase.auth.getUser();
+        if (!alive || version !== current) return;
+        setUser(data.user);
+        setAuthError(Boolean(error && error.name !== "AuthSessionMissingError"));
+        setReady(true);
+      } catch {
+        if (!alive || version !== current) return;
+        setUser(null);
+        setAuthError(true);
+        setReady(true);
+      }
     };
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
       if (event === "SIGNED_OUT") {
         ++version;
@@ -37,14 +46,27 @@ function useReaderState() {
         });
         void navigate({ to: "/auth", replace: true });
       } else {
+        // Hide the previous account immediately and remove its cached private snapshots.
+        ++version;
+        setUser(null);
+        setReady(false);
         // Run outside the auth callback to avoid waiting on the Auth client's own lock.
-        setTimeout(() => void validateUser(), 0);
-        void queryClient.invalidateQueries({ queryKey: ["bookmarks"] });
+        setTimeout(() => {
+          if (!alive) return;
+          void queryClient.cancelQueries({ queryKey: ["bookmarks"] }).then(() => {
+            queryClient.removeQueries({ queryKey: ["bookmarks"] });
+            return validateUser();
+          });
+        }, 0);
       }
       void router.invalidate();
     });
     void validateUser();
-    return () => { alive = false; ++version; subscription.unsubscribe(); };
+    return () => {
+      alive = false;
+      ++version;
+      subscription.unsubscribe();
+    };
   }, [queryClient, router, navigate]);
 
   const bookmarks = useQuery({
