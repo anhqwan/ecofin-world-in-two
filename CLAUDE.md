@@ -1,6 +1,6 @@
 # Start here — mandatory context
 
-Before any task, read `PROJECT_CONTEXT.md`, `PRODUCT_DECISIONS.md`, `FEATURE_INVENTORY.md`, `BACKUP_AND_RECOVERY.md`, `AI_TOOL_HANDOFF.md`, `AGENTS.md`, `MIGRATION_PLAN.md`, `MIGRATION_STATUS.md`, `MIGRATION_HANDOFF.md`, `roadmap.md`, `.lovable/plan.md`, and the relevant reports in `docs/`. Treat source code and current command output as truth; historical reports are dated evidence, not current verification. Never invent missing product features, credentials, test results or migration completion.
+Before any task, read `HANDOFF.md` and `CLAUDE_PATCH_REVIEW.md`, then read `PROJECT_CONTEXT.md`, `PRODUCT_DECISIONS.md`, `FEATURE_INVENTORY.md`, `BACKUP_AND_RECOVERY.md`, `AI_TOOL_HANDOFF.md`, `AGENTS.md`, `MIGRATION_PLAN.md`, `MIGRATION_STATUS.md`, `MIGRATION_HANDOFF.md`, `roadmap.md`, `.lovable/plan.md`, and the relevant reports in `docs/`. Treat source code and current command output as truth; historical reports are dated evidence, not current verification. Never invent missing product features, credentials, test results or migration completion.
 
 # EcoFin — Claude Code project instructions
 
@@ -48,3 +48,7 @@ Make this repository an independently buildable and deployable EcoFin applicatio
 
 ## Documentation
 Keep MIGRATION_STATUS.md updated with completed work, commands actually run, results, and blockers. Distinguish verified facts from assumptions.
+
+
+## Master handoff entry point
+Read HANDOFF.md and CLAUDE_PATCH_REVIEW.md before the other context files. The owner is a non-professional developer and expects Vietnamese explanations, small approved changes, no unapproved cost, no AI-generated images or investment advice, no live-account mutation, and no edits to main or published Git history.
