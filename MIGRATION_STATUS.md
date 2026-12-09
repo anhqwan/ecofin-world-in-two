@@ -35,8 +35,10 @@ No production deployment or original project changes have been made.
 - [x] Added root HANDOFF.md as a first-read guide for any AI tool and CLAUDE_PATCH_REVIEW.md documenting valuable findings, base mismatches and unresolved contradictions.
 - [x] Added owner-specific constraints to AI_TOOL_HANDOFF.md and context/backup/product documents: Vietnamese explanations, stepwise approval, no AI images, no investment advice, no unapproved paid services, no live test accounts/data changes, and no history rewrites.
 - [x] Ported the narrow tooling improvements only: package.json adds typecheck: tsc --noEmit; .github/workflows/ci.yml pins Node 22 and Bun 1.4.5 and runs lint, typecheck, tests and build.
-- [ ] Run bun install --frozen-lockfile, bun run lint, bun run typecheck, bun run test and bun run build on this exact migration branch.
-- [ ] Confirm the GitHub Actions run for the latest migration-branch commit.
+- [x] GitHub Actions ran on HEAD f86233cbde1a2d6d6f00a15d4c824812ea2833bf (run #25): frozen install succeeded with 553 packages; lint failed with 200 errors and 9 warnings (198 Prettier errors plus two no-control-regex errors in src/lib/pending-bookmark.ts lines 23 and 28); typecheck, tests and build were skipped. See https://github.com/anhqwan/ecofin-world-in-two/actions/runs/48277405456.
+- [ ] Fix formatting in a dedicated commit and resolve the two no-control-regex findings without weakening return-path validation.
+- [ ] Re-run lint, then verify typecheck, tests and production build on this exact migration branch.
 - [ ] Identify the exact source commit for Claude's patch before porting any application-code hunks. The supplied patch was not applied because its expected Git blobs do not match the retrieved named backup branch.
 - [ ] Resolve lint-result mismatch (200 errors / 9 warnings in handoff vs 0 errors / 9 warnings in patched roadmap) and the .env/project-ID contradictions.
 - [ ] The ZIP mentioned by Claude was not attached here; only the Markdown handoff and patch were inspected.
+
