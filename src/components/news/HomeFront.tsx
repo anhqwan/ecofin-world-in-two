@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 import { useLang } from "@/lib/i18n/context";
 import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
 import type { NewsItem, NewsMeta } from "@/lib/news/types";
+import { LATEST_PAGE_SIZE, nextLatestVisibleCount } from "@/lib/news/pagination";
 import { useNow } from "@/lib/news/time";
 import { selectTopStories } from "@/lib/ranking";
 import { dedupeImages } from "@/lib/imageDedupe";
@@ -64,6 +66,7 @@ function SectionRule({
 export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsMeta }) {
   const now = useNow();
   const { t, catLabel } = useLang();
+  const [latestLimit, setLatestLimit] = useState(LATEST_PAGE_SIZE);
   const selection = selectTopStories(raw);
   const displayOrder = [...selection.top, ...raw.filter((item) => !selection.topIds.has(item.id))];
   const items = dedupeImages(displayOrder, new Set(), raw);
@@ -114,7 +117,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
   const latest = items.filter((i) => !used.has(i.id));
 
-  // For You placeholder: newest story per category (read-only shortcut, no fake personalization)
+  // Neutral section navigation only; personalization is a separate later feature.
   const sectionShortcuts = CATEGORIES.map((c) => ({
     id: c.id,
     latestItem: raw.find((i) => i.category === c.id),
@@ -289,19 +292,19 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
             </section>
           )}
 
-          {/* FOR YOU — honest non-personalized placeholder */}
+          {/* BROWSE SECTIONS — navigation only */}
           <section
-            aria-labelledby="for-you-h"
+            aria-labelledby="browse-sections-h"
             className="mt-14 border-y border-ink bg-ice/55 px-5 py-7 sm:mt-16 sm:px-8 sm:py-8"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2
-                id="for-you-h"
+                id="browse-sections-h"
                 className="font-display text-[1.5rem] font-bold italic text-ink sm:text-[1.75rem]"
               >
-                {t.home.forYouTitle}
+                {t.home.browseSectionsTitle}
               </h2>
-              <p className="meta max-w-xl">{t.home.forYouNote}</p>
+              <p className="meta max-w-xl">{t.home.browseSectionsNote}</p>
             </div>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-border">
               {sectionShortcuts.map(({ id, latestItem }) => (
@@ -338,11 +341,33 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
             >
               <div>
                 <SectionRule id="latest-h" title={t.home.latest} />
-                <div className="mt-6">
-                  {latest.map((s) => (
+                <div id="latest-stream" className="mt-6">
+                  {latest.slice(0, latestLimit).map((s) => (
                     <StoryRow key={s.id} item={s} now={now} showCategory />
                   ))}
                 </div>
+                {latest.length > LATEST_PAGE_SIZE && (
+                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">
+                    <button
+                      type="button"
+                      aria-controls="latest-stream"
+                      aria-expanded={latestLimit >= latest.length}
+                      onClick={() =>
+                        setLatestLimit((current) =>
+                          nextLatestVisibleCount(Math.min(current, latest.length), latest.length),
+                        )
+                      }
+                      className="meta border border-ink px-4 py-2 font-semibold text-ink transition-colors hover:bg-ink hover:text-background"
+                    >
+                      {latestLimit < latest.length ? t.home.showMore : t.home.showLess}
+                    </button>
+                    {latestLimit < latest.length && (
+                      <span className="meta">
+                        {t.home.latestRemaining(latest.length - latestLimit)}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
               <aside className="hidden lg:block">
                 <div className="sticky top-6 space-y-6">
