@@ -13,6 +13,7 @@ import { vi } from "@/lib/i18n/vi";
 import { getStory } from "@/lib/news.functions";
 import { newsQuery } from "@/lib/news/queries";
 import { useNow } from "@/lib/news/time";
+import { SaveStory } from "@/components/news/SaveStory";
 
 const storyQuery = (id: string) =>
   queryOptions({
@@ -156,6 +157,9 @@ function Story() {
           <span>{t.story.originalLang(origLang)}</span>
         </div>
         {origLang !== lang && <p className="meta mt-3">{t.story.translationNote(origLang)}</p>}
+        <div className="mt-3">
+          <SaveStory item={item} />
+        </div>
       </header>
       {item.image && (
         <figure className="mx-auto mt-8 max-w-[1000px] sm:mt-10">

@@ -40,7 +40,7 @@ describe("Bookmark identity and snapshot validation", () => {
   it("keeps original headline, story ID, image, publisher language and time after feed expiry", () => {
     const snapshot = bookmarkSnapshot(item);
     expect(snapshot.language).toBe("en");
-    expect(bookmarkStory(snapshot)).toMatchObject(item);
+    expect(bookmarkStory(snapshot)).toEqual(item);
   });
   it("binds ownership to the validated server identity", () => {
     expect(ownedBookmark(userId, bookmarkSnapshot(item)).user_id).toBe(userId);
