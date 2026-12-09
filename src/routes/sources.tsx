@@ -121,7 +121,17 @@ function Sources() {
                     {s.ok ? (
                       <span>{t.sources.okStatus(s.itemCount)}</span>
                     ) : (
-                      <span className="text-highlight">{t.sources.unavailable}</span>
+                      <div className="space-y-1">
+                        <span className="text-highlight">{t.sources.unavailable}</span>
+                        {s.lastSuccessAt && (
+                          <div className="meta">
+                            {t.sources.lastSuccess(formatAbsTime(s.lastSuccessAt, lang))}
+                          </div>
+                        )}
+                        {s.itemCount > 0 && (
+                          <div className="meta">{t.sources.retainedStatus(s.itemCount)}</div>
+                        )}
+                      </div>
                     )}
                   </td>
                 </tr>
