@@ -7,7 +7,8 @@ Date: 2026-12-09
 - [x] Inspected package.json and confirmed React 19 + TanStack Start + Vite 8 + Supabase JS + Drizzle + Vitest.
 - [x] Identified `@lovable.dev/vite-tanstack-config` as a Lovable-specific build dependency that must be replaced.
 - [x] Chosen Vercel as target host; official TanStack/Vercel docs describe deploying TanStack Start through Nitro.
-- [x] Added source-backed product decisions, feature/route inventory, backend backup register and universal AI-tool handoff docs.\n- [x] Retrieved current Lovable project metadata and confirmed Supabase is enabled.\n- [ ] Full source audit.
+- [x] Added source-backed product decisions, feature/route inventory, backend backup register and universal AI-tool handoff docs.
+- [x] Retrieved current Lovable project metadata and confirmed Supabase is enabled.\n- [ ] Full source audit.
 - [ ] Replace Lovable-specific build configuration.
 - [ ] Remove/replace Lovable preview-only auth/session integration after testing.
 - [ ] Create .env.example (names only).
