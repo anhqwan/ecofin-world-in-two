@@ -8,6 +8,8 @@ Migration branch: `migration/standalone-vercel`
 
 ## 0. Read the expanded handoff pack
 
+Read HANDOFF.md and CLAUDE_PATCH_REVIEW.md first for the latest owner-facing onboarding and review of the external Claude handoff/patch.
+
 Before coding, also read `PRODUCT_DECISIONS.md`, `FEATURE_INVENTORY.md`, `BACKUP_AND_RECOVERY.md`, and `AI_TOOL_HANDOFF.md`. These preserve product decisions, route/feature reality, backend backup gaps, and a tool-agnostic onboarding procedure.
 
 ## 1. Product identity
@@ -158,3 +160,14 @@ Then:
 5. Run relevant checks and report exact commands/results; distinguish historical evidence from current results.
 6. Update `MIGRATION_STATUS.md` and this context document when verified architecture/scope changes.
 7. Never claim completion without evidence; never invent tool results.
+
+
+## 11. External Claude handoff evidence reviewed 2026-12-09
+
+Claude supplied a separate handoff for branch backup/lovable-2026-12-09-19513d8 and a stabilization patch. The handoff reports a clean-clone run of 85/85 tests, clean tsc --noEmit, successful bun run build, and 200 lint errors / 9 warnings before its proposed formatting changes. These results are historical, apply to that reported checkout, and have not been independently reproduced on this migration branch.
+
+Only src/lib/bookmarks.ts was reportedly compared byte-for-byte with Lovable; a full byte-for-byte audit of every source file was not completed. The handoff also reports that the file list matched except for .env being excluded and three backup-only files. Do not interpret this as proof of complete source equivalence or a full backend export.
+
+The patch's Git blob expectations do not match the retrieved backup/lovable-2026-12-09-19513d8 branch for key files, and it expects src/lib/news/classification.ts which was not found on that branch. See CLAUDE_PATCH_REVIEW.md; do not apply the patch wholesale.
+
+A manual, narrow port from Claude's proposal was made on this migration branch: package.json now exposes typecheck: tsc --noEmit, and CI runs Node 22 + Bun 1.4.5 with lint, typecheck, tests and build. This change has not yet been run locally or by GitHub Actions. The application-code patch, README changes and .env claims were not ported.
