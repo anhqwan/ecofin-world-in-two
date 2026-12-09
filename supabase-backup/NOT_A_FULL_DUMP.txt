@@ -1,0 +1,1 @@
+No full database dump has been completed. Lovable database query limit was reached. This directory contains only an inventory and schema reference. Do not use it as a full restore backup.
