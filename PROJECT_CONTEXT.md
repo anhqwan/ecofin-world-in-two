@@ -6,6 +6,10 @@ Migration branch: `migration/standalone-vercel`
 
 > Read this file, `AGENTS.md`, `CLAUDE.md`, `MIGRATION_PLAN.md`, `MIGRATION_STATUS.md`, `MIGRATION_HANDOFF.md`, `roadmap.md`, and the relevant reports in `docs/` before changing code. The code is the source of truth for implementation; these docs explain intent, constraints, and verified status.
 
+## 0. Read the expanded handoff pack
+
+Before coding, also read `PRODUCT_DECISIONS.md`, `FEATURE_INVENTORY.md`, `BACKUP_AND_RECOVERY.md`, and `AI_TOOL_HANDOFF.md`. These preserve product decisions, route/feature reality, backend backup gaps, and a tool-agnostic onboarding procedure.
+
 ## 1. Product identity
 
 **Name:** EcoFin  
