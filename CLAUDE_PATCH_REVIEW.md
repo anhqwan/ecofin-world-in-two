@@ -61,3 +61,8 @@ These are concrete version mismatches, not a reason to guess. The patch may have
 7. Run the GitHub Actions workflow and record the exact result.
 
 No database, Auth, Storage, secret, production deployment or original Lovable/Supabase state was changed as part of this review.
+
+
+## CI result on the updated migration branch
+
+The branch's first GitHub Actions run (#25) for HEAD f86233cbde1a2d6d6f00a15d4c824812ea2833bf is [available here](https://github.com/anhqwan/ecofin-world-in-two/actions/runs/48277405456). Frozen dependency installation succeeded (553 packages) using Node 22 and Bun 1.4.5. Lint then failed with 200 errors and 9 warnings: 198 errors are Prettier formatting findings; two are `no-control-regex` at `src/lib/pending-bookmark.ts` lines 23 and 28. Typecheck, tests and build were skipped because the job stops after a failed step. This confirms the handoff's pre-stabilization lint count on this migration branch; it does not confirm the patch's claim of 0 lint errors. Keep the control-character checks in the return-path sanitizer; fix the lint issue without weakening that validation.
