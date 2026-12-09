@@ -8,11 +8,19 @@ export const listBookmarks = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     setResponseHeader("Cache-Control", "private, no-store");
-    const { data, error } = await context.supabase.from("reader_bookmarks")
-      .select("canonical_url,story_id,headline,publisher,source_id,original_url,image_url,image_original_url,category,language,published_at,saved_at")
-      .eq("user_id", context.userId).order("saved_at", { ascending: false });
+    const { data, error } = await context.supabase
+      .from("reader_bookmarks")
+      .select(
+        "canonical_url,story_id,headline,publisher,source_id,original_url,image_url,image_original_url,category,language,published_at,saved_at",
+      )
+      .eq("user_id", context.userId)
+      .order("saved_at", { ascending: false });
     if (error) throw new Error("Unable to load bookmarks");
-    return (data ?? []).map((row) => ({ ...bookmarkSchema.parse(rowSnapshot(row)), canonical_url: row.canonical_url, saved_at: row.saved_at }));
+    return (data ?? []).map((row) => ({
+      ...bookmarkSchema.parse(rowSnapshot(row)),
+      canonical_url: row.canonical_url,
+      saved_at: row.saved_at,
+    }));
   });
 
 // Project only snapshot keys before strict validation; storage also includes the unique key/time.
@@ -35,12 +43,20 @@ export const saveBookmark = createServerFn({ method: "POST" })
 
 export const removeBookmark = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ url: z.string().max(4096) }).strict().parse(input))
+  .inputValidator((input: unknown) =>
+    z
+      .object({ url: z.string().max(4096) })
+      .strict()
+      .parse(input),
+  )
   .handler(async ({ data, context }) => {
     setResponseHeader("Cache-Control", "private, no-store");
     const canonical = bookmarkIdentity(data.url);
-    const { error } = await context.supabase.from("reader_bookmarks").delete()
-      .eq("user_id", context.userId).eq("canonical_url", canonical);
+    const { error } = await context.supabase
+      .from("reader_bookmarks")
+      .delete()
+      .eq("user_id", context.userId)
+      .eq("canonical_url", canonical);
     if (error) throw new Error("Unable to remove bookmark");
     return { canonical_url: canonical };
   });
