@@ -65,7 +65,7 @@ Claude's `HANDOFF.md` reports a clean clone of `backup/lovable-2026-12-09-19513d
 
 The supplied stabilization patch later claims that 20 files were formatted and lint reached 0 errors / 9 warnings. Those two reports are not reconciled, and the patch's base does not match the named backup branch's current file blobs (see `CLAUDE_PATCH_REVIEW.md`). Treat the 85/85, typecheck and build results as Claude-reported evidence for that clean clone, not as verification of this migration branch or of the patch. Re-run all checks on the exact branch/commit being used.
 
-This branch now includes an explicit `typecheck` script and CI steps for lint, typecheck, tests and build. These additions have not yet been run by GitHub Actions; verify the run result before calling CI green.
+This branch now includes an explicit `typecheck` script and CI steps for lint, typecheck, tests and build. The first GitHub Actions run on HEAD `f86233cbde1a2d6d6f00a15d4c824812ea2833bf` (run #25) installed 553 packages successfully, then failed at lint with 200 errors and 9 warnings. The 200 errors comprise 198 Prettier-formatting errors and two `no-control-regex` findings in `src/lib/pending-bookmark.ts` lines 23 and 28. Typecheck, tests and production build were skipped because lint failed. Do not call CI green. See [workflow run](https://github.com/anhqwan/ecofin-world-in-two/actions/runs/48277405456).
 
 ## 7. Data, secrets and migration safety
 
