@@ -28,3 +28,15 @@ No production deployment or original project changes have been made.
 - Supabase status confirmed enabled. Fresh SQL inventory was blocked because the free-plan MCP database action limit had been reached; no new SQL ran. Existing database counts in docs remain historical only.
 - Connected-integration listing was returned but the result is a catalogue of available connectors; it is not proof that any external integration is connected or configured. Verify exact connected state before relying on one.
 - No DB data, schema, Auth users, Storage objects, secrets, production deployment or original project settings were changed.
+
+
+## 2026-12-09 — external Claude handoff reviewed and CI strengthened
+- [x] Reviewed uploaded Claude HANDOFF.md and ecofin-phase-a-stabilization.patch.
+- [x] Added root HANDOFF.md as a first-read guide for any AI tool and CLAUDE_PATCH_REVIEW.md documenting valuable findings, base mismatches and unresolved contradictions.
+- [x] Added owner-specific constraints to AI_TOOL_HANDOFF.md and context/backup/product documents: Vietnamese explanations, stepwise approval, no AI images, no investment advice, no unapproved paid services, no live test accounts/data changes, and no history rewrites.
+- [x] Ported the narrow tooling improvements only: package.json adds typecheck: tsc --noEmit; .github/workflows/ci.yml pins Node 22 and Bun 1.4.5 and runs lint, typecheck, tests and build.
+- [ ] Run bun install --frozen-lockfile, bun run lint, bun run typecheck, bun run test and bun run build on this exact migration branch.
+- [ ] Confirm the GitHub Actions run for the latest migration-branch commit.
+- [ ] Identify the exact source commit for Claude's patch before porting any application-code hunks. The supplied patch was not applied because its expected Git blobs do not match the retrieved named backup branch.
+- [ ] Resolve lint-result mismatch (200 errors / 9 warnings in handoff vs 0 errors / 9 warnings in patched roadmap) and the .env/project-ID contradictions.
+- [ ] The ZIP mentioned by Claude was not attached here; only the Markdown handoff and patch were inspected.
