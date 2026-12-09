@@ -41,3 +41,10 @@ Last checked: 2026-12-09. Observed facts are separated from missing evidence.
 
 ## Current risk assessment
 For the point-in-time inventory where Auth users, Storage buckets and objects were zero and bookmarks had zero rows, immediate user-data exposure appeared limited. This is not a guarantee of current emptiness. The largest unresolved risk is absence of a complete, restorable backend backup and proof that standalone app configuration works. Do not label EcoFin fully backed up until full backup AND restore test succeed.
+
+## Additional source snapshot and verification notes (2026-12-09)
+- Claude supplied another branch reference: backup/lovable-2026-12-09-19513d8, associated in its handoff with Lovable checkpoint 19513d866769e4c629cf2ddd15eb8c04c736d12b. Keep it distinct from the earlier transfer/lovable-source-19513d8 snapshot branch and from migration/standalone-vercel.
+- Claude reports that only src/lib/bookmarks.ts was compared byte-for-byte with Lovable. Other files were not exhaustively compared, so do not call this a fully verified source mirror.
+- The ZIP described by Claude was not supplied in the current conversation; only HANDOFF.md and ecofin-phase-a-stabilization.patch were attached and reviewed. Do not assume a ZIP copy exists in the Library or on the working branch.
+- Claude's handoff says .env was excluded from its snapshot. A README/.env.example section in its patch claims a tracked .env held public Supabase values. This discrepancy is unresolved. Inspect the Git tree and variable references without printing or copying secret values. Never commit the real .env.
+- Claude's clean-clone report (85/85 tests, typecheck and build pass) is not a database backup, restore test, live-auth test or proof of current migration-branch health.
