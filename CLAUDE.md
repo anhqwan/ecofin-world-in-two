@@ -1,3 +1,7 @@
+# Start here — mandatory context
+
+Before any task, read `PROJECT_CONTEXT.md`, `AGENTS.md`, `MIGRATION_PLAN.md`, `MIGRATION_STATUS.md`, `MIGRATION_HANDOFF.md`, `roadmap.md`, `.lovable/plan.md`, and the relevant reports in `docs/`. Treat source code and current command output as truth; historical reports are dated evidence, not current verification. Never invent missing product features, credentials, test results or migration completion.
+
 # EcoFin — Claude Code project instructions
 
 ## Goal
