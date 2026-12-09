@@ -4,6 +4,7 @@ import { useLang } from "@/lib/i18n/context";
 import { formatAbsTime, formatRelTime } from "@/lib/i18n/format";
 import { SECONDARY_IMAGE_MIN, imageMeetsSlot } from "@/lib/imageQuality";
 import type { NewsItem } from "@/lib/news/types";
+import { SaveStory } from "./SaveStory";
 
 /** Typographic stand-in when a story has no image or it fails to load. Uses only real data. */
 export function ImageFallback({
@@ -351,6 +352,7 @@ export function StoryRow({
         <h3 className="mt-1.5 text-[1.15rem] font-semibold leading-snug text-ink sm:text-[1.3rem]">
           <StoryLink item={item}>{item.title}</StoryLink>
         </h3>
+        <SaveStory item={item} />
         {item.description && (
           <p className="mt-1.5 line-clamp-2 font-serif text-[0.95rem] leading-relaxed text-muted-foreground">
             {item.description}
