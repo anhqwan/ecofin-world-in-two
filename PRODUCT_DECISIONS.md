@@ -32,3 +32,11 @@ An earlier prototype contained markets, knowledge hub and demo assistant concept
 
 ## Future decision rule
 Preserve existing behavior and trust rules by default. For new features, define user problem, evidence, smallest useful version, data/privacy impact, operating cost and success metric. Do not conflate an idea in chat, a historical prototype, a roadmap item and a shipped feature.
+
+## Owner operating constraints added from the 2026-12-09 handoff
+- No AI-generated images: use authentic publisher/editorial images with proper attribution, otherwise a typographic fallback.
+- No fabricated news, statistics, quotes, authors, timestamps, source links or translations. Keep publisher content and any future EcoFin explanation clearly distinguished.
+- EcoFin must not provide investment advice or recommendations.
+- No new paid APIs, recurring hosting/infrastructure or other cost-incurring services without explicit owner approval.
+- Do not create test accounts, send live auth emails or change real reader data without permission.
+- The owner is not a professional developer: communicate in Vietnamese by default and explain purpose, cost, risk and rollback in accessible terms. Work in small steps with approval between substantive changes.
