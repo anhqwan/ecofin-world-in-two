@@ -11,6 +11,7 @@ import { useLang } from "@/lib/i18n/context";
 import { getLangPreference } from "@/lib/i18n/lang.functions";
 import { en } from "@/lib/i18n/en";
 import { vi } from "@/lib/i18n/vi";
+import { usePendingBookmark } from "@/lib/usePendingBookmark";
 
 export const Route = createFileRoute("/auth")({
   loader: async () => ({ lang: await getLangPreference() }),
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/auth")({
 function ReaderAccount() {
   const { t } = useLang();
   const { user, ready, authError, signOut } = useReader();
+  const pending = usePendingBookmark(user?.id, ready && !authError);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -79,6 +81,15 @@ function ReaderAccount() {
       ) : user ? (
         <div className="mt-6 space-y-6 border-t border-ink pt-6">
           <p className="break-all font-serif text-foreground">{user.email}</p>
+          {pending.status === "saving" && <p role="status">{t.reader.pendingSaving}</p>}
+          {pending.status === "error" && (
+            <div>
+              <p role="alert" className="font-serif text-destructive">{t.reader.pendingSaveError}</p>
+              <Button variant="link" className="px-0" onClick={pending.retry}>
+                {t.common.tryAgain}
+              </Button>
+            </div>
+          )}
           <div className="flex flex-wrap gap-3">
             <Button asChild className="rounded-none">
               <Link to="/saved">
@@ -89,7 +100,7 @@ function ReaderAccount() {
             <Button
               variant="outline"
               className="rounded-none"
-              disabled={busy}
+              disabled={busy || pending.status === "saving"}
               onClick={async () => {
                 setBusy(true);
                 setError(false);
@@ -118,7 +129,7 @@ function ReaderAccount() {
           </Button>
         </div>
       ) : (
-        <form noValidate onSubmit={submit} className="mt-6 space-y-5 border-t border-ink pt-6">
+        <form onSubmit={submit} className="mt-6 space-y-5 border-t border-ink pt-6">
           <p className="font-serif text-slate">{t.reader.emailIntro}</p>
           <div className="space-y-2">
             <Label htmlFor="reader-email">{t.reader.email}</Label>

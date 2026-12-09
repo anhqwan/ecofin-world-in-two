@@ -76,7 +76,7 @@ function SavedArticles() {
                 <div className="min-w-0">
                   <p className="meta flex flex-wrap gap-2">
                     <span className="kicker">{catLabel(item.category)}</span>
-                    <span className="lang-tag" title={t.story.originalLang(row.language)}>{row.language.toUpperCase()}</span>
+                    <span className="lang-tag">{row.language.toUpperCase()}</span>
                     <strong>{row.publisher}</strong>
                     <time dateTime={row.published_at}>{formatAbsTime(row.published_at, lang)}</time>
                   </p>
