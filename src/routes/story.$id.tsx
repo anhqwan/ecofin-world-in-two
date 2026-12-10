@@ -102,7 +102,7 @@ function Story() {
   const { lang, t, catLabel, storyLang } = useLang();
   const [translation, setTranslation] = useState<{ title: string; description: string; targetLang: "vi" | "en" } | null>(null);
   const [translating, setTranslating] = useState(false);
-  const [translationError, setTranslationError] = useState(false);
+  const [translationError, setTranslationError] = useState<string | null>(null);
   const coverImages = [data.item?.image, data.item?.imageOriginal];
   const coverMeasurements = useImageDimensions(coverImages);
   const item = data.item;
@@ -119,7 +119,8 @@ function Story() {
       const result = await translateStory({ data: { id: item.id, targetLang: lang } });
       setTranslation({ ...result, targetLang: lang });
     } catch {
-      setTranslationError(true);
+      const message = error instanceof Error ? error.message : "";
+      setTranslationError(message.includes("AI_GATEWAY_PAYMENT_REQUIRED") ? "AI_GATEWAY_PAYMENT_REQUIRED" : "TRANSLATION_FAILED");
     } finally {
       setTranslating(false);
     }
@@ -192,7 +193,26 @@ function Story() {
             </button>
             {translationError && (
               <p role="alert" className="meta text-red-700">
-                {lang === "vi" ? "Dịch thất bại. Thử lại sau nhé." : "Translation failed. Please try again."}
+                {translationError === "AI_GATEWAY_PAYMENT_REQUIRED"
+                  ? lang === "vi"
+                    ? "Vercel AI Gateway cần xác minh thanh toán để cấp AI credits miễn phí. Hãy thêm phương thức thanh toán trong Vercel."
+                    : "Vercel AI Gateway requires payment verification to unlock free AI credits. Add a payment method in Vercel."
+                  : lang === "vi"
+                    ? "Dịch thất bại. Thử lại sau nhé."
+                    : "Translation failed. Please try again."}
+                {translationError === "AI_GATEWAY_PAYMENT_REQUIRED" && (
+                  <>
+                    {" "}
+                    <a
+                      href="https://vercel.com/quan-d041/~/ai-gateway?modal=add-credit-card"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline"
+                    >
+                      {lang === "vi" ? "Mở cài đặt AI Gateway" : "Open AI Gateway settings"}
+                    </a>
+                  </>
+                )}
               </p>
             )}
             {translation?.targetLang === lang && (
