@@ -158,6 +158,9 @@ export const en = {
     bookmarkError: "Could not update or load saved articles. Please try again.",
     pendingStorageError: "This browser could not remember your Save. After signing in, return to the article and save it again.",
     pendingSaving: "Saving your article before returning…",
+    pendingSaveError: "Could not finish your Save. Your request is kept in this browser; try again."
+    pendingStorageError: "This browser could not remember your Save. After signing in, return to the article and save it again.",
+    pendingSaving: "Saving your article before returning…",
     pendingSaveError: "Could not finish your Save. Your request is kept in this browser; try again.",
     empty: "No saved articles yet.",
     loading: "Loading your account…",
