@@ -48,3 +48,27 @@ For the point-in-time inventory where Auth users, Storage buckets and objects we
 - The ZIP described by Claude was not supplied in the current conversation; only HANDOFF.md and ecofin-phase-a-stabilization.patch were attached and reviewed. Do not assume a ZIP copy exists in the Library or on the working branch.
 - Claude's handoff says .env was excluded from its snapshot. A README/.env.example section in its patch claims a tracked .env held public Supabase values. This discrepancy is unresolved. Inspect the Git tree and variable references without printing or copying secret values. Never commit the real .env.
 - Claude's clean-clone report (85/85 tests, typecheck and build pass) is not a database backup, restore test, live-auth test or proof of current migration-branch health.
+
+
+## Fresh read-only Lovable Cloud inventory — 2026-12-10
+
+Project metadata was re-read for Lovable project `18e16a8c-14d2-4c29-bba3-21b96ea454b8` (name: `EcoFin — Phase 3 Build 1`). Metadata identifies it as published and reports latest Lovable source commit `19513d866769e4c629cf2ddd15eb8c04c736d12b`. The project-status field still reports `needs_attention / out_of_credits`, even though read-only database queries succeeded during this session. Treat the agent/credit status as potentially stale and distinguish it from database reachability.
+
+The database status endpoint confirms PostgreSQL/Supabase is enabled. A fresh read-only SQL inventory returned:
+
+- Public application tables: only `public.reader_bookmarks`.
+- Reader bookmark row count: 0.
+- Auth user count: 0 (count only; no user records or emails were retrieved).
+- Storage bucket count: 0; Storage object count: 0.
+- Drizzle migration journal: one entry (id 1).
+- `reader_bookmarks` columns: user_id, canonical_url, story_id, headline, publisher, source_id, original_url, image_url, image_original_url, category, language, published_at, saved_at.
+- Indexes: primary/unique key on `(user_id, canonical_url)`; secondary index on `(user_id, saved_at DESC)`.
+- RLS is enabled on `reader_bookmarks`; three owner-scoped policies exist for SELECT, INSERT and DELETE. No UPDATE policy was returned.
+- No public-schema triggers or SQL functions were returned by the inventory query.
+- Extensions observed: pg_stat_statements 1.11, pgcrypto 1.3, plpgsql 1.0, supabase_vault 0.3.2 and uuid-ossp 1.1.
+
+This is a fresh point-in-time read-only inventory, not a database export and not a restore test. Internal Supabase schemas are managed service components and were not treated as application tables. Edge Functions, Auth provider settings, SMTP/redirect configuration, project-level secrets and other workspace integrations remain separately unverified.
+
+The Lovable project file listing includes a path named `.env`. Its contents were deliberately not read. Do not download it into a public repository, paste it into an AI chat, or include it in a ZIP. Inspect variable names and manage secret values only in a secure owner-controlled secret store.
+
+**Next required owner action:** start the Lovable Cloud database export in the project UI (More → Database → Manage → Settings → Export project data → Export data → Database → Start export), then download the completed archive from More → Storage and keep an encrypted copy outside Lovable. Also inspect Storage in the UI even though the latest database inventory found zero buckets and objects. Do not use Restore, Pause, Remove or Disconnect as part of this backup step.
