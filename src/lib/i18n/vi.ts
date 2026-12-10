@@ -157,7 +157,7 @@ export const vi = {
     bookmarkError: "Không thể cập nhật hoặc tải bài viết đã lưu. Vui lòng thử lại.",
     pendingStorageError: "Trình duyệt không thể ghi nhớ yêu cầu lưu. Sau khi đăng nhập, hãy quay lại bài viết và lưu lại.",
     pendingSaving: "Đang lưu bài viết trước khi quay lại…",
-    pendingSaveError: "Chưa thể hoàn tất việc lưu. Yêu cầu vẫn được giữ trong trình duyệt này; vui lòng thử lại."
+    pendingSaveError: "Chưa thể hoàn tất việc lưu. Yêu cầu vẫn được giữ trong trình duyệt này; vui lòng thử lại.",
     pendingStorageError: "Trình duyệt không thể ghi nhớ yêu cầu lưu. Sau khi đăng nhập, hãy quay lại bài viết và lưu lại.",
     pendingSaving: "Đang lưu bài viết trước khi quay lại…",
     pendingSaveError: "Chưa thể hoàn tất việc lưu. Yêu cầu vẫn được giữ trong trình duyệt này; vui lòng thử lại.",
