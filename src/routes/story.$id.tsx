@@ -1,6 +1,7 @@
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Languages, LoaderCircle } from "lucide-react";
 import { StoryImage, StoryLink, StoryMeta, StoryRow } from "@/components/news/Story";
 import { useImageDimensions } from "@/components/news/useImageDimensions";
 import { dedupeImages } from "@/lib/imageDedupe";
@@ -11,6 +12,7 @@ import { formatAbsTime, formatRelTime } from "@/lib/i18n/format";
 import { getLangPreference } from "@/lib/i18n/lang.functions";
 import { vi } from "@/lib/i18n/vi";
 import { getStory } from "@/lib/news.functions";
+import { translateStory } from "@/lib/translation.functions";
 import { newsQuery } from "@/lib/news/queries";
 import { useNow } from "@/lib/news/time";
 
@@ -98,12 +100,30 @@ function Story() {
   const { data: allNews } = useQuery(newsQuery());
   const now = useNow();
   const { lang, t, catLabel, storyLang } = useLang();
+  const [translation, setTranslation] = useState<{ title: string; description: string; targetLang: "vi" | "en" } | null>(null);
+  const [translating, setTranslating] = useState(false);
+  const [translationError, setTranslationError] = useState(false);
   const coverImages = [data.item?.image, data.item?.imageOriginal];
   const coverMeasurements = useImageDimensions(coverImages);
   const item = data.item;
   if (!item) return null;
 
   const origLang = storyLang(item.sourceId);
+  const needsTranslation = origLang !== lang;
+  const displayTitle = translation?.targetLang === lang ? translation.title : item.title;
+  const displayDescription = translation?.targetLang === lang ? translation.description : item.description;
+  const handleTranslate = async () => {
+    setTranslating(true);
+    setTranslationError(false);
+    try {
+      const result = await translateStory({ data: { id: item.id, targetLang: lang } });
+      setTranslation({ ...result, targetLang: lang });
+    } catch {
+      setTranslationError(true);
+    } finally {
+      setTranslating(false);
+    }
+  };
   const coverSize = item.image ? coverMeasurements[item.image] : undefined;
   const originalCoverSize = item.imageOriginal ? coverMeasurements[item.imageOriginal] : undefined;
   const effectiveCoverSize =
@@ -142,7 +162,7 @@ function Story() {
           <span aria-hidden className="h-px w-8 bg-cobalt" />
         </div>
         <h1 className="mt-4 text-[clamp(1.9rem,5vw,3.45rem)] font-bold leading-[1.06] tracking-[-0.025em] text-ink sm:mt-5">
-          {item.title}
+          {displayTitle}
         </h1>
         <div className="meta mx-auto mt-6 flex max-w-[680px] flex-wrap justify-center gap-x-6 gap-y-1.5 border-y border-ink py-3 sm:mt-7">
           <span>
@@ -155,7 +175,33 @@ function Story() {
           </span>
           <span>{t.story.originalLang(origLang)}</span>
         </div>
-        {origLang !== lang && <p className="meta mt-3">{t.story.translationNote(origLang)}</p>}
+        {needsTranslation && (
+          <div className="mt-4 flex flex-col items-center gap-2">
+            <button
+              type="button"
+              onClick={() => void handleTranslate()}
+              disabled={translating}
+              className="inline-flex items-center gap-2 border border-cobalt px-4 py-2 text-sm font-semibold text-cobalt transition-colors hover:bg-cobalt hover:text-white disabled:cursor-wait disabled:opacity-60"
+            >
+              {translating ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Languages className="h-4 w-4" />}
+              {translating
+                ? lang === "vi" ? "Đang dịch…" : "Translating…"
+                : translation?.targetLang === lang
+                  ? lang === "vi" ? "Đã dịch" : "Translated"
+                  : lang === "vi" ? "Dịch sang tiếng Việt" : "Translate to English"}
+            </button>
+            {translationError && (
+              <p role="alert" className="meta text-red-700">
+                {lang === "vi" ? "Dịch thất bại. Thử lại sau nhé." : "Translation failed. Please try again."}
+              </p>
+            )}
+            {translation?.targetLang === lang && (
+              <p className="meta text-slate">
+                {lang === "vi" ? "Bản dịch AI · Tiêu đề và đoạn trích từ RSS" : "AI translation · RSS headline and excerpt"}
+              </p>
+            )}
+          </div>
+        )}
       </header>
       {item.image && (
         <figure className="mx-auto mt-8 max-w-[1000px] sm:mt-10">
@@ -185,7 +231,7 @@ function Story() {
                 “
               </span>
               <p className="font-display text-[1.35rem] font-medium italic leading-[1.42] text-navy sm:text-[1.65rem]">
-                {item.description}
+                {displayDescription}
               </p>
             </blockquote>
           </section>
