@@ -46,6 +46,8 @@ export function Header() {
   const { lang, t, catLabel } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
@@ -54,11 +56,38 @@ export function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+    const previousFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const controls = menuRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!controls?.length) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -179,6 +208,7 @@ export function Header() {
       {/* Full-height mobile menu sheet */}
       {menuOpen && (
         <div
+          ref={menuRef}
           role="dialog"
           aria-modal="true"
           aria-label={t.nav.sectionsAria}
@@ -194,6 +224,7 @@ export function Header() {
             <div className="flex items-center justify-between border-b border-ink pb-4">
               <Wordmark size="sm" />
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label={t.nav.menuClose}
