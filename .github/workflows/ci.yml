@@ -20,4 +20,5 @@ jobs:
       - name: Run tests
         run: bun run test
       - name: Run lint
-        run: bun run lint -- --rule 'prettier/prettier: off'
+        run: |
+          bun run lint -- --rule "prettier/prettier: off"
