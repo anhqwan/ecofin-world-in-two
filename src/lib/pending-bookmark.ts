@@ -14,18 +14,25 @@ const intentSchema = z.object({
 export type PendingBookmark = z.infer<typeof intentSchema>;
 
 /** Only root-relative, same-origin paths; invalid destinations always go home. */
+function hasUnsafeCharacters(value: string): boolean {
+  return Array.from(value).some((character) => {
+    const code = character.charCodeAt(0);
+    return character === "\\" || code <= 0x20 || code === 0x7f;
+  });
+}
+
 export function safeBookmarkReturnPath(path: string, origin: string): string {
   try {
     if (path.length > 4096) return "/";
     let decoded = path;
     for (let i = 0; i < 3; i++) {
       if (!decoded.startsWith("/") || decoded.startsWith("//") ||
-          /[\\\u0000-\u0020\u007f]/.test(decoded)) return "/";
+          hasUnsafeCharacters(decoded)) return "/";
       const next = decodeURIComponent(decoded);
       if (next === decoded) break;
       decoded = next;
     }
-    if (decoded.startsWith("//") || /[\\\u0000-\u0020\u007f]/.test(decoded) ||
+    if (decoded.startsWith("//") || hasUnsafeCharacters(decoded) ||
         /%(?:2f|5c|25)/i.test(decoded)) return "/";
     const target = new URL(decoded, origin);
     if (target.origin !== origin || /^\/auth(?:\/|$)/i.test(target.pathname)) return "/";
