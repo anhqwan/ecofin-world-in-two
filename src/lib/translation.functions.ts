@@ -31,7 +31,7 @@ export const translateStory = createServerFn({ method: "POST" })
     if (cached && cached.expiresAt > Date.now()) return cached.value;
     if (cached) translationCache.delete(cacheKey);
 
-    const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+    const token = process.env['AI_GATEWAY_API_KEY'] || process.env['VERCEL_OIDC_TOKEN'];
     if (!token) throw new Error("AI Gateway authentication is not configured");
 
     const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
