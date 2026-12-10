@@ -6,15 +6,15 @@ export function nextLatestVisibleCount(current: number, total: number): number {
   return Math.min(current + LATEST_PAGE_SIZE, total);
 }
 
-export function uniquePageItems<T extends { id: string }>(
-  pages: readonly { items: T[] }[],
-): T[] {
+export function uniquePageItems<T extends { id: string }>(pages: readonly { items: T[] }[]): T[] {
   const seen = new Set<string>();
-  return pages.flatMap((page) => page.items).filter((item) => {
-    if (seen.has(item.id)) return false;
-    seen.add(item.id);
-    return true;
-  });
+  return pages
+    .flatMap((page) => page.items)
+    .filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
 }
 
 export function nextPageOffset(
