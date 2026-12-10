@@ -66,16 +66,27 @@ export const translateStory = createServerFn({ method: "POST" })
 
     if (!response.ok) {
       const detail = await response.text();
-      throw new Error(`AI Gateway request failed (${response.status}): ${detail.slice(0, 300)}`);
+      console.error("[EcoFin translation] AI Gateway request failed", response.status, detail.slice(0, 500));
+      throw new Error(`AI Gateway request failed (${response.status})`);
     }
 
     const payload = await response.json() as {
       choices?: Array<{ message?: { content?: string | null } }>;
     };
     const content = payload.choices?.[0]?.message?.content;
-    if (!content) throw new Error("AI Gateway returned an empty translation");
+    if (!content) {
+      console.error("[EcoFin translation] AI Gateway returned no message content", JSON.stringify(payload).slice(0, 500));
+      throw new Error("AI Gateway returned an empty translation");
+    }
 
-    const translated = translationSchema.parse(JSON.parse(content));
+    let decoded: unknown;
+    try {
+      decoded = JSON.parse(content);
+    } catch {
+      console.error("[EcoFin translation] AI Gateway returned invalid JSON", content.slice(0, 500));
+      throw new Error("AI Gateway returned an invalid translation format");
+    }
+    const translated = translationSchema.parse(decoded);
     translationCache.set(cacheKey, { value: translated, expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 });
     return translated;
   });
