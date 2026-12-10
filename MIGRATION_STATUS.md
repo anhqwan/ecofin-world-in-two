@@ -42,3 +42,14 @@ No production deployment or original project changes have been made.
 - [ ] Resolve lint-result mismatch (200 errors / 9 warnings in handoff vs 0 errors / 9 warnings in patched roadmap) and the .env/project-ID contradictions.
 - [ ] The ZIP mentioned by Claude was not attached here; only the Markdown handoff and patch were inspected.
 
+
+
+## 2026-12-10 — fresh read-only Lovable Cloud inventory
+- [x] Re-read Lovable project metadata: project 18e16a8c-14d2-4c29-bba3-21b96ea454b8, name EcoFin — Phase 3 Build 1, published; latest Lovable source commit 19513d866769e4c629cf2ddd15eb8c04c736d12b.
+- [x] Confirmed database enabled (PostgreSQL/Supabase) and successfully ran fresh read-only SQL inventory.
+- [x] Confirmed public application table reader_bookmarks has 0 rows; Auth user count 0; Storage bucket/object counts 0 at inspection time.
+- [x] Confirmed reader_bookmarks RLS enabled with owner-scoped SELECT/INSERT/DELETE policies; no UPDATE policy returned. One Drizzle migration-journal entry observed.
+- [x] Recorded current inventory in BACKUP_AND_RECOVERY.md. Lovable file listing includes a path named .env; contents were not read and must never be committed or pasted into chat.
+- [ ] Owner must start and download the independent Lovable Cloud database export; no export archive has yet been produced or verified in this workflow.
+- [ ] Separately inspect/download Storage assets (database inventory returned zero buckets/objects), and inspect Auth provider settings, Edge Functions, schedules, project secrets and hosting configuration.
+- [ ] Restore the exported database into a separate project only after creating/choosing an owner-controlled backend and with explicit approval.
