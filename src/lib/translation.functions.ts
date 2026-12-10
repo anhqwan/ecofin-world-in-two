@@ -71,6 +71,9 @@ export const translateStory = createServerFn({ method: "POST" })
     if (!response.ok) {
       const detail = await response.text();
       console.error("[EcoFin translation] AI Gateway request failed", response.status, detail.slice(0, 500));
+      if (response.status === 403 && detail.includes("customer_verification_required")) {
+        throw new Error("AI_GATEWAY_PAYMENT_REQUIRED");
+      }
       throw new Error(`AI Gateway request failed (${response.status})`);
     }
 
