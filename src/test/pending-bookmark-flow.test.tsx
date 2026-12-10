@@ -18,7 +18,7 @@ vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, to }: { children: ReactNode; to: string }) => <a href={to}>{children}</a>,
 }));
 vi.mock("@/lib/bookmarks.functions", () => ({ saveBookmark: mocks.save, removeBookmark: mocks.remove }));
-vi.mock("@/lib/i18n/context", () => ({ useLang: () => ({ t: en, lang: "en" }) }));
+vi.mock("@/lib/i18n/context", () => ({ useLang: () => ({ t: en, lang: "en" }), getSourceLang: () => "en" }));
 vi.mock("@/lib/i18n/lang.functions", () => ({ getLangPreference: vi.fn() }));
 vi.mock("@/lib/reader", () => ({ useReader: () => mocks.reader }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { signInWithOtp: vi.fn() } } }));
