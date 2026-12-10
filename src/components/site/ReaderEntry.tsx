@@ -9,10 +9,16 @@ export function ReaderEntry({ compact = false }: { compact?: boolean }) {
   const { t } = useLang();
   const label = user ? t.reader.account : t.reader.signIn;
   return (
-    <Button asChild variant="ghost" size={compact ? "icon" : "sm"}
-      className="shrink-0 rounded-none text-ink" title={label}>
+    <Button
+      asChild
+      variant="ghost"
+      size={compact ? "icon" : "sm"}
+      className="shrink-0 rounded-none text-ink"
+      title={label}
+    >
       <Link to="/auth" aria-label={label}>
-        <UserRound />{!compact && <span>{label}</span>}
+        <UserRound />
+        {!compact && <span>{label}</span>}
       </Link>
     </Button>
   );

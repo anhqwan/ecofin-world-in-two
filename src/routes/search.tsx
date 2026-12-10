@@ -1,4 +1,4 @@
-import { queryOptions, useQuery } from "@tanstack/react-query";
+import { infiniteQueryOptions, useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { StoryRow } from "@/components/news/Story";
@@ -8,12 +8,16 @@ import { en } from "@/lib/i18n/en";
 import { getLangPreference } from "@/lib/i18n/lang.functions";
 import { vi } from "@/lib/i18n/vi";
 import { getNews } from "@/lib/news.functions";
+import { SEARCH_PAGE_SIZE, nextPageOffset, uniquePageItems } from "@/lib/news/pagination";
 import { useNow } from "@/lib/news/time";
 
 const searchQuery = (q: string) =>
-  queryOptions({
+  infiniteQueryOptions({
     queryKey: ["news", "search", q],
-    queryFn: () => getNews({ data: { q, limit: 80 } }),
+    queryFn: ({ pageParam }) =>
+      getNews({ data: { q, limit: SEARCH_PAGE_SIZE, offset: pageParam } }),
+    initialPageParam: 0,
+    getNextPageParam: (_lastPage, pages) => nextPageOffset(pages),
     staleTime: 2 * 60 * 1000,
   });
 
@@ -49,10 +53,22 @@ function SearchPage() {
     setText(q);
   }, [q]);
   const term = q.trim();
-  const { data, isFetching, isError, refetch } = useQuery({
+  const {
+    data,
+    isFetching,
+    isError,
+    refetch,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  } = useInfiniteQuery({
     ...searchQuery(term),
     enabled: term.length > 1,
   });
+  const items = data ? uniquePageItems(data.pages) : [];
+  const total = data?.pages.at(-1)?.total ?? 0;
+
   return (
     <div className="mx-auto max-w-[780px] px-4 pt-8 sm:px-8 sm:pt-12">
       <h1 className="text-[clamp(2rem,5vw,3rem)] font-bold italic leading-none text-ink">
@@ -87,7 +103,7 @@ function SearchPage() {
       <div className="mt-8">
         {term.length === 1 && <p className="meta">{t.search.minChars}</p>}
         {term.length > 1 && isFetching && !data && <p className="meta">{t.search.searching}</p>}
-        {term.length > 1 && isError && (
+        {term.length > 1 && isError && !data && (
           <p className="meta">
             {t.search.error}{" "}
             <button type="button" onClick={() => void refetch()} className="text-ink underline">
@@ -97,13 +113,38 @@ function SearchPage() {
         )}
         {data && (
           <>
-            <p className="meta mb-6">{t.search.resultsCount(data.total, term)}</p>
-            {data.total === 0 && (
+            <p className="meta mb-6">{t.search.resultsCount(total, term)}</p>
+            {total === 0 && (
               <p className="font-serif text-lg text-slate">{t.search.noResults(term)}</p>
             )}
-            {dedupeImages(data.items).map((i) => (
-              <StoryRow key={i.id} item={i} now={now} />
+            {dedupeImages(items).map((item) => (
+              <StoryRow key={item.id} item={item} now={now} />
             ))}
+            {hasNextPage && (
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">
+                <button
+                  type="button"
+                  disabled={isFetchingNextPage}
+                  onClick={() => void fetchNextPage()}
+                  className="meta border border-ink px-4 py-2 font-semibold text-ink transition-colors hover:bg-ink hover:text-background disabled:opacity-50"
+                >
+                  {isFetchingNextPage ? t.search.loadingMore : t.search.loadMore}
+                </button>
+                <span className="meta">{t.search.showingCount(items.length, total)}</span>
+              </div>
+            )}
+            {isFetchNextPageError && (
+              <p role="alert" className="meta mt-3">
+                {t.search.loadMoreError}{" "}
+                <button
+                  type="button"
+                  onClick={() => void fetchNextPage()}
+                  className="text-ink underline"
+                >
+                  {t.common.tryAgain}
+                </button>
+              </p>
+            )}
           </>
         )}
       </div>

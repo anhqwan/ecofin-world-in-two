@@ -17,7 +17,15 @@ describe("App routing", () => {
 
   it("matches all EcoFin editorial routes", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    for (const path of ["/", "/section/vietnam", "/story/abc123", "/search", "/sources"]) {
+    for (const path of [
+      "/",
+      "/section/vietnam",
+      "/story/abc123",
+      "/search",
+      "/sources",
+      "/auth",
+      "/saved",
+    ]) {
       const matches = router.matchRoutes(path);
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     }

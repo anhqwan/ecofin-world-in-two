@@ -82,8 +82,8 @@ async function fetchAllFeeds(feeds: FeedSource[]): Promise<PromiseSettledResult<
 }
 
 async function buildSnapshot(prev: Snapshot | null): Promise<Snapshot> {
-  const now = new Date().toISOString();
   const results = await fetchAllFeeds(FEEDS);
+  const completedAt = new Date().toISOString();
   const all: NewsItem[] = [];
   const sources: SourceStatus[] = FEEDS.map((feed, i) => {
     const r = results[i]!;
@@ -102,7 +102,7 @@ async function buildSnapshot(prev: Snapshot | null): Promise<Snapshot> {
         ...base,
         ok: true,
         itemCount: r.value.length,
-        lastSuccessAt: now,
+        lastSuccessAt: completedAt,
         ...(latest ? { latestPublishedAt: latest } : {}),
       };
     }
@@ -114,13 +114,12 @@ async function buildSnapshot(prev: Snapshot | null): Promise<Snapshot> {
       ...base,
       ok: false,
       itemCount: kept.length,
-      error: r.reason instanceof Error ? r.reason.message : "Unavailable",
     };
     if (prevStatus?.lastSuccessAt) status.lastSuccessAt = prevStatus.lastSuccessAt;
     if (prevStatus?.latestPublishedAt) status.latestPublishedAt = prevStatus.latestPublishedAt;
     return status;
   });
-  return { items: dedupeAndSort(all), sources, checkedAt: now };
+  return { items: dedupeAndSort(all), sources, checkedAt: completedAt };
 }
 
 function refresh(): Promise<Snapshot> {
@@ -145,11 +144,8 @@ export async function getSnapshot(): Promise<Snapshot> {
 }
 
 export async function forceRefresh(): Promise<{ snapshot: Snapshot; refreshed: boolean }> {
-  if (
-    snapshot &&
-    snapshot.items.length > 0 &&
-    Date.now() - Date.parse(snapshot.checkedAt) < MANUAL_REFRESH_GAP_MS
-  ) {
+  // This cooldown is local to one server instance, not globally coordinated.
+  if (snapshot && Date.now() - Date.parse(snapshot.checkedAt) < MANUAL_REFRESH_GAP_MS) {
     return { snapshot, refreshed: false };
   }
   return { snapshot: await refresh(), refreshed: true };

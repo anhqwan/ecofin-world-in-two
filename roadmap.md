@@ -16,3 +16,24 @@
   - [ ] Separate production build: manual build commands prohibited by the environment; production-command result unavailable
   - QA details: `docs/phase-2-build-1-qa.md`
 - [ ] Optional: scheduled background refresh + stored archive (needs a database table and a schedule; not set up)
+
+## Phase 3 Build 1 — reader accounts and bookmarks only
+- [x] Repair missing VI/EN account labels and mount reader provider; connect account entry and save controls
+- [x] Verify existing bookmark schema/RLS and restrict grants; tracked non-recreating baseline migration applied
+- [x] Harden account cache isolation, bookmark validation and URL-keyed snapshot display
+- [x] Full tests: 55/55, including mocked email flows, sessions and bookmark authorization
+- [x] Lint: 0 errors, 9 Fast Refresh warnings before final test additions; final additions formatted
+- [x] Signed-out browser smoke at 1280px/390px in VI/EN: home, story, Finance, search, sources, auth and saved prompts; no overflow/errors
+- [ ] Live signed-in save/read/remove: unverified; user prohibits test-account creation and real-account changes
+- [ ] Independent TypeScript / production commands: prohibited by environment; use managed build signal only
+- [x] Add implementation/QA report
+- [ ] Commit safe checkpoint
+- QA constraint: no test users or real-account changes; no auth-session command, real email submissions, or live bookmark writes.
+
+## RSS freshness and source-status follow-up
+- [x] Record feed-check completion time and retain prior successful timestamps/stories when a source fails
+- [x] Apply the 60-second manual cooldown to every existing snapshot, including empty ones; document its per-instance limitation
+- [x] Show unavailable sources, last successful checks and retained-story status without exposing upstream error details
+- [x] Correct VI/EN method copy for visit-triggered automatic checks, rate-limited manual checks and the absence of a scheduler
+- [x] Focused ingestion tests: 3/3 passed; independent TypeScript check passed (2026-12-09)
+- Details: `docs/rss-freshness-report.md`
