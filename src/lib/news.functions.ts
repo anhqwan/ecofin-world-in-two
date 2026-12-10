@@ -18,6 +18,7 @@ export const getNews = createServerFn({ method: "GET" })
         category: z.string().optional(),
         q: z.string().max(200).optional(),
         limit: z.number().int().min(1).max(120).optional(),
+        offset: z.number().int().min(0).max(50000).optional(),
       })
       .parse(d ?? {}),
   )
@@ -34,7 +35,9 @@ export const getNews = createServerFn({ method: "GET" })
         return terms.every((t) => hay.includes(t));
       });
     }
-    return { items: items.slice(0, data.limit ?? 60), total: items.length, meta: meta(s) };
+    const offset = data.offset ?? 0;
+    const limit = data.limit ?? 60;
+    return { items: items.slice(offset, offset + limit), total: items.length, meta: meta(s) };
   });
 
 export const getStory = createServerFn({ method: "GET" })
