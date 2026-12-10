@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/start-server-core";
 import { z } from "zod";
 import { getStory } from "./news.functions";
 import { FEEDS } from "./news/sources";
@@ -31,7 +32,10 @@ export const translateStory = createServerFn({ method: "POST" })
     if (cached && cached.expiresAt > Date.now()) return cached.value;
     if (cached) translationCache.delete(cacheKey);
 
-    const token = process.env['AI_GATEWAY_API_KEY'] || process.env['VERCEL_OIDC_TOKEN'];
+    const token =
+      process.env['AI_GATEWAY_API_KEY'] ||
+      getRequest().headers.get("x-vercel-oidc-token") ||
+      process.env['VERCEL_OIDC_TOKEN'];
     if (!token) throw new Error("AI Gateway authentication is not configured");
 
     const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
