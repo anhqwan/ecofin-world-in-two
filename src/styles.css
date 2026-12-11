@@ -158,16 +158,16 @@
 @utility nav-fade { mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 24px), transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 24px), transparent 100%); }
 @utility wordmark-text { background-image: var(--gradient-wordmark); background-clip: text; color: transparent; }
 @utility wordmark-glass {
-  background: linear-gradient(155deg, oklch(0.72 0.08 238 / 0.88) 0%, oklch(0.42 0.16 263 / 0.96) 42%, oklch(0.28 0.09 262 / 0.92) 72%, oklch(0.66 0.1 235 / 0.88) 100%);
+  background: linear-gradient(155deg, oklch(0.88 0.09 232 / 0.96) 0%, oklch(0.68 0.16 245 / 0.98) 28%, oklch(0.55 0.22 263 / 0.98) 58%, oklch(0.72 0.17 235 / 0.96) 82%, oklch(0.9 0.08 225 / 0.96) 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.72)) drop-shadow(0 3px 2px oklch(0.25 0.075 262 / 0.18));
+  filter: drop-shadow(0 1px 0 oklch(1 0 0 / 0.82)) drop-shadow(0 3px 2px oklch(0.42 0.16 255 / 0.2));
   text-shadow: 0 0.018em 0 oklch(1 0 0 / 0.35);
 }
 @utility wordmark-glass-shadow {
-  color: oklch(0.75 0.08 235 / 0.26);
+  color: oklch(0.64 0.17 242 / 0.34);
   filter: blur(0.2px);
   transform: translate(0.012em, 0.018em);
 }
