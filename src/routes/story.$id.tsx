@@ -100,7 +100,7 @@ function Story() {
   const { data: allNews } = useQuery(newsQuery());
   const now = useNow();
   const { lang, t, catLabel, storyLang } = useLang();
-  const [translation, setTranslation] = useState<{ title: string; description: string; targetLang: "vi" | "en"; provider: "ai" | "fallback" } | null>(null);
+  const [translation, setTranslation] = useState<{ title: string; description: string; content: string; targetLang: "vi" | "en"; provider: "ai" | "fallback" } | null>(null);
   const [translating, setTranslating] = useState(false);
   const [translationError, setTranslationError] = useState<string | null>(null);
   const coverImages = [data.item?.image, data.item?.imageOriginal];
@@ -111,7 +111,7 @@ function Story() {
   const origLang = storyLang(item.sourceId);
   const needsTranslation = origLang !== lang;
   const displayTitle = translation?.targetLang === lang ? translation.title : item.title;
-  const displayDescription = translation?.targetLang === lang ? translation.description : item.description;
+  const displayDescription = translation?.targetLang === lang ? translation.description : item.description;\n  const displayContent = translation?.targetLang === lang ? translation.content : item.content;
   const handleTranslate = async () => {
     setTranslating(true);
     setTranslationError(null);
@@ -246,7 +246,7 @@ function Story() {
         </figure>
       )}
       <div className="mx-auto max-w-[65ch]">
-        {item.content ? (
+        {displayContent ? (
           <section aria-label={lang === "en" ? "Article" : "Nội dung bài viết"} className="mt-10 sm:mt-12">
             <div className="space-y-5 font-serif text-[1.08rem] leading-[1.85] text-foreground sm:text-[1.15rem]">
               {item.content.split(/\n+/).filter(Boolean).map((paragraph, index) => (
