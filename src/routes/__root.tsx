@@ -143,7 +143,7 @@ function RootComponent() {
         <ReaderProvider>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Header />
-          <main className="min-h-[60vh]">
+          <main className="editorial-main min-h-[60vh]">
             <Outlet />
           </main>
           <Footer />
