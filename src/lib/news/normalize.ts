@@ -333,15 +333,14 @@ function articleText(item: Record<string, unknown>): string {
     text(item["content"]) ||
     "";
   if (!raw.trim()) return "";
-  const newline = String.fromCharCode(10);
-  return decodeEntities(
-    raw.replace(/<\/(?:p|div|h[1-6]|li|br|blockquote)>/gi, newline),
-  )
-    .replace(/<[^>]*>/g, " ")
-    .replace(/[ \t]+/g, " ")
-    .replace(new RegExp(\`\${newline}[ \t]*\`, "g"), newline)
-    .replace(new RegExp(\`\${newline}{3,}\`, "g"), \`\${newline}\${newline}\`)
-    .trim()
+  const plain = decodeEntities(
+    raw.replace(/<\/(?:p|div|h[1-6]|li|br|blockquote)>/gi, "\n"),
+  ).replace(/<[^>]*>/g, " ");
+  return plain
+    .split("\n")
+    .map((paragraph) => paragraph.replace(/[ \t]+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n\n")
     .slice(0, MAX_ARTICLE_CONTENT);
 }
 
