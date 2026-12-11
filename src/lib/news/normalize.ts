@@ -382,7 +382,7 @@ export function itemsFromFeed(
       id: hashId(url),
       title,
       url,
-      source: feed.publisher,
+      source: text(it["source"]) || feed.publisher,
       sourceId: feed.id,
       category: feed.category,
       publishedAt,
