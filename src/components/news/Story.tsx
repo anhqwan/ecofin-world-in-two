@@ -224,14 +224,14 @@ export function LeadStory({
   const Heading = asH1 ? "h1" : "h2";
   return (
     <article className="group rise">
-      <StoryImage item={item} ratio="16 / 10" priority minWidth={720} minHeight={405} />
+      <StoryImage item={item} ratio="16 / 9" priority minWidth={720} minHeight={405} className="ring-1 ring-ink/10 shadow-[0_16px_36px_rgba(23,42,64,0.10)]" />
       {showImageCredit && item.image && (
         <p className="meta mt-2 text-right">{t.story.imageCredit(item.source)}</p>
       )}
       <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14.5rem)] lg:gap-6">
         <div className="min-w-0">
           <StoryMeta item={item} now={now} showCategory={showCategory} />
-          <Heading className="mt-2.5 text-[clamp(1.65rem,4.8vw,3.15rem)] font-bold italic leading-[1.06] tracking-[-0.02em] text-ink sm:mt-3">
+          <Heading className="mt-2.5 text-[clamp(1.85rem,5vw,3.55rem)] font-bold leading-[1.02] tracking-[-0.045em] text-ink sm:mt-3">
             <StoryLink item={item}>{item.title}</StoryLink>
           </Heading>
         </div>
