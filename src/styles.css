@@ -87,8 +87,8 @@
 
 :root {
   --radius: 0.125rem;
-  /* EcoFin editorial palette: cool mist paper, white story surfaces, midnight ink and cobalt accents */
-  --background: oklch(0.965 0.012 245);
+  /* EcoFin art direction: soft mineral paper, atmospheric cobalt light, warm editorial highlights */
+  --background: oklch(0.965 0.012 82);
   --ink: oklch(0.21 0.055 262);
   --navy: oklch(0.25 0.075 262);
   --cobalt: oklch(0.47 0.19 263);
@@ -97,12 +97,12 @@
   --slate: oklch(0.52 0.03 255);
   --rule: oklch(0.21 0.055 262);
   --foreground: oklch(0.22 0.04 262);
-  --card: oklch(0.995 0.004 245);
+  --card: oklch(0.995 0.004 82);
   --card-foreground: oklch(0.22 0.04 262);
-  --popover: oklch(0.995 0.004 245);
+  --popover: oklch(0.995 0.004 82);
   --popover-foreground: oklch(0.22 0.04 262);
   --primary: oklch(0.47 0.19 263);
-  --primary-foreground: oklch(0.985 0.004 245);
+  --primary-foreground: oklch(0.985 0.004 82);
   --secondary: oklch(0.945 0.02 240);
   --secondary-foreground: oklch(0.25 0.075 262);
   --muted: oklch(0.94 0.012 245);
@@ -122,7 +122,7 @@
   --chart-3: oklch(0.8 0.075 240);
   --chart-4: oklch(0.72 0.13 75);
   --chart-5: oklch(0.52 0.03 255);
-  --sidebar: oklch(0.98 0.008 245);
+  --sidebar: oklch(0.98 0.008 82);
   --sidebar-foreground: oklch(0.22 0.04 262);
   --sidebar-primary: oklch(0.25 0.075 262);
   --sidebar-primary-foreground: oklch(0.985 0 0);
@@ -140,6 +140,12 @@
 
   body {
     background-color: var(--color-background);
+    background-image:
+      radial-gradient(ellipse at 7% 2%, oklch(0.82 0.09 245 / 0.20), transparent 34%),
+      radial-gradient(ellipse at 94% 18%, oklch(0.88 0.07 78 / 0.18), transparent 31%),
+      radial-gradient(ellipse at 52% 100%, oklch(0.88 0.045 230 / 0.13), transparent 42%),
+      linear-gradient(125deg, oklch(0.972 0.012 82), oklch(0.958 0.012 235) 56%, oklch(0.972 0.012 82));
+    background-attachment: fixed;
     color: var(--color-foreground);
   }
 }
