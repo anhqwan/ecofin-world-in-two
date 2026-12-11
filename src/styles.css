@@ -140,16 +140,8 @@
 
   body {
     background-color: var(--color-background);
-    background-image:
-      linear-gradient(rgba(249, 243, 232, 0.24), rgba(249, 243, 232, 0.24)),
-      url("/images/economy-paper-collage.svg");
-    background-size: cover, cover;
-    background-position: center center, center center;
-    background-repeat: no-repeat, no-repeat;
-    background-attachment: fixed, fixed;
     color: var(--color-foreground);
-  }
-}
+  }}
 
 @layer base {
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
