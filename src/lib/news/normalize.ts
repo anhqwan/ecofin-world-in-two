@@ -327,19 +327,20 @@ const MAX_ARTICLE_CONTENT = 12000;
 
 /** Extract extended/full text only when the publisher includes it in the feed. */
 function articleText(item: Record<string, unknown>): string {
-  const raw = text(item["content:encoded"]) || text(item["content:encoded#text"]) || text(item["content"]) || "";
+  const raw =
+    text(item["content:encoded"]) ||
+    text(item["content:encoded#text"]) ||
+    text(item["content"]) ||
+    "";
   if (!raw.trim()) return "";
-  return decodeEntities(raw.replace(/<\/(?:p|div|h[1-6]|li|br|blockquote)>/gi, "
-"))
+  const newline = String.fromCharCode(10);
+  return decodeEntities(
+    raw.replace(/<\/(?:p|div|h[1-6]|li|br|blockquote)>/gi, newline),
+  )
     .replace(/<[^>]*>/g, " ")
-    .replace(/
-[ \t]*/g, "
-")
-    .replace(/[ \\t]+/g, " ")
-    .replace(/
-{3,}/g, "
-
-")
+    .replace(/[ \t]+/g, " ")
+    .replace(new RegExp(\`\${newline}[ \t]*\`, "g"), newline)
+    .replace(new RegExp(\`\${newline}{3,}\`, "g"), \`\${newline}\${newline}\`)
     .trim()
     .slice(0, MAX_ARTICLE_CONTENT);
 }
