@@ -111,7 +111,8 @@ function Story() {
   const origLang = storyLang(item.sourceId);
   const needsTranslation = origLang !== lang;
   const displayTitle = translation?.targetLang === lang ? translation.title : item.title;
-  const displayDescription = translation?.targetLang === lang ? translation.description : item.description;\n  const displayContent = translation?.targetLang === lang ? translation.content : item.content;
+  const displayDescription = translation?.targetLang === lang ? translation.description : item.description;
+  const displayContent = translation?.targetLang === lang ? translation.content : item.content;
   const handleTranslate = async () => {
     setTranslating(true);
     setTranslationError(null);
@@ -249,7 +250,7 @@ function Story() {
         {displayContent ? (
           <section aria-label={lang === "en" ? "Article" : "Nội dung bài viết"} className="mt-10 sm:mt-12">
             <div className="space-y-5 font-serif text-[1.08rem] leading-[1.85] text-foreground sm:text-[1.15rem]">
-              {item.content.split(/\n+/).filter(Boolean).map((paragraph, index) => (
+              {displayContent.split(/\n+/).filter(Boolean).map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
