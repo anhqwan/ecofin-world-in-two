@@ -329,11 +329,17 @@ const MAX_ARTICLE_CONTENT = 12000;
 function articleText(item: Record<string, unknown>): string {
   const raw = text(item["content:encoded"]) || text(item["content:encoded#text"]) || text(item["content"]) || "";
   if (!raw.trim()) return "";
-  return decodeEntities(raw.replace(/<\/(?:p|div|h[1-6]|li|br|blockquote)>/gi, "\n"))
+  return decodeEntities(raw.replace(/<\/(?:p|div|h[1-6]|li|br|blockquote)>/gi, "
+"))
     .replace(/<[^>]*>/g, " ")
-    .replace(/\n[ \t]*/g, "\n")
+    .replace(/
+[ \t]*/g, "
+")
     .replace(/[ \\t]+/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
+    .replace(/
+{3,}/g, "
+
+")
     .trim()
     .slice(0, MAX_ARTICLE_CONTENT);
 }
@@ -365,7 +371,8 @@ export function itemsFromFeed(
       feed.lang === "vi" ? 420 : 0,
     );
     if (!title || !url || !publishedAt || !isPlausible(publishedAt)) continue;
-    const rawDesc = text(it["description"]) || text(it["summary"]) || text(it["content"]);\n    const content = articleText(it);
+    const rawDesc = text(it["description"]) || text(it["summary"]) || text(it["content"]);
+    const content = articleText(it);
     let desc = stripHtml(rawDesc);
     if (normalizeTitle(desc) === normalizeTitle(title)) desc = "";
     if (desc.length > MAX_DESC) desc = desc.slice(0, MAX_DESC).replace(/\s+\S*$/, "") + "…";
@@ -380,7 +387,8 @@ export function itemsFromFeed(
       category: feed.category,
       publishedAt,
     };
-    if (desc) item.description = desc;\n    if (content && normalizeTitle(content) !== normalizeTitle(title)) item.content = content;
+    if (desc) item.description = desc;
+    if (content && normalizeTitle(content) !== normalizeTitle(title)) item.content = content;
     if (variant) {
       item.image = variant.image;
       if (variant.imageOriginal) item.imageOriginal = variant.imageOriginal;
