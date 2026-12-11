@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n/context";
-import { type CategoryId } from "@/lib/news/sources";
+import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
 import type { NewsItem, NewsMeta } from "@/lib/news/types";
 import { useNow } from "@/lib/news/time";
 import { selectTopStories } from "@/lib/ranking";
@@ -113,12 +113,6 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const marketStories = takeCategory("markets", 4);
 
   const latest = items.filter((i) => !used.has(i.id));
-
-  // For You placeholder: newest story per category (read-only shortcut, no fake personalization)
-  const sectionShortcuts = CATEGORIES.map((c) => ({
-    id: c.id,
-    latestItem: raw.find((i) => i.category === c.id),
-  }));
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
