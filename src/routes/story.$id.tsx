@@ -246,7 +246,20 @@ function Story() {
         </figure>
       )}
       <div className="mx-auto max-w-[65ch]">
-        {item.description ? (
+        {item.content ? (
+          <section aria-label={lang === "en" ? "Article" : "Nội dung bài viết"} className="mt-10 sm:mt-12">
+            <div className="space-y-5 font-serif text-[1.08rem] leading-[1.85] text-foreground sm:text-[1.15rem]">
+              {item.content.split(/\n+/).filter(Boolean).map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+            <p className="meta mt-5">
+              {lang === "en"
+                ? "Publisher-provided feed content. Some publishers provide only an excerpt."
+                : "Nội dung do nhà xuất bản cung cấp qua RSS. Một số nguồn chỉ cung cấp đoạn trích."}
+            </p>
+          </section>
+        ) : item.description ? (
           <section aria-label={t.story.excerptAria} className="mt-10 sm:mt-12">
             <p className="label-caps text-slate">{t.story.excerptLabel(item.source)}</p>
             <blockquote className="relative mt-5 pl-8 sm:pl-10">
