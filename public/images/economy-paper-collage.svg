@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="12"/><feColorMatrix values="0.8 0 0 0 .15 0 .7 0 0 .11 0 0 .55 0 .04 0 0 0 .18 0"/></filter>
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+ <pattern id="grain" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M4 14l18-2M40 32l24-3M8 72l27-2M60 83l18-4" stroke="#805d42" stroke-width="1" opacity=".14"/></pattern>
+</defs>
+<rect width="1600" height="1000" fill="#d8b995"/>
+<rect width="1600" height="1000" filter="url(#paper)" opacity=".38"/>
+<rect width="1600" height="1000" fill="url(#grain)" opacity=".8"/>
+<!-- dark torn chalkboard corners -->
+<path d="M0 0H440L390 105 430 175 340 260 395 340 300 420 0 390Z" fill="#292c2a"/>
+<path d="M1600 0H1275l42 78-70 80 82 72-55 95 95 65 231-8Z" fill="#292c2a"/>
+<path d="M0 1000V760l80-32 90 50 100-70 90 48 80-30 100 274Z" fill="#292c2a"/>
+<path d="M1600 1000h-410l55-88 85 22 90-82 75 32 105-68Z" fill="#292c2a"/>
+<!-- torn paper edges -->
+<g fill="none" stroke="#f0d9b9" stroke-width="9" opacity=".8"><path d="M0 390l300 30 95-80M0 760l80-32 90 50 100-70 90 48 80-30"/></g>
+<g filter="url(#rough)" stroke-linecap="round" stroke-linejoin="round">
+ <!-- left chalkboard: supply demand -->
+ <g fill="none" stroke="#f3eadb" opacity=".9" stroke-width="5">
+  <circle cx="170" cy="170" r="112"/><path d="M92 245V92M92 245h170M108 224l126-110M108 115l126 110M108 224h126M108 224v-54h62v54"/>
+ </g>
+ <g fill="#f2e7d5" font-family="Georgia,serif" font-style="italic"><text x="65" y="65" font-size="29">SUPPLY</text><text x="92" y="288" font-size="32">DEMAND</text><text x="62" y="350" font-size="34">EXPORT</text></g>
+ <!-- bold top words -->
+ <text x="535" y="105" fill="#f2e7d5" font-family="Georgia,serif" font-size="54" letter-spacing="8" stroke="#f2e7d5" stroke-width="1">IMPORT</text>
+ <path d="M920 215l95-110 95 110h-55v120h-80V215Z" fill="#e9e0d4" stroke="#243d58" stroke-width="13"/>
+ <!-- rupee -->
+ <text x="390" y="340" fill="#263c58" stroke="#f6e9d8" stroke-width="13" paint-order="stroke" font-family="Georgia,serif" font-size="230" font-weight="bold">₹</text>
+ <!-- left lower coins and growth -->
+ <g transform="translate(100 810)">
+  <ellipse cx="95" cy="110" rx="90" ry="27" fill="#d2a64f" stroke="#3d3830" stroke-width="9"/>
+  <path d="M5 70v40m180-40v40M5 70c0-15 40-27 90-27s90 12 90 27-40 27-90 27S5 85 5 70Z" fill="#c99b45" stroke="#3d3830" stroke-width="9"/>
+  <path d="M5 30v40m180-40v40M5 30C5 15 45 3 95 3s90 12 90 27-40 27-90 27S5 45 5 30Z" fill="#e0b65d" stroke="#3d3830" stroke-width="9"/>
+ </g>
+ <g stroke="#263d58" fill="none" stroke-width="17"><path d="M365 915V760h65v155M450 915V700h65v215M535 915V635h65v280"/><path d="M345 740l120-100 90 20 110-150" stroke="#b94e3f" stroke-width="14"/><path d="M630 510l35-25-4 45" stroke="#b94e3f" stroke-width="14"/></g>
+ <!-- right GDP chart -->
+ <g fill="none" stroke="#f0e6d7" stroke-width="5" opacity=".9"><path d="M1310 270v-140m0 140h230M1325 245l48-48 40 25 45-78 60-5"/></g>
+ <text x="1375" y="90" fill="#f4eadb" font-family="Georgia,serif" font-size="58" font-style="italic">GDP</text>
+ <!-- dollar and market bars bottom right -->
+ <text x="1240" y="845" fill="#263d58" stroke="#f3e4d0" stroke-width="13" paint-order="stroke" font-family="Georgia,serif" font-size="240" font-weight="bold">$</text>
+ <g stroke-width="13"><path d="M1390 900v-80m42 80V760m42 140V720m42 180V680" stroke="#b44e3f"/><path d="M1380 780l40-45 38 18 55-80 40-20" fill="none" stroke="#263d58"/></g>
+ <!-- trade label -->
+ <path d="M930 890l35-55 300-12 34 70-45 55-285 0Z" fill="#b94e3f" opacity=".96"/>
+ <text x="1000" y="910" fill="#fff0d9" font-family="Georgia,serif" font-size="53" font-style="italic" letter-spacing="4">TRADE</text>
+ <!-- middle faint title, stays behind site text -->
+ <text x="565" y="565" fill="#243d58" opacity=".22" font-family="Georgia,serif" font-size="120" font-weight="bold" letter-spacing="8">ECONOMY</text>
+ <path d="M640 610c120 28 235 28 355 0" stroke="#b94e3f" stroke-width="13" fill="none" opacity=".35"/>
+ <!-- stars and hand drawn marks -->
+ <g fill="none" stroke="#d19e43" stroke-width="12"><path d="M740 170l18 42 45 5-34 29 10 44-39-24-38 24 10-44-35-29 46-5z"/><path d="M1135 430l14 33 36 4-27 23 8 36-31-20-31 20 9-36-28-23 37-4z"/></g>
+</g>
+</svg>
