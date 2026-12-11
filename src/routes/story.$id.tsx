@@ -114,12 +114,12 @@ function Story() {
   const displayDescription = translation?.targetLang === lang ? translation.description : item.description;
   const handleTranslate = async () => {
     setTranslating(true);
-    setTranslationError(false);
+    setTranslationError(null);
     try {
       const result = await translateStory({ data: { id: item.id, targetLang: lang } });
       setTranslation({ ...result, targetLang: lang });
-    } catch {
-      const message = error instanceof Error ? error.message : "";
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error ?? "");
       setTranslationError(message.includes("AI_GATEWAY_PAYMENT_REQUIRED") ? "AI_GATEWAY_PAYMENT_REQUIRED" : "TRANSLATION_FAILED");
     } finally {
       setTranslating(false);
