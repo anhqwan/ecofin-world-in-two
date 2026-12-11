@@ -239,9 +239,6 @@ export function Header() {
                 </Link>
               </div>
             </nav>
-            <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-              <span className="meta">{t.nav.languageAria}</span>
-            </div>
           </div>
         </div>
       )}
@@ -273,7 +270,6 @@ export function Footer() {
                 {t.nav.sourcesMethod}
               </Link>
             </nav>
-            <LangSwitch />
           </div>
         </div>
       </div>
