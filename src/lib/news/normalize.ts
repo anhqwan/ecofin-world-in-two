@@ -329,11 +329,11 @@ const MAX_ARTICLE_CONTENT = 12000;
 function articleText(item: Record<string, unknown>): string {
   const raw = text(item["content:encoded"]) || text(item["content:encoded#text"]) || text(item["content"]) || "";
   if (!raw.trim()) return "";
-  return decodeEntities(raw.replace(/<\/(?:p|div|h[1-6]|li|br|blockquote)>/gi, "\\n"))
+  return decodeEntities(raw.replace(/<\/(?:p|div|h[1-6]|li|br|blockquote)>/gi, "\n"))
     .replace(/<[^>]*>/g, " ")
-    .replace(/\\n[ \\t]*/g, "\\n")
+    .replace(/\n[ \t]*/g, "\n")
     .replace(/[ \\t]+/g, " ")
-    .replace(/\\n{3,}/g, "\\n\\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim()
     .slice(0, MAX_ARTICLE_CONTENT);
 }
