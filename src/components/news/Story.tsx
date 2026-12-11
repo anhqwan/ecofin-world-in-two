@@ -190,11 +190,21 @@ export const StoryLink = ({
   item: NewsItem;
   children: React.ReactNode;
   className?: string;
-}) => (
-  <Link to="/story/$id" params={{ id: item.id }} className={`headline-link ${className}`}>
-    {children}
-  </Link>
-);
+}) =>
+  item.sourceId.startsWith("google-news-") ? (
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`headline-link ${className}`}
+    >
+      {children}
+    </a>
+  ) : (
+    <Link to="/story/$id" params={{ id: item.id }} className={`headline-link ${className}`}>
+      {children}
+    </Link>
+  );
 
 /** Asymmetric hero: big crop with headline set beneath in display serif. */
 export function LeadStory({
