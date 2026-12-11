@@ -168,7 +168,19 @@ export function StoryMeta({
   const origLang = storyLang(item.sourceId);
   return (
     <p className={`meta flex flex-wrap items-center gap-x-2 gap-y-1 ${className}`}>
-      {showCategory && <span className="kicker">{catLabel(item.category)}</span>}
+      {showCategory && (
+        <span
+          className={`category-pill ${
+            item.category === "finance" || item.category === "markets"
+              ? "category-pill--sky"
+              : item.category === "economy"
+                ? "category-pill--indigo"
+                : "category-pill--gold"
+          }`}
+        >
+          {catLabel(item.category)}
+        </span>
+      )}
       {showCategory && <span aria-hidden className="h-2.5 w-px bg-border" />}
       <span className="lang-tag" title={t.story.originalLang(origLang)}>
         {origLang.toUpperCase()}
