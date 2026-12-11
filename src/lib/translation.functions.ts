@@ -210,7 +210,7 @@ export const translateStory = createServerFn({ method: "POST" })
         );
 
         // The free fallback keeps translation usable while Vercel account verification is pending.
-        if (!(response.status === 403 && detail.includes("customer_verification_required"))) {
+        if (response.status !== 403) {
           throw new Error(`AI Gateway request failed (${response.status})`);
         }
       } catch (error) {
