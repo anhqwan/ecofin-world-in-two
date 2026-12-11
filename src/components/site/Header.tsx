@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useLang, type Lang } from "@/lib/i18n/context";
+import { useLang } from "@/lib/i18n/context";
 import { formatLongDay } from "@/lib/i18n/format";
 import { CATEGORIES } from "@/lib/news/sources";
 import { useNow } from "@/lib/news/time";
@@ -12,34 +12,6 @@ const navCls =
   "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-slate transition-colors hover:text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.78rem] lg:tracking-[0.11em]";
 const activeCls = { className: "text-ink after:scale-x-100" };
 
-function LangSwitch({ compact = false }: { compact?: boolean }) {
-  const { lang, setLang, t } = useLang();
-  const btn = (code: Lang, label: string) => {
-    const active = lang === code;
-    return (
-      <button
-        type="button"
-        onClick={() => setLang(code)}
-        aria-pressed={active}
-        className={`font-sans text-[0.7rem] font-bold uppercase tracking-[0.12em] transition-colors ${
-          compact ? "px-1.5 py-1" : "px-2 py-0.5"
-        } ${active ? "bg-navy text-primary-foreground" : "text-slate hover:text-ink"}`}
-      >
-        {label}
-      </button>
-    );
-  };
-  return (
-    <div
-      role="group"
-      aria-label={t.nav.languageAria}
-      className="inline-flex shrink-0 items-center border border-border bg-card"
-    >
-      {btn("vi", "VI")}
-      {btn("en", "EN")}
-    </div>
-  );
-}
 
 export function Header() {
   const now = useNow();
@@ -104,7 +76,6 @@ export function Header() {
             <Wordmark size="sm" />
           </Link>
           <div className="flex shrink-0 items-center gap-2">
-            <LangSwitch compact />
             <ReaderEntry compact />
             <Link
               to="/search"
@@ -160,7 +131,6 @@ export function Header() {
             <Link to="/sources" className="transition-colors hover:text-cobalt">
               {t.nav.sources}
             </Link>
-            <LangSwitch />
           </div>
         </div>
         <div className="relative pb-7 pt-10 text-center lg:pb-8 lg:pt-11">
@@ -271,7 +241,6 @@ export function Header() {
             </nav>
             <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
               <span className="meta">{t.nav.languageAria}</span>
-              <LangSwitch />
             </div>
           </div>
         </div>
