@@ -102,7 +102,7 @@ async function translateWithFallback(
   sourceLang: "vi" | "en",
   targetLang: "vi" | "en",
 ): Promise<TranslationResult> {
-  const [translatedTitle, translatedDescription] = await Promise.all([
+  const [translatedTitle, translatedDescription, translatedContent] = await Promise.all([
     translateWithMyMemory(title, sourceLang, targetLang),
     translateWithMyMemory(description, sourceLang, targetLang),
     translateWithMyMemory(content, sourceLang, targetLang),
@@ -111,7 +111,7 @@ async function translateWithFallback(
   return {
     title: translatedTitle,
     description: translatedDescription,
-    content: translated[2],
+    content: translatedContent,
     provider: "fallback",
   };
 }
