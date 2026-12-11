@@ -217,7 +217,13 @@ function Story() {
             )}
             {translation?.targetLang === lang && (
               <p className="meta text-slate">
-                {translation.provider === "fallback"\n                  ? lang === "vi"\n                    ? "Bản dịch máy dự phòng · MyMemory · Tiêu đề và đoạn trích RSS"\n                    : "Fallback machine translation · MyMemory · RSS headline and excerpt"\n                  : lang === "vi"\n                    ? "Bản dịch AI · Tiêu đề và đoạn trích từ RSS"\n                    : "AI translation · RSS headline and excerpt"}
+                {translation.provider === "fallback"
+                  ? lang === "vi"
+                    ? "Bản dịch máy dự phòng · MyMemory · Tiêu đề và đoạn trích RSS"
+                    : "Fallback machine translation · MyMemory · RSS headline and excerpt"
+                  : lang === "vi"
+                    ? "Bản dịch AI · Tiêu đề và đoạn trích từ RSS"
+                    : "AI translation · RSS headline and excerpt"}
               </p>
             )}
           </div>
