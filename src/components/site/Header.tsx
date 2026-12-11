@@ -104,7 +104,8 @@ export function Header() {
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
-            <span aria-hidden className="eco-nav-separator">•</span>\n            <span aria-hidden className="eco-nav-separator">•</span>\n            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
+            <span aria-hidden className="eco-nav-separator">•</span>
+            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -153,6 +154,7 @@ export function Header() {
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
+            <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
             {CATEGORIES.map((c) => (
               <Link
