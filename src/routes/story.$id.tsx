@@ -1,7 +1,6 @@
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
-import { ArrowUpRight, Languages, LoaderCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { StoryImage, StoryLink, StoryMeta, StoryRow } from "@/components/news/Story";
 import { useImageDimensions } from "@/components/news/useImageDimensions";
 import { dedupeImages } from "@/lib/imageDedupe";
@@ -12,7 +11,6 @@ import { formatAbsTime, formatRelTime } from "@/lib/i18n/format";
 import { getLangPreference } from "@/lib/i18n/lang.functions";
 import { vi } from "@/lib/i18n/vi";
 import { getStory } from "@/lib/news.functions";
-import { translateStory } from "@/lib/translation.functions";
 import { newsQuery } from "@/lib/news/queries";
 import { useNow } from "@/lib/news/time";
 
@@ -100,32 +98,15 @@ function Story() {
   const { data: allNews } = useQuery(newsQuery());
   const now = useNow();
   const { lang, t, catLabel, storyLang } = useLang();
-  const [translation, setTranslation] = useState<{ title: string; description: string; content: string; targetLang: "vi" | "en"; provider: "ai" | "fallback" } | null>(null);
-  const [translating, setTranslating] = useState(false);
-  const [translationError, setTranslationError] = useState<string | null>(null);
   const coverImages = [data.item?.image, data.item?.imageOriginal];
   const coverMeasurements = useImageDimensions(coverImages);
   const item = data.item;
   if (!item) return null;
 
   const origLang = storyLang(item.sourceId);
-  const needsTranslation = origLang !== lang;
-  const displayTitle = translation?.targetLang === lang ? translation.title : item.title;
-  const displayDescription = translation?.targetLang === lang ? translation.description : item.description;
-  const displayContent = translation?.targetLang === lang ? translation.content : item.content;
-  const handleTranslate = async () => {
-    setTranslating(true);
-    setTranslationError(null);
-    try {
-      const result = await translateStory({ data: { id: item.id, targetLang: lang } });
-      setTranslation({ ...result, targetLang: lang });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error ?? "");
-      setTranslationError(message.includes("AI_GATEWAY_PAYMENT_REQUIRED") ? "AI_GATEWAY_PAYMENT_REQUIRED" : "TRANSLATION_FAILED");
-    } finally {
-      setTranslating(false);
-    }
-  };
+  const displayTitle = item.title;
+  const displayDescription = item.description;
+  const displayContent = item.content;
   const coverSize = item.image ? coverMeasurements[item.image] : undefined;
   const originalCoverSize = item.imageOriginal ? coverMeasurements[item.imageOriginal] : undefined;
   const effectiveCoverSize =
@@ -177,58 +158,6 @@ function Story() {
           </span>
           <span>{t.story.originalLang(origLang)}</span>
         </div>
-        {needsTranslation && (
-          <div className="mt-4 flex flex-col items-center gap-2">
-            <button
-              type="button"
-              onClick={() => void handleTranslate()}
-              disabled={translating}
-              className="inline-flex items-center gap-2 border border-cobalt px-4 py-2 text-sm font-semibold text-cobalt transition-colors hover:bg-cobalt hover:text-white disabled:cursor-wait disabled:opacity-60"
-            >
-              {translating ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Languages className="h-4 w-4" />}
-              {translating
-                ? lang === "vi" ? "Đang dịch…" : "Translating…"
-                : translation?.targetLang === lang
-                  ? lang === "vi" ? "Đã dịch" : "Translated"
-                  : lang === "vi" ? "Dịch sang tiếng Việt" : "Translate to English"}
-            </button>
-            {translationError && (
-              <p role="alert" className="meta text-red-700">
-                {translationError === "AI_GATEWAY_PAYMENT_REQUIRED"
-                  ? lang === "vi"
-                    ? "Vercel AI Gateway cần xác minh thanh toán để cấp AI credits miễn phí. Hãy thêm phương thức thanh toán trong Vercel."
-                    : "Vercel AI Gateway requires payment verification to unlock free AI credits. Add a payment method in Vercel."
-                  : lang === "vi"
-                    ? "Dịch thất bại. Thử lại sau nhé."
-                    : "Translation failed. Please try again."}
-                {translationError === "AI_GATEWAY_PAYMENT_REQUIRED" && (
-                  <>
-                    {" "}
-                    <a
-                      href="https://vercel.com/quan-d041/~/ai-gateway?modal=add-credit-card"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold underline"
-                    >
-                      {lang === "vi" ? "Mở cài đặt AI Gateway" : "Open AI Gateway settings"}
-                    </a>
-                  </>
-                )}
-              </p>
-            )}
-            {translation?.targetLang === lang && (
-              <p className="meta text-slate">
-                {translation.provider === "fallback"
-                  ? lang === "vi"
-                    ? "Bản dịch máy dự phòng · MyMemory · Tiêu đề và đoạn trích RSS"
-                    : "Fallback machine translation · MyMemory · RSS headline and excerpt"
-                  : lang === "vi"
-                    ? "Bản dịch AI · Tiêu đề và đoạn trích từ RSS"
-                    : "AI translation · RSS headline and excerpt"}
-              </p>
-            )}
-          </div>
-        )}
       </header>
       {item.image && (
         <figure className="mx-auto mt-8 max-w-[1000px] sm:mt-10">
