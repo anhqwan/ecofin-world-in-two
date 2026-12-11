@@ -9,7 +9,7 @@ import { Wordmark } from "./Wordmark";
 import { ReaderEntry } from "./ReaderEntry";
 
 const navCls =
-  "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.7rem] font-bold uppercase tracking-[0.12em] text-slate transition-colors hover:text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.78rem] lg:tracking-[0.11em]";
+  "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.7rem] font-bold uppercase tracking-[0.12em] text-slate transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-sky/50 after:blur-[1px] after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.78rem] lg:tracking-[0.11em]";
 const activeCls = { className: "text-ink after:scale-x-100" };
 
 
@@ -70,7 +70,7 @@ export function Header() {
   return (
     <>
       {/* Compact sticky mobile bar (< md) */}
-      <div className="sticky top-0 z-30 border-b border-ink/20 bg-background/95 backdrop-blur-sm md:hidden">
+      <div className="sticky top-0 z-30 border-b border-white/60 bg-[rgba(255,253,249,0.82)] shadow-[0_4px_18px_rgba(54,75,91,0.05)] backdrop-blur-xl md:hidden">
         <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5">
           <Link to="/" aria-label={t.nav.homeAria} className="min-w-0">
             <Wordmark size="sm" />
@@ -96,7 +96,7 @@ export function Header() {
             </button>
           </div>
         </div>
-        <nav aria-label={t.nav.sectionsAria} className="border-t border-border">
+        <nav aria-label={t.nav.sectionsAria} className="eco-glass-nav border-t border-transparent">
           <div
             ref={stripRef}
             className="nav-fade flex gap-5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -104,7 +104,7 @@ export function Header() {
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
-            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
+            <span aria-hidden className="eco-nav-separator">•</span>\n            <span aria-hidden className="eco-nav-separator">•</span>\n            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -121,7 +121,7 @@ export function Header() {
       </div>
 
       {/* Full editorial masthead (md+) */}
-      <header className="mx-auto hidden max-w-[1320px] px-5 sm:px-8 md:block">
+      <header className="mx-auto hidden max-w-[1320px] rounded-b-2xl border-x border-b border-white/60 bg-[rgba(255,253,249,0.58)] px-5 shadow-[0_8px_26px_rgba(54,75,91,0.035)] backdrop-blur-lg sm:px-8 md:block">
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border-b border-border/80 py-3 font-sans text-[0.7rem] uppercase tracking-[0.14em] text-slate">
           <span className="truncate">
             {now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}
@@ -146,7 +146,7 @@ export function Header() {
         </div>
         <nav
           aria-label={t.nav.sectionsAria}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-y-[3px] border-double border-ink"
+          className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"
           style={{ borderTopWidth: 3 }}
         >
           <div className="-mb-px flex min-w-0 items-center justify-between gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:justify-center lg:gap-9">
