@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n/context";
-import { CATEGORIES, type CategoryId } from "@/lib/news/sources";
+import { type CategoryId } from "@/lib/news/sources";
 import type { NewsItem, NewsMeta } from "@/lib/news/types";
 import { useNow } from "@/lib/news/time";
 import { selectTopStories } from "@/lib/ranking";
@@ -289,44 +289,22 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
             </section>
           )}
 
-          {/* FOR YOU — honest non-personalized placeholder */}
+          {/* PERSONALIZED NEWS — account-based preferences */}
           <section
             aria-labelledby="for-you-h"
             className="mt-14 border-y border-ink bg-ice/55 px-5 py-7 sm:mt-16 sm:px-8 sm:py-8"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2
-                id="for-you-h"
-                className="font-display text-[1.5rem] font-bold italic text-ink sm:text-[1.75rem]"
-              >
-                {t.home.forYouTitle}
-              </h2>
-              <p className="meta max-w-xl">{t.home.forYouNote}</p>
-            </div>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-border">
-              {sectionShortcuts.map(({ id, latestItem }) => (
-                <div
-                  key={id}
-                  className="flex flex-col justify-between lg:px-4 lg:first:pl-0 lg:last:pr-0"
-                >
-                  <div>
-                    <Link
-                      to="/section/$category"
-                      params={{ category: id }}
-                      className="kicker inline-flex items-center gap-1.5 hover:text-navy"
-                    >
-                      {catLabel(id)}
-                      <span aria-hidden>→</span>
-                    </Link>
-                    {latestItem && (
-                      <p className="mt-2 font-display text-[0.98rem] font-semibold leading-snug text-ink">
-                        <StoryLink item={latestItem}>{latestItem.title}</StoryLink>
-                      </p>
-                    )}
-                  </div>
-                  {latestItem && <p className="meta mt-2">{latestItem.source}</p>}
-                </div>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="kicker">ECOFIN PERSONAL</p>
+                <h2 id="for-you-h" className="mt-2 font-display text-[1.5rem] font-bold italic text-ink sm:text-[1.75rem]">
+                  Dành riêng cho bạn
+                </h2>
+                <p className="meta mt-2 max-w-xl">Theo dõi các chủ đề, doanh nghiệp và xu hướng bạn quan tâm — đồng bộ theo tài khoản EcoFin.</p>
+              </div>
+              <Link to="/for-you" className="inline-flex items-center gap-2 border border-ink px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-background">
+                Cá nhân hoá bảng tin <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </section>
 
