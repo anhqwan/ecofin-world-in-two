@@ -20,7 +20,7 @@ const translationCache = new Map<
 
 // MyMemory accepts at most 500 UTF-8 bytes per segment.
 function splitIntoSegments(input: string, maxBytes = 450): string[] {
-  const words = input.match(/\\S+\\s*/g) ?? [];
+  const words = input.match(/\S+\s*/g) ?? [];
   const segments: string[] = [];
   let current = "";
 
