@@ -100,7 +100,7 @@ function Story() {
   const { data: allNews } = useQuery(newsQuery());
   const now = useNow();
   const { lang, t, catLabel, storyLang } = useLang();
-  const [translation, setTranslation] = useState<{ title: string; description: string; targetLang: "vi" | "en" } | null>(null);
+  const [translation, setTranslation] = useState<{ title: string; description: string; targetLang: "vi" | "en"; provider: "ai" | "fallback" } | null>(null);
   const [translating, setTranslating] = useState(false);
   const [translationError, setTranslationError] = useState<string | null>(null);
   const coverImages = [data.item?.image, data.item?.imageOriginal];
@@ -217,7 +217,7 @@ function Story() {
             )}
             {translation?.targetLang === lang && (
               <p className="meta text-slate">
-                {lang === "vi" ? "Bản dịch AI · Tiêu đề và đoạn trích từ RSS" : "AI translation · RSS headline and excerpt"}
+                {translation.provider === "fallback"\n                  ? lang === "vi"\n                    ? "Bản dịch máy dự phòng · MyMemory · Tiêu đề và đoạn trích RSS"\n                    : "Fallback machine translation · MyMemory · RSS headline and excerpt"\n                  : lang === "vi"\n                    ? "Bản dịch AI · Tiêu đề và đoạn trích từ RSS"\n                    : "AI translation · RSS headline and excerpt"}
               </p>
             )}
           </div>
