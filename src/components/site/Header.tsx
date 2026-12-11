@@ -104,6 +104,7 @@ export function Header() {
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
+            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -152,6 +153,7 @@ export function Header() {
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
+            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -212,7 +214,8 @@ export function Header() {
               >
                 {t.nav.latest}
               </Link>
-              {CATEGORIES.map((c) => (
+              <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
+            {CATEGORIES.map((c) => (
                 <Link
                   key={c.id}
                   to="/section/$category"
