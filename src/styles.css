@@ -138,7 +138,13 @@
     border-color: var(--color-border);
   }
 
-  body {\n    position: relative;\n    isolation: isolate;\n    background-color: #FAF8F3;\n    color: var(--color-foreground);\n  }\n}
+  body {
+    position: relative;
+    isolation: isolate;
+    background-color: #FAF8F3;
+    color: var(--color-foreground);
+  }
+}
 
 @layer base {
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
@@ -177,7 +183,8 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
-\n
+
+
 /* EcoFin — cotton paper, oil-pastel edge washes and quiet translucent surfaces */
 body::before {
   content: "";
