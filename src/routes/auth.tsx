@@ -97,6 +97,9 @@ function ReaderAccount() {
                 {t.reader.savedArticles}
               </Link>
             </Button>
+            <Button asChild variant="outline" className="rounded-none">
+              <Link to="/for-you"><Sparkles />Dành riêng cho bạn</Link>
+            </Button>
             <Button
               variant="outline"
               className="rounded-none"
