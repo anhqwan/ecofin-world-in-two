@@ -141,10 +141,13 @@
   body {
     background-color: var(--color-background);
     background-image:
-      radial-gradient(ellipse at 7% 2%, oklch(0.82 0.09 245 / 0.20), transparent 34%),
-      radial-gradient(ellipse at 94% 18%, oklch(0.88 0.07 78 / 0.18), transparent 31%),
-      radial-gradient(ellipse at 52% 100%, oklch(0.88 0.045 230 / 0.13), transparent 42%),
-      linear-gradient(125deg, oklch(0.972 0.012 82), oklch(0.958 0.012 235) 56%, oklch(0.972 0.012 82));
+      radial-gradient(ellipse 38rem 29rem at 4% 5%, oklch(0.67 0.16 258 / 0.25), transparent 72%),
+      radial-gradient(ellipse 30rem 25rem at 98% 17%, oklch(0.84 0.10 235 / 0.22), transparent 70%),
+      radial-gradient(ellipse 32rem 22rem at 78% 88%, oklch(0.87 0.08 75 / 0.20), transparent 72%),
+      radial-gradient(ellipse 35rem 26rem at 92% 12%, transparent 61%, oklch(0.54 0.17 263 / 0.10) 61.3%, transparent 61.8%),
+      radial-gradient(ellipse 42rem 31rem at 92% 12%, transparent 69%, oklch(0.54 0.17 263 / 0.07) 69.2%, transparent 69.6%),
+      radial-gradient(ellipse at 52% 100%, oklch(0.82 0.06 238 / 0.16), transparent 46%),
+      linear-gradient(125deg, oklch(0.972 0.012 82), oklch(0.954 0.018 245) 56%, oklch(0.972 0.012 82));
     background-attachment: fixed;
     color: var(--color-foreground);
   }
