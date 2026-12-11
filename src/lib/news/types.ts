@@ -8,7 +8,7 @@ export interface NewsItem {
   sourceId: string;
   category: CategoryId;
   publishedAt: string;
-  description?: string;
+  description?: string;\n  /** Extended article text supplied by the publisher's RSS/Atom feed. */\n  content?: string;
   image?: string;
   /** Original publisher URL when a verified larger variant is used for display. */
   imageOriginal?: string;
