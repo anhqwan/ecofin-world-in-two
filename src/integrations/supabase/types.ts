@@ -63,6 +63,25 @@ export type Database = {
         }
         Relationships: []
       }
+      reader_preferences: {
+        Row: {
+          interests: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          interests?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          interests?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
