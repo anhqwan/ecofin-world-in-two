@@ -142,10 +142,12 @@ function RootComponent() {
       <LangProvider initialLang={lang}>
         <ReaderProvider>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Header />
-          <main className="editorial-main min-h-[60vh]">
-            <Outlet />
-          </main>
+          <div className="site-shell">
+            <Header />
+            <main className="editorial-main min-h-[60vh]">
+              <Outlet />
+            </main>
+          </div>
           <Footer />
           <Toaster />
         </ReaderProvider>
