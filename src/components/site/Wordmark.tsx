@@ -1,4 +1,4 @@
-/** Original EcoFin wordmark: preserve exact serif letterforms; one unified glass silhouette. */
+/** Original EcoFin wordmark. One text silhouette; the glass finish is painted on that same glyph. */
 export function Wordmark({
   size = "lg",
   className = "",
@@ -16,9 +16,6 @@ export function Wordmark({
     <span className={`inline-block font-display font-bold leading-[0.9] tracking-[-0.045em] ${cls} ${className}`}>
       <span className="wordmark-glass">
         Eco<span className="italic font-semibold">Fin</span>
-        <span aria-hidden className="wordmark-glass-shine">
-          Eco<span className="italic font-semibold">Fin</span>
-        </span>
       </span>
     </span>
   );
