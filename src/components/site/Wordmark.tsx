@@ -1,4 +1,4 @@
-/** EcoFin wordmark: clean editorial serif lettering in the original sky-blue identity. */
+/** EcoFin wordmark: original serif logo, with no added panel or replacement artwork. */
 export function Wordmark({
   size = "lg",
   className = "",
@@ -12,12 +12,16 @@ export function Wordmark({
       : size === "md"
         ? "text-[2.2rem]"
         : "text-[1.6rem]";
-
   return (
     <span
-      className={`inline-block font-display font-bold leading-[0.9] tracking-[-0.045em] wordmark-glass ${cls} ${className}`}
+      className={`relative inline-block font-display font-bold leading-[0.9] tracking-[-0.045em] ${cls} ${className}`}
     >
-      Eco<span className="italic font-semibold">Fin</span>
+      <span aria-hidden className="absolute left-[0.035em] top-[0.055em] select-none wordmark-glass-shadow">
+        Eco<span className="italic">Fin</span>
+      </span>
+      <span className="wordmark-glass relative">
+        Eco<span className="italic font-semibold">Fin</span>
+      </span>
     </span>
   );
 }
