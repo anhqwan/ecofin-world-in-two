@@ -4,6 +4,25 @@ import { ArrowDownRight, ArrowUpRight, Droplet, Fuel, Minus } from "lucide-react
 import { getMarketQuotes, type MarketQuote } from "@/lib/markets.functions";
 import { useLang } from "@/lib/i18n/context";
 
+function GoldNugget() {
+  return <span className="market-gold-icon" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className="h-[1.35rem] w-[1.35rem]" fill="none">
+      <defs>
+        <linearGradient id="eco-gold" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFF2A6" /><stop offset=".38" stopColor="#F7C948" /><stop offset=".72" stopColor="#D99016" /><stop offset="1" stopColor="#9C5B08" />
+        </linearGradient>
+        <linearGradient id="eco-gold-shine" x1="7" y1="8" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFFBE0" stopOpacity=".95" /><stop offset="1" stopColor="#FFFBE0" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="m5.1 13.4 4.2-6.1 8.1-2.1 7.1 3.2 3.2 7.2-3.6 8.2-8.7 3.1-8.1-4.2-3-5.5.8-3.8Z" fill="url(#eco-gold)" stroke="#B77916" strokeWidth="1.1" />
+      <path d="m9.3 7.3 3.5 5.5 8.8-4.4M12.8 12.8l-5.5 10M12.8 12.8l10.4 2.8-2.1 9.2M12.8 12.8l-3.5 9.4 11.8 2.6" stroke="#FFF3B0" strokeOpacity=".72" strokeWidth="1.05" strokeLinejoin="round" />
+      <path d="m7.8 12.8 5-4.1 4.8-.9-4.8 5.4-5 1.2Z" fill="url(#eco-gold-shine)" />
+      <path d="m24.8 4 .7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z" fill="#F6C84B" />
+      <path d="m4.2 5 .45 1.3L6 6.75l-1.35.45L4.2 8.5l-.45-1.3L2.4 6.75l1.35-.45L4.2 5Z" fill="#E8AE35" />
+    </svg>
+  </span>;
+}
 function formatPrice(quote: MarketQuote) {
   if (quote.price === null) return "—";
   if (quote.id === "vnindex" || quote.id === "sp500" || quote.id === "gold") return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(quote.price);
@@ -37,11 +56,11 @@ export function MarketTicker() {
   ];
   return <div className="market-ticker-wrap"><div className="market-ticker" aria-label={lang === "en" ? "Market snapshot" : "Tóm tắt thị trường"}>
     {(data ?? fallback).map((quote) => <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
-      <span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
+      <span className="market-quote-icon">{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <span className="market-currency-icon">$</span> : quote.id === "sp500" ? <span className="market-index-icon">S&P</span> : <span className="market-index-icon">VN</span>}</span><span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
       <Change value={isLoading || isError ? null : quote.changePct} />{quote.id === "gold" && <span className="market-unit">USD/oz</span>}
     </Link>)}
     {fuelPrices.map((item) => { const Icon = item.icon; return <Link key={item.id} to="/markets" className="market-ticker-item" title={item.label + " · Giá bán lẻ Petrolimex vùng 1, áp dụng từ 10/12/2026"}>
-      <Icon aria-hidden className="h-3.5 w-3.5 text-amber-700" /><span className="market-ticker-label">{item.label}</span>
+      <Icon aria-hidden className={"h-4 w-4 " + (item.id === "diesel" ? "market-diesel-icon" : "market-fuel-icon")} /><span className="market-ticker-label">{item.label}</span>
       <strong className="market-ticker-price">{new Intl.NumberFormat("vi-VN").format(item.price)}</strong>
       <FuelChange value={item.change} /><span className="market-unit">đ/l</span>
     </Link>; })}
