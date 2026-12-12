@@ -7,6 +7,7 @@ import { CATEGORIES } from "@/lib/news/sources";
 import { useNow } from "@/lib/news/time";
 import { Wordmark } from "./Wordmark";
 import { ReaderEntry } from "./ReaderEntry";
+import { MarketTicker } from "./MarketTicker";
 
 const navCls =
   "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.7rem] font-bold uppercase tracking-[0.12em] text-slate transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-sky/50 after:blur-[1px] after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.78rem] lg:tracking-[0.11em]";
@@ -96,6 +97,7 @@ export function Header() {
             </button>
           </div>
         </div>
+        <MarketTicker />
         <nav aria-label={t.nav.sectionsAria} className="eco-glass-nav border-t border-transparent">
           <div
             ref={stripRef}
@@ -145,6 +147,7 @@ export function Header() {
             <span aria-hidden className="h-px w-8 bg-cobalt" />
           </p>
         </div>
+        <MarketTicker />
         <nav
           aria-label={t.nav.sectionsAria}
           className="eco-glass-nav mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"
