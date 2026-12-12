@@ -237,3 +237,16 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .eco-glass-nav > div { gap: .8rem; }
   .eco-glass-nav .eco-nav-link { font-size: .64rem; letter-spacing: .045em; }
 }
+
+
+/* Tiny animated commodity pictograms for the market ribbon */
+.market-gold-icon{display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 1px rgba(151,96,12,.24));animation:eco-gold-float 3.2s ease-in-out infinite;transform-origin:50% 65%}
+.market-gold-icon svg{overflow:visible}
+.market-quote-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.market-currency-icon{display:grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;font-family:Georgia,serif;font-size:.86rem;font-weight:700;color:#39758c;background:linear-gradient(145deg,#e4f6fb,#9bcbdc);box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 1px 3px rgba(38,99,125,.15)}
+.market-index-icon{font-size:.54rem;font-weight:800;letter-spacing:-.06em;color:#4e8299}
+.market-fuel-icon{color:#d18a27;filter:drop-shadow(0 1px 1px rgba(160,103,23,.2));transition:transform .25s ease}
+.market-ticker-item:hover .market-fuel-icon{transform:translateY(-2px) scale(1.12)}
+.market-diesel-icon{color:#4d8fa7;filter:drop-shadow(0 1px 1px rgba(45,105,132,.2))}
+@keyframes eco-gold-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.market-gold-icon{animation:none}}
