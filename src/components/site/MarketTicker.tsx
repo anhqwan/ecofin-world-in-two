@@ -9,17 +9,17 @@ function GoldNugget() {
     <svg viewBox="0 0 32 32" className="h-[1.35rem] w-[1.35rem]" fill="none">
       <defs>
         <linearGradient id="eco-gold" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#FFF2A6" /><stop offset=".38" stopColor="#F7C948" /><stop offset=".72" stopColor="#D99016" /><stop offset="1" stopColor="#9C5B08" />
+          <stop stopColor="#FFF9DC" stopOpacity=".46" /><stop offset=".38" stopColor="#F7D979" stopOpacity=".28" /><stop offset=".72" stopColor="#D9A94B" stopOpacity=".18" /><stop offset="1" stopColor="#A9782D" stopOpacity=".38" />
         </linearGradient>
         <linearGradient id="eco-gold-shine" x1="7" y1="8" x2="22" y2="22" gradientUnits="userSpaceOnUse">
           <stop stopColor="#FFFBE0" stopOpacity=".95" /><stop offset="1" stopColor="#FFFBE0" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path d="m5.1 13.4 4.2-6.1 8.1-2.1 7.1 3.2 3.2 7.2-3.6 8.2-8.7 3.1-8.1-4.2-3-5.5.8-3.8Z" fill="url(#eco-gold)" stroke="#B77916" strokeWidth="1.1" />
-      <path d="m9.3 7.3 3.5 5.5 8.8-4.4M12.8 12.8l-5.5 10M12.8 12.8l10.4 2.8-2.1 9.2M12.8 12.8l-3.5 9.4 11.8 2.6" stroke="#FFF3B0" strokeOpacity=".72" strokeWidth="1.05" strokeLinejoin="round" />
+      <path d="m5.1 13.4 4.2-6.1 8.1-2.1 7.1 3.2 3.2 7.2-3.6 8.2-8.7 3.1-8.1-4.2-3-5.5.8-3.8Z" fill="url(#eco-gold)" stroke="#C69A4C" strokeOpacity=".8" strokeWidth="1.15" />
+      <path d="m9.3 7.3 3.5 5.5 8.8-4.4M12.8 12.8l-5.5 10M12.8 12.8l10.4 2.8-2.1 9.2M12.8 12.8l-3.5 9.4 11.8 2.6" stroke="#FFFFFF" strokeOpacity=".82" strokeWidth="1.05" strokeLinejoin="round" />
       <path d="m7.8 12.8 5-4.1 4.8-.9-4.8 5.4-5 1.2Z" fill="url(#eco-gold-shine)" />
-      <path d="m24.8 4 .7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z" fill="#F6C84B" />
-      <path d="m4.2 5 .45 1.3L6 6.75l-1.35.45L4.2 8.5l-.45-1.3L2.4 6.75l1.35-.45L4.2 5Z" fill="#E8AE35" />
+      <path d="m24.8 4 .7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z" fill="#FFF4C7" fillOpacity=".82" />
+      <path d="m4.2 5 .45 1.3L6 6.75l-1.35.45L4.2 8.5l-.45-1.3L2.4 6.75l1.35-.45L4.2 5Z" fill="#FFFFFF" fillOpacity=".85" />
     </svg>
   </span>;
 }
