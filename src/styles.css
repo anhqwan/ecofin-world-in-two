@@ -332,7 +332,6 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 @media (min-width:768px) {
   .site-shell { width:min(950px,calc(100% - 2rem)) !important; }
   .site-shell > header { padding-left:0 !important; padding-right:0 !important; }
-  .site-shell > header .wordmark-glass { font-size:3.35rem !important; line-height:.92 !important; }
   .site-shell > header .market-ticker-wrap { margin:0 auto .12rem; border-radius:.8rem; }
   .site-shell > header .eco-glass-nav { margin-top:.12rem; }
   .editorial-main { padding:1.2rem 1.8rem 3rem !important; }
