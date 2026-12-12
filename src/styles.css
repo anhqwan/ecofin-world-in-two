@@ -246,7 +246,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 }
 
 
-/* Unified translucent-glass motion language: market pictograms + EcoFin wordmark */
+/* Translucent-glass motion language for market pictograms only */
 .market-gold-icon{position:relative;isolation:isolate;filter:drop-shadow(0 2px 4px rgba(167,126,51,.22));animation:eco-glass-drift 4.8s ease-in-out infinite}
 .market-gold-icon::after{content:"";position:absolute;inset:12% 8%;border-radius:45%;background:linear-gradient(112deg,transparent 24%,rgba(255,255,255,.08) 39%,rgba(255,255,255,.9) 49%,rgba(255,255,255,.08) 60%,transparent 74%);background-size:240% 100%;animation:eco-glass-glint 5.2s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
 .market-gold-icon svg{filter:saturate(.82)}
@@ -288,7 +288,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   80%,100% { background-position:-130% 0; opacity:.08; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .wordmark-glass,.market-gold-icon,.market-gold-icon::after,
+  .market-gold-icon,.market-gold-icon::after,
   .market-fuel-icon,.market-diesel-icon,.market-currency-svg,.market-index-svg { animation:none !important; }
 }
 
@@ -326,7 +326,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 @keyframes eco-symbol-block-float {0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-1.5px,0) rotate(1deg)}}
 @keyframes eco-symbol-block-shine {0%,16%{background-position:140% 0;opacity:.04}50%{opacity:.72}84%,100%{background-position:-140% 0;opacity:.05}}
 @media(prefers-reduced-motion:reduce) {
- .wordmark-glass,.wordmark-glass-shine,.market-glass-symbol,.market-glass-symbol::after {animation:none!important}
+ .market-glass-symbol,.market-glass-symbol::after {animation:none!important}
 }
 
 /* Home reference match — compact 950px newspaper frame, as in the supplied screenshot. */
