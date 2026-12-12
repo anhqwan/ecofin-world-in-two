@@ -479,3 +479,37 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 }
 @keyframes eco-onepiece-glass {0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
 @keyframes eco-onepiece-shine {0%,16%{background-position:140% 0;opacity:.02}48%{opacity:.78}82%,100%{background-position:-140% 0;opacity:.02}}
+
+
+/* Hard override: saturated translucent blue glass, matching the original EcoFin mark. */
+.wordmark-glass {
+  background: linear-gradient(180deg,
+    rgba(24,104,157,.90) 0%,
+    rgba(71,157,202,.84) 20%,
+    rgba(22,112,171,.91) 43%,
+    rgba(9,83,139,.94) 61%,
+    rgba(67,151,196,.87) 79%,
+    rgba(16,100,157,.91) 100%) !important;
+  background-size: 100% 180% !important;
+  background-position: 50% 0%;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: .45px rgba(15,91,145,.48);
+  text-shadow: 0 1px 0 rgba(255,255,255,.68), 0 1.5px 1px rgba(12,75,123,.18) !important;
+  filter: drop-shadow(0 1px 1px rgba(15,80,125,.13)) !important;
+  animation: eco-onepiece-glass 8s ease-in-out infinite !important;
+}
+.wordmark-glass-shine {
+  background: linear-gradient(108deg,
+    transparent 27%,
+    rgba(255,255,255,.02) 39%,
+    rgba(255,255,255,.82) 48%,
+    rgba(202,239,255,.36) 54%,
+    transparent 68%) !important;
+  background-size: 260% 100% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  filter: drop-shadow(0 0 2px rgba(225,247,255,.34)) !important;
+}
