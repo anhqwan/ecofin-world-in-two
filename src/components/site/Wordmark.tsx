@@ -19,8 +19,13 @@ export function Wordmark({
       <span aria-hidden className="absolute left-[0.035em] top-[0.055em] select-none wordmark-glass-shadow">
         Eco<span className="italic">Fin</span>
       </span>
-      <span className="wordmark-glass relative">
-        Eco<span className="italic font-semibold">Fin</span>
+      <span className="relative inline-block">
+        <span className="wordmark-glass relative">
+          Eco<span className="italic font-semibold">Fin</span>
+        </span>
+        <span aria-hidden className="wordmark-glass-flow absolute inset-0">
+          Eco<span className="italic font-semibold">Fin</span>
+        </span>
       </span>
     </span>
   );
