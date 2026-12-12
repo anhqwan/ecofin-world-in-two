@@ -147,8 +147,7 @@ export function Header() {
         </div>
         <nav
           aria-label={t.nav.sectionsAria}
-          className="mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"
-          style={{ borderTopWidth: 3 }}
+          className="eco-glass-nav mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"
         >
           <div className="-mb-px flex min-w-0 items-center justify-between gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:justify-center lg:gap-9">
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
