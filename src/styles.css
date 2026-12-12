@@ -243,7 +243,6 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .market-ticker-item:hover .market-fuel-icon{transform:translateY(-2px) scale(1.12)}
 .market-diesel-icon{color:#4d8fa7;filter:drop-shadow(0 1px 1px rgba(45,105,132,.2))}
 @keyframes eco-gold-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
-}
 
 
 /* Translucent-glass motion language for market pictograms only */
