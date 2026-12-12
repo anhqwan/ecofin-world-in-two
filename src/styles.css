@@ -442,3 +442,72 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
     animation-iteration-count:infinite !important;
   }
 }
+
+
+/* EcoFin crystal wordmark: the crystal stays still; only light inside it moves. */
+.site-shell .wordmark-crystal {
+  isolation:isolate;
+  vertical-align:middle;
+  padding:.095em .16em .12em;
+  border-radius:.16em;
+  overflow:hidden;
+  transform:none !important;
+  filter:drop-shadow(0 2px 3px rgba(35,91,132,.16));
+  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(176,222,245,.08) 48%,rgba(75,137,205,.13));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(83,145,190,.2),0 0 0 1px rgba(255,255,255,.58);
+}
+.site-shell .wordmark-crystal::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:
+    linear-gradient(132deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.12) 13%,transparent 31%),
+    linear-gradient(312deg,rgba(107,184,235,.2),transparent 38%,rgba(255,255,255,.22) 76%,rgba(255,255,255,.48));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.72),inset 0 0 14px rgba(255,255,255,.24);
+}
+.site-shell .wordmark-crystal::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:-35% -65%;
+  pointer-events:none;
+  background:linear-gradient(108deg,transparent 34%,rgba(255,255,255,.05) 43%,rgba(255,255,255,.76) 49%,rgba(150,215,255,.28) 53%,transparent 62%);
+  transform:translateX(-58%);
+  animation:eco-crystal-refraction 6.8s cubic-bezier(.45,0,.55,1) infinite;
+  mix-blend-mode:screen;
+}
+.site-shell .wordmark-crystal-flow {
+  position:absolute;
+  z-index:2;
+  inset:-28% -12%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 28% 62%,rgba(116,202,255,.42),transparent 33%),
+    radial-gradient(ellipse at 72% 34%,rgba(255,255,255,.54),transparent 29%),
+    linear-gradient(115deg,transparent 18%,rgba(95,177,235,.12) 42%,rgba(255,255,255,.22) 52%,transparent 74%);
+  background-size:145% 145%,135% 135%,180% 100%;
+  animation:eco-crystal-current 8s ease-in-out infinite alternate;
+  mix-blend-mode:screen;
+}
+.site-shell .wordmark-glass {
+  display:inline-block;
+  transform:none !important;
+  animation:none !important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 2px 2px rgba(35,91,132,.2));
+}
+@keyframes eco-crystal-refraction {
+  0%,12% { transform:translateX(-58%); opacity:.18; }
+  55% { opacity:.9; }
+  88%,100% { transform:translateX(58%); opacity:.18; }
+}
+@keyframes eco-crystal-current {
+  0% { background-position:0% 45%,100% 20%,0% 50%; }
+  100% { background-position:100% 55%,0% 80%,100% 50%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-shell .wordmark-crystal::after,
+  .site-shell .wordmark-crystal-flow { animation:none !important; }
+}
