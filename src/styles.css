@@ -513,3 +513,44 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   -webkit-background-clip: text !important;
   filter: drop-shadow(0 0 2px rgba(225,247,255,.34)) !important;
 }
+
+/* Single-layer wordmark correction: rich EcoFin blue glass painted on the original glyph. */
+.site-shell .wordmark-glass {
+  display:inline-block;
+  isolation:isolate;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.35px rgba(12,79,128,.58);
+  background-image:
+    linear-gradient(180deg,
+      rgba(25,111,166,.96) 0%,
+      rgba(75,166,211,.92) 22%,
+      rgba(20,105,163,.96) 47%,
+      rgba(9,76,132,.97) 63%,
+      rgba(73,158,202,.93) 82%,
+      rgba(20,100,155,.96) 100%),
+    linear-gradient(108deg,
+      transparent 0%,
+      transparent 39%,
+      rgba(255,255,255,.02) 44%,
+      rgba(255,255,255,.82) 49%,
+      rgba(205,239,255,.28) 53%,
+      transparent 60%,
+      transparent 100%) !important;
+  background-size:100% 100%, 260% 100% !important;
+  background-position:50% 0%, 140% 0 !important;
+  background-repeat:no-repeat !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.62), 0 1.5px 1px rgba(12,72,117,.16) !important;
+  filter:drop-shadow(0 1px 1px rgba(15,79,124,.12)) !important;
+  animation:ecofin-single-glyph-glass 7s ease-in-out infinite !important;
+}
+@keyframes ecofin-single-glyph-glass {
+  0%,18% { background-position:50% 0%, 140% 0%; }
+  52% { background-position:50% 0%, 0% 0%; }
+  82%,100% { background-position:50% 0%, -140% 0%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-shell .wordmark-glass { animation:none !important; }
+}
