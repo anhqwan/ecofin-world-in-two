@@ -349,3 +349,82 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .wordmark-glass,.market-gold-icon,.market-gold-icon::after,
   .market-fuel-icon,.market-diesel-icon,.market-currency-svg,.market-index-svg { animation:none !important; }
 }
+
+/* Solid glass-block treatment — preserve original EcoFin letterforms and ticker pictogram silhouettes. */
+.wordmark-glass {
+  position:relative;
+  display:inline-block;
+  isolation:isolate;
+  background:linear-gradient(150deg,rgba(225,249,255,.84) 0%,rgba(133,205,233,.88) 24%,rgba(77,151,199,.94) 54%,rgba(161,220,244,.88) 76%,rgba(224,248,255,.82) 100%) !important;
+  background-size:180% 100% !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  animation:eco-glass-block-face 8s ease-in-out infinite !important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 2px 1px rgba(63,126,170,.25)) !important;
+  text-shadow:
+    0 1px 0 rgba(55,119,164,.62),
+    0 2px 0 rgba(52,112,158,.54),
+    0 3px 0 rgba(48,103,148,.42),
+    0 4px 2px rgba(39,91,135,.28) !important;
+}
+.wordmark-glass-depth {
+  z-index:-1;
+  color:rgba(50,116,160,.45);
+  transform:translate(.025em,.045em);
+  text-shadow:0 1px 0 rgba(255,255,255,.35),0 2px 3px rgba(40,91,132,.22);
+  filter:blur(.12px);
+  pointer-events:none;
+}
+.wordmark-glass-shine {
+  pointer-events:none;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  background:linear-gradient(108deg,transparent 30%,rgba(255,255,255,.04) 40%,rgba(255,255,255,.92) 49%,rgba(213,245,255,.48) 54%,transparent 67%);
+  background-size:260% 100%;
+  background-position:140% 0;
+  background-clip:text;
+  -webkit-background-clip:text;
+  filter:drop-shadow(0 0 3px rgba(220,247,255,.52));
+  animation:eco-glass-block-shine 6.8s ease-in-out infinite;
+}
+@keyframes eco-glass-block-face {0%,100%{background-position:0% 45%}50%{background-position:100% 55%}}
+@keyframes eco-glass-block-shine {0%,18%{background-position:140% 0;opacity:.05}48%{opacity:.88}82%,100%{background-position:-140% 0;opacity:.06}}
+
+/* Each market pictogram reads as one small faceted glass object, not a flat faded glyph. */
+.market-glass-symbol {
+  position:relative;
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+  transform-style:preserve-3d;
+  animation:eco-symbol-block-float 5.4s ease-in-out infinite;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 2px 2px rgba(73,117,143,.2));
+}
+.market-glass-symbol::after {
+  content:"";
+  position:absolute;
+  inset:5%;
+  border-radius:40%;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.76) 49%,transparent 67%);
+  background-size:240% 100%;
+  animation:eco-symbol-block-shine 6.2s ease-in-out infinite;
+  mix-blend-mode:screen;
+}
+.market-glass-symbol--gold {filter:drop-shadow(0 1px 0 rgba(255,255,255,.75)) drop-shadow(0 2px 3px rgba(171,126,41,.28))}
+.market-glass-symbol--gold .market-gold-icon {animation:none!important;filter:none;opacity:.96}
+.market-glass-symbol--gold .market-gold-icon::after {display:none}
+.market-gold-icon svg {filter:drop-shadow(0 1px 0 rgba(255,255,255,.75)) drop-shadow(0 2px 1px rgba(161,116,36,.24))}
+.market-glass-symbol .market-fuel-icon {color:#c58a35;opacity:.92;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 1px rgba(174,125,48,.34))}
+.market-glass-symbol .market-diesel-icon {color:#679eb5;opacity:.92;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 1px rgba(60,117,144,.3))}
+.market-glass-symbol .market-currency-svg,.market-glass-symbol .market-index-svg {opacity:.94;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 1px rgba(58,111,140,.28))}
+.market-glass-symbol:nth-child(even) {animation-delay:-2.2s}
+@keyframes eco-symbol-block-float {0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-1.5px,0) rotate(1deg)}}
+@keyframes eco-symbol-block-shine {0%,16%{background-position:140% 0;opacity:.04}50%{opacity:.72}84%,100%{background-position:-140% 0;opacity:.05}}
+@media(prefers-reduced-motion:reduce) {
+ .wordmark-glass,.wordmark-glass-shine,.market-glass-symbol,.market-glass-symbol::after {animation:none!important}
+}
