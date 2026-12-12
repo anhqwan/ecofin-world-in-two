@@ -15,9 +15,13 @@ function GoldNugget() {
           <stop stopColor="#FFFBE0" stopOpacity=".95" /><stop offset="1" stopColor="#FFFBE0" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path d="m5.1 13.4 4.2-6.1 8.1-2.1 7.1 3.2 3.2 7.2-3.6 8.2-8.7 3.1-8.1-4.2-3-5.5.8-3.8Z" fill="url(#eco-gold)" stroke="#C69A4C" strokeOpacity=".8" strokeWidth="1.15" />
-      <path d="m9.3 7.3 3.5 5.5 8.8-4.4M12.8 12.8l-5.5 10M12.8 12.8l10.4 2.8-2.1 9.2M12.8 12.8l-3.5 9.4 11.8 2.6" stroke="#FFFFFF" strokeOpacity=".82" strokeWidth="1.05" strokeLinejoin="round" />
-      <path d="m7.8 12.8 5-4.1 4.8-.9-4.8 5.4-5 1.2Z" fill="url(#eco-gold-shine)" />
+      <path d="m3 13 8-8 15 3-8 8-15-3Z" fill="url(#eco-gold)" stroke="#B98735" strokeWidth="1"/>
+      <path d="m3 13 15 3v5L3 18v-5Z" fill="#C58D37" fillOpacity=".48" stroke="#D7AE61" strokeWidth=".8"/>
+      <path d="m18 16 8-8v5l-8 8v-5Z" fill="#A9762E" fillOpacity=".65" stroke="#E7C77F" strokeWidth=".8"/>
+      <path d="m7 9 8-5 14 3-8 5-14-3Z" fill="url(#eco-gold)" stroke="#C99C4D" strokeWidth=".9"/>
+      <path d="m7 9 14 3v5L7 14V9Z" fill="#F4D98E" fillOpacity=".56" stroke="#FFF1C7" strokeWidth=".7"/>
+      <path d="m21 12 8-5v5l-8 5v-5Z" fill="#B47B2B" fillOpacity=".62" stroke="#F8E2A8" strokeWidth=".7"/>
+      <path d="m5 13 11 2M9 8l10 2M12 6l9 2" stroke="#FFFCEB" strokeOpacity=".9" strokeWidth=".8" strokeLinecap="round"/>
       <path d="m24.8 4 .7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z" fill="#FFF4C7" fillOpacity=".82" />
       <path d="m4.2 5 .45 1.3L6 6.75l-1.35.45L4.2 8.5l-.45-1.3L2.4 6.75l1.35-.45L4.2 5Z" fill="#FFFFFF" fillOpacity=".85" />
     </svg>
@@ -56,11 +60,11 @@ export function MarketTicker() {
   ];
   return <div className="market-ticker-wrap"><div className="market-ticker" aria-label={lang === "en" ? "Market snapshot" : "Tóm tắt thị trường"}>
     {(data ?? fallback).map((quote) => <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
-      <span className={"market-quote-icon market-glass-symbol " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}>{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" /> : <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />}</span><span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
+      <span className={"market-quote-icon market-glass-symbol market-glass-symbol--quote " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}>{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" /> : <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />}</span><span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
       <Change value={isLoading || isError ? null : quote.changePct} />{quote.id === "gold" && <span className="market-unit">USD/oz</span>}
     </Link>)}
     {fuelPrices.map((item) => { const Icon = item.icon; return <Link key={item.id} to="/markets" className="market-ticker-item" title={item.label + " · Giá bán lẻ Petrolimex vùng 1, áp dụng từ 10/12/2026"}>
-      <span className="market-glass-symbol"><Icon aria-hidden className={"h-4 w-4 " + (item.id === "diesel" ? "market-diesel-icon" : "market-fuel-icon")} /></span><span className="market-ticker-label">{item.label}</span>
+      <span className="market-glass-symbol market-glass-symbol--fuel"><Icon aria-hidden className={"h-[1.2rem] w-[1.2rem] " + (item.id === "diesel" ? "market-diesel-icon" : "market-fuel-icon")} /></span><span className="market-ticker-label">{item.label}</span>
       <strong className="market-ticker-price">{new Intl.NumberFormat("vi-VN").format(item.price)}</strong>
       <FuelChange value={item.change} /><span className="market-unit">đ/l</span>
     </Link>; })}
