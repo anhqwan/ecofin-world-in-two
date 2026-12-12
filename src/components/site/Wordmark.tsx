@@ -1,4 +1,4 @@
-/** EcoFin wordmark inside a stationary transparent crystal with moving light inside. */
+/** EcoFin lettering rendered as transparent glass, with refracted light moving inside each glyph. */
 export function Wordmark({
   size = "lg",
   className = "",
@@ -14,10 +14,9 @@ export function Wordmark({
         : "text-[1.6rem]";
   return (
     <span
-      className={`wordmark-crystal relative inline-block font-display font-bold leading-[0.9] tracking-[-0.045em] ${cls} ${className}`}
+      className={`relative inline-block font-display font-bold leading-[0.9] tracking-[-0.045em] ${cls} ${className}`}
     >
-      <span aria-hidden className="wordmark-crystal-flow" />
-      <span className="wordmark-glass relative z-10">
+      <span className="wordmark-glass wordmark-crystal-text">
         Eco<span className="italic font-semibold">Fin</span>
       </span>
     </span>
