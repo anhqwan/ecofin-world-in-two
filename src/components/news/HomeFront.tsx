@@ -120,7 +120,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const latest = items.filter((i) => !used.has(i.id));
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+    <div className="mx-auto max-w-[900px] px-0">
       <Freshness meta={meta} />
 
       {!heroItem ? (
@@ -131,14 +131,20 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
         <>
           {/* TOP STORIES — automatic recency ranking with a source cap */}
           <section aria-labelledby="top-stories-h" className="mt-7 sm:mt-8">
-            <SectionRule
-              id="top-stories-h"
-              title={t.home.topStories}
-              note={t.home.topStoriesNote}
-            />
+            <div className="eco-feature-heading">
+              <div className="eco-feature-heading-main">
+                <span className="eco-feature-monogram" aria-hidden="true">EF</span>
+                <div className="min-w-0">
+                  <p className="eco-feature-kicker">ECOFIN / THE DESK</p>
+                  <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>
+                </div>
+              </div>
+              <p className="eco-feature-note">{t.home.topStoriesNote}</p>
+            </div>
+            <div className="eco-feature-rule" aria-hidden="true"><span>✦</span></div>
             <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
               <div className="lg:pr-10">
-                <LeadStory item={heroItem} now={now} asH1 showImageCredit={showLeadCredit} />
+                <LeadStory item={heroItem} now={now} asH1 editorial showImageCredit={showLeadCredit} />
               </div>
               {side.length > 0 && (
                 <div
