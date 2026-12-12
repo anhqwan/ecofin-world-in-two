@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Droplet, Fuel, Minus } from "lucide-react";
 import { getMarketQuotes, type MarketQuote } from "@/lib/markets.functions";
 import { useLang } from "@/lib/i18n/context";
 
@@ -14,6 +14,17 @@ function Change({ value }: { value: number | null }) {
   const positive = value > 0, negative = value < 0;
   const Icon = positive ? ArrowUpRight : negative ? ArrowDownRight : Minus;
   return <span className={"market-change " + (positive ? "market-change--up" : negative ? "market-change--down" : "market-change--muted")}><Icon aria-hidden className="h-3 w-3" />{value > 0 ? "+" : ""}{value.toFixed(2)}%</span>;
+}
+type FuelPrice = { id: string; label: string; price: number; change: number; icon: typeof Fuel };
+const fuelPrices: FuelPrice[] = [
+  { id: "e5", label: "E5 RON92", price: 17920, change: 80, icon: Fuel },
+  { id: "e10", label: "E10 RON95", price: 18730, change: 150, icon: Fuel },
+  { id: "diesel", label: "DIESEL", price: 23800, change: -980, icon: Droplet },
+];
+function FuelChange({ value }: { value: number }) {
+  const increased = value > 0;
+  const Icon = increased ? ArrowUpRight : value < 0 ? ArrowDownRight : Minus;
+  return <span className={"market-change " + (increased ? "market-change--down" : "market-change--up")}><Icon aria-hidden className="h-3 w-3" />{value > 0 ? "+" : ""}{new Intl.NumberFormat("vi-VN").format(value)}đ</span>;
 }
 export function MarketTicker() {
   const { lang } = useLang();
@@ -29,5 +40,10 @@ export function MarketTicker() {
       <span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
       <Change value={isLoading || isError ? null : quote.changePct} />{quote.id === "gold" && <span className="market-unit">USD/oz</span>}
     </Link>)}
-  </div><span className="market-ticker-source">{isError ? (lang === "en" ? "Market data temporarily unavailable" : "Dữ liệu thị trường tạm thời gián đoạn") : "Market data · Yahoo Finance · có thể trễ"}</span></div>;
+    {fuelPrices.map((item) => { const Icon = item.icon; return <Link key={item.id} to="/markets" className="market-ticker-item" title={item.label + " · Giá bán lẻ Petrolimex vùng 1, áp dụng từ 10/12/2026"}>
+      <Icon aria-hidden className="h-3.5 w-3.5 text-amber-700" /><span className="market-ticker-label">{item.label}</span>
+      <strong className="market-ticker-price">{new Intl.NumberFormat("vi-VN").format(item.price)}</strong>
+      <FuelChange value={item.change} /><span className="market-unit">đ/l</span>
+    </Link>; })}
+  </div><span className="market-ticker-source">{isError ? (lang === "en" ? "Market data temporarily unavailable" : "Dữ liệu thị trường tạm thời gián đoạn") : "Market data · Yahoo Finance · có thể trễ"} · Giá xăng dầu Petrolimex vùng 1 · 10/12/2026</span></div>;
 }
