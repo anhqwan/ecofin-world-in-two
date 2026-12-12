@@ -511,3 +511,51 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .site-shell .wordmark-crystal::after,
   .site-shell .wordmark-crystal-flow { animation:none !important; }
 }
+
+
+/* The letters themselves are the crystal: no surrounding box or floating motion. */
+.site-shell .wordmark-crystal,
+.site-shell .wordmark-crystal-flow { display:none !important; }
+.site-shell .wordmark-glass.wordmark-crystal-text {
+  display:inline-block;
+  position:relative;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:
+    radial-gradient(ellipse at 22% 68%,rgba(125,211,255,.88) 0%,rgba(125,211,255,0) 34%),
+    radial-gradient(ellipse at 76% 28%,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 30%),
+    linear-gradient(112deg,
+      rgba(255,255,255,.98) 0%,
+      rgba(157,222,255,.78) 13%,
+      rgba(45,126,201,.74) 29%,
+      rgba(224,249,255,.98) 43%,
+      rgba(79,158,219,.78) 57%,
+      rgba(242,252,255,.98) 69%,
+      rgba(78,157,215,.82) 84%,
+      rgba(255,255,255,.98) 100%);
+  background-size:190% 170%,170% 160%,260% 100%;
+  background-position:0% 50%,100% 50%,0% 50%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.9))
+    drop-shadow(0 2px 1px rgba(36,105,157,.22))
+    drop-shadow(0 0 5px rgba(119,197,241,.16));
+  transform:none !important;
+  animation:eco-glass-inside-flow 7.5s ease-in-out infinite alternate !important;
+  will-change:background-position;
+}
+@keyframes eco-glass-inside-flow {
+  0% { background-position:0% 42%,100% 58%,0% 50%; }
+  45% { background-position:100% 65%,0% 35%,55% 50%; }
+  100% { background-position:15% 58%,85% 42%,100% 50%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-shell .wordmark-glass.wordmark-crystal-text {
+    animation:none !important;
+  }
+}
