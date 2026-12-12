@@ -124,8 +124,8 @@ export function Header() {
       </div>
 
       {/* Full editorial masthead (md+) */}
-      <header className="mx-auto hidden w-full px-5 sm:px-8 md:block">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border-b border-border/80 py-3 font-sans text-[0.7rem] uppercase tracking-[0.14em] text-slate">
+      <header className="mx-auto hidden w-full px-0 md:block">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border-b border-border/80 px-5 py-2.5 font-sans text-[0.62rem] uppercase tracking-[0.14em] text-slate sm:px-8">
           <span className="truncate">
             {now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}
           </span>
@@ -137,11 +137,11 @@ export function Header() {
             </Link>
           </div>
         </div>
-        <div className="relative pb-8 pt-9 text-center lg:pb-9 lg:pt-10">
+        <div className="relative pb-6 pt-5 text-center lg:pb-6 lg:pt-5">
           <Link to="/" aria-label={t.nav.homeAria} className="inline-block">
             <Wordmark size="lg" />
           </Link>
-          <p className="mx-auto mt-4 flex max-w-xl items-center justify-center gap-3 font-serif text-[0.98rem] italic text-slate">
+          <p className="mx-auto mt-2 flex max-w-xl items-center justify-center gap-3 font-serif text-[0.88rem] italic text-slate">
             <span aria-hidden className="h-px w-8 bg-cobalt" />
             {t.tagline}
             <span aria-hidden className="h-px w-8 bg-cobalt" />
