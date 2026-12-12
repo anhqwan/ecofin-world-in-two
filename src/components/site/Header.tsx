@@ -122,7 +122,7 @@ export function Header() {
       </div>
 
       {/* Full editorial masthead (md+) */}
-      <header className="mx-auto hidden max-w-[1320px] rounded-b-2xl border-x border-b border-white/60 bg-[rgba(255,253,249,0.58)] px-5 shadow-[0_8px_26px_rgba(54,75,91,0.035)] backdrop-blur-lg sm:px-8 md:block">
+      <header className="mx-auto hidden w-full px-5 sm:px-8 md:block">
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border-b border-border/80 py-3 font-sans text-[0.7rem] uppercase tracking-[0.14em] text-slate">
           <span className="truncate">
             {now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}
