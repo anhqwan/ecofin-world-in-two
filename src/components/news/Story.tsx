@@ -225,12 +225,14 @@ export function LeadStory({
   asH1 = false,
   showCategory = true,
   showImageCredit = false,
+  editorial = false,
 }: {
   item: NewsItem;
   now: number | null;
   asH1?: boolean;
   showCategory?: boolean;
   showImageCredit?: boolean;
+  editorial?: boolean;
 }) {
   const { t } = useLang();
   const Heading = asH1 ? "h1" : "h2";
@@ -240,15 +242,19 @@ export function LeadStory({
       {showImageCredit && item.image && (
         <p className="meta mt-2 text-right">{t.story.imageCredit(item.source)}</p>
       )}
-      <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14.5rem)] lg:gap-6">
+      <div className={editorial ? "mt-2.5" : "mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14.5rem)] lg:gap-6"}>
         <div className="min-w-0">
           <StoryMeta item={item} now={now} showCategory={showCategory} />
-          <Heading className="mt-2.5 text-[clamp(1.85rem,5vw,3.55rem)] font-bold leading-[1.02] tracking-[-0.045em] text-ink sm:mt-3">
+          <Heading className={editorial
+            ? "mt-2 font-sans text-[1.28rem] font-semibold leading-[1.16] tracking-[-0.025em] text-ink sm:text-[1.42rem]"
+            : "mt-2.5 text-[clamp(1.85rem,5vw,3.55rem)] font-bold leading-[1.02] tracking-[-0.045em] text-ink sm:mt-3"}>
             <StoryLink item={item}>{item.title}</StoryLink>
           </Heading>
         </div>
         {item.description && (
-          <p className="line-clamp-5 border-l-2 border-cobalt pl-4 font-serif text-[0.98rem] leading-relaxed text-foreground/85 lg:mt-8 lg:line-clamp-6">
+          <p className={editorial
+            ? "mt-2 line-clamp-2 font-sans text-[0.78rem] leading-[1.55] text-foreground/80"
+            : "line-clamp-5 border-l-2 border-cobalt pl-4 font-serif text-[0.98rem] leading-relaxed text-foreground/85 lg:mt-8 lg:line-clamp-6"}>
             {item.description}
           </p>
         )}
