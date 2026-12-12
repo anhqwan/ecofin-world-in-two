@@ -523,17 +523,17 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   border:0;
   border-radius:0;
   background:
-    radial-gradient(ellipse at 22% 68%,rgba(125,211,255,.88) 0%,rgba(125,211,255,0) 34%),
-    radial-gradient(ellipse at 76% 28%,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 30%),
+    radial-gradient(ellipse at 22% 68%,rgba(31,112,205,.96) 0%,rgba(31,112,205,0) 36%),
+    radial-gradient(ellipse at 76% 28%,rgba(215,241,255,.96) 0%,rgba(215,241,255,0) 30%),
     linear-gradient(112deg,
-      rgba(255,255,255,.98) 0%,
-      rgba(157,222,255,.78) 13%,
-      rgba(45,126,201,.74) 29%,
-      rgba(224,249,255,.98) 43%,
-      rgba(79,158,219,.78) 57%,
-      rgba(242,252,255,.98) 69%,
-      rgba(78,157,215,.82) 84%,
-      rgba(255,255,255,.98) 100%);
+      rgba(116,190,250,.98) 0%,
+      rgba(35,111,190,.94) 13%,
+      rgba(12,60,125,.98) 29%,
+      rgba(151,211,250,.98) 43%,
+      rgba(25,91,164,.96) 57%,
+      rgba(191,229,255,.98) 69%,
+      rgba(18,76,143,.98) 84%,
+      rgba(112,184,240,.98) 100%);
   background-size:190% 170%,170% 160%,260% 100%;
   background-position:0% 50%,100% 50%,0% 50%;
   background-clip:text;
