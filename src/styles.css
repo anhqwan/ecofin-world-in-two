@@ -429,27 +429,30 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
  .wordmark-glass,.wordmark-glass-shine,.market-glass-symbol,.market-glass-symbol::after {animation:none!important}
 }
 
-/* Reference correction: translucent glass material, not embossed/extruded lettering. */
+/* Match the supplied original EcoFin blue logo reference: richer sky-blue glass, not washed-out cyan. */
 .wordmark-glass {
   position:relative;
   display:inline-block;
   isolation:isolate;
   color:transparent !important;
   -webkit-text-fill-color:transparent !important;
-  -webkit-text-stroke:.55px rgba(83,158,197,.42);
-  background:linear-gradient(135deg,
-    rgba(226,249,255,.52) 0%,
-    rgba(157,218,240,.58) 18%,
-    rgba(92,174,215,.68) 38%,
-    rgba(178,226,244,.48) 57%,
-    rgba(235,251,255,.62) 73%,
-    rgba(104,179,216,.56) 100%) !important;
-  background-size:220% 100% !important;
-  background-position:0% 50%;
+  -webkit-text-stroke:.65px rgba(35,112,163,.58);
+  background:linear-gradient(180deg,
+    #3d8fbe 0%,
+    #8ac9e8 17%,
+    #4a9fce 34%,
+    #2d80b8 52%,
+    #78c2e3 69%,
+    #398fc2 84%,
+    #2678ad 100%) !important;
+  background-size:100% 180% !important;
+  background-position:50% 0%;
   background-clip:text !important;
   -webkit-background-clip:text !important;
-  text-shadow:none !important;
-  filter:drop-shadow(0 1px 1px rgba(71,139,176,.14)) !important;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.82),
+    0 2px 0 rgba(45,119,165,.22) !important;
+  filter:drop-shadow(0 1px 1px rgba(45,112,157,.16)) !important;
   animation:eco-onepiece-glass 8s ease-in-out infinite !important;
 }
 .wordmark-glass-shine {
@@ -462,17 +465,17 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   -webkit-text-stroke:0 transparent !important;
   background:linear-gradient(108deg,
     transparent 25%,
-    rgba(255,255,255,.02) 39%,
-    rgba(255,255,255,.88) 48%,
-    rgba(222,247,255,.42) 54%,
+    rgba(255,255,255,.03) 39%,
+    rgba(255,255,255,.92) 48%,
+    rgba(216,244,255,.48) 54%,
     transparent 68%);
   background-size:260% 100%;
   background-position:140% 0;
   background-clip:text;
   -webkit-background-clip:text;
   text-shadow:none !important;
-  filter:drop-shadow(0 0 2px rgba(230,250,255,.36));
+  filter:drop-shadow(0 0 2px rgba(230,250,255,.4));
   animation:eco-onepiece-shine 7.5s ease-in-out infinite;
 }
-@keyframes eco-onepiece-glass {0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes eco-onepiece-glass {0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
 @keyframes eco-onepiece-shine {0%,16%{background-position:140% 0;opacity:.02}48%{opacity:.78}82%,100%{background-position:-140% 0;opacity:.02}}
