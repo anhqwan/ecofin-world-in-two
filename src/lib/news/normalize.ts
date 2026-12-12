@@ -364,6 +364,11 @@ export function itemsFromFeed(
   for (const it of list) {
     if (out.length >= limit) break;
     const title = cleanTitle(text(it["title"]));
+    // Hard editorial exclusions for lifestyle/food-listicle and promotional filler
+    // that can appear even inside broad business-section publisher feeds.
+    const editorialTitle = normalizeTitle(title);
+    const excludedLifestyle = /\b(?:cong thuc nau an|mon ngon|am thuc|quan an ngon|review quan an|dia chi an uong|thuc don|meo nau an|pho de nhat|phở đệ nhất)\b/.test(editorialTitle);
+    if (excludedLifestyle) continue;
     const link = atom ? atomLink(it["link"]) : text(it["link"]) || text(it["guid"]);
     const url = canonicalUrl(decodeEntities(link));
     const publishedAt = parseDate(
