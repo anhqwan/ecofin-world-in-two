@@ -250,3 +250,23 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .market-diesel-icon{color:#4d8fa7;filter:drop-shadow(0 1px 1px rgba(45,105,132,.2))}
 @keyframes eco-gold-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.market-gold-icon{animation:none}}
+
+
+/* Unified translucent-glass motion language: market pictograms + EcoFin wordmark */
+.market-gold-icon{position:relative;isolation:isolate;filter:drop-shadow(0 2px 4px rgba(167,126,51,.22));animation:eco-glass-drift 4.8s ease-in-out infinite}
+.market-gold-icon::after{content:"";position:absolute;inset:12% 8%;border-radius:45%;background:linear-gradient(112deg,transparent 24%,rgba(255,255,255,.08) 39%,rgba(255,255,255,.9) 49%,rgba(255,255,255,.08) 60%,transparent 74%);background-size:240% 100%;animation:eco-glass-glint 5.2s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
+.market-gold-icon svg{filter:saturate(.82)}
+.market-currency-icon{color:rgba(39,103,132,.82);background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(148,205,226,.28));border:1px solid rgba(255,255,255,.82);backdrop-filter:blur(5px);box-shadow:inset 0 1px 3px rgba(255,255,255,.95),0 2px 6px rgba(57,112,139,.12);animation:eco-glass-drift 5.2s ease-in-out infinite}
+.market-index-icon{display:grid;place-items:center;min-width:1.25rem;height:1.15rem;padding:0 .2rem;border:1px solid rgba(255,255,255,.82);border-radius:.35rem;color:rgba(54,111,139,.88);background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(151,199,218,.2));box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 1px 4px rgba(64,111,133,.1);backdrop-filter:blur(5px)}
+.market-fuel-icon,.market-diesel-icon{filter:drop-shadow(0 1px 3px rgba(93,133,150,.18));opacity:.78;animation:eco-glass-drift 5.6s ease-in-out infinite}
+.market-ticker-item:nth-child(3n) .market-fuel-icon{animation-delay:-1.7s}
+.market-ticker-item:nth-child(3n+1) .market-diesel-icon{animation-delay:-2.4s}
+@keyframes eco-glass-drift{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-2px,0) rotate(2deg)}}
+@keyframes eco-glass-glint{0%,18%{background-position:140% 0;opacity:.08}48%{opacity:.9}78%,100%{background-position:-140% 0;opacity:.12}}
+/* Wordmark: preserve the original serif lettering and sky-blue identity, add depth and slow inner refraction */
+.wordmark-glass{background:linear-gradient(145deg,rgba(220,246,255,.94) 0%,rgba(125,194,225,.78) 24%,rgba(83,142,194,.86) 48%,rgba(169,222,242,.78) 72%,rgba(225,248,255,.94) 100%)!important;background-size:240% 180%!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 4px 5px rgba(72,128,164,.18))!important;animation:eco-wordmark-glass 9s ease-in-out infinite!important}
+.wordmark-glass-flow{background:linear-gradient(108deg,transparent 28%,rgba(255,255,255,.06) 39%,rgba(255,255,255,.92) 48%,rgba(185,235,255,.42) 53%,transparent 66%)!important;background-size:260% 100%!important;background-position:130% 0!important;filter:drop-shadow(0 0 7px rgba(177,229,250,.48))!important;animation:eco-wordmark-refraction 7.2s ease-in-out infinite!important}
+.wordmark-glass-shadow{color:rgba(81,145,184,.20)!important;filter:blur(.45px)!important}
+@keyframes eco-wordmark-glass{0%,100%{background-position:0% 45%}50%{background-position:100% 55%}}
+@keyframes eco-wordmark-refraction{0%,15%{background-position:130% 0;opacity:.08}48%{opacity:.9}82%,100%{background-position:-130% 0;opacity:.08}}
+@media(prefers-reduced-motion:reduce){.market-gold-icon,.market-gold-icon::after,.market-currency-icon,.market-index-icon,.market-fuel-icon,.market-diesel-icon,.wordmark-glass,.wordmark-glass-flow{animation:none!important}}
