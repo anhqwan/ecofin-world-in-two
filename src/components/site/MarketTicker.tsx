@@ -56,11 +56,11 @@ export function MarketTicker() {
   ];
   return <div className="market-ticker-wrap"><div className="market-ticker" aria-label={lang === "en" ? "Market snapshot" : "Tóm tắt thị trường"}>
     {(data ?? fallback).map((quote) => <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
-      <span className="market-quote-icon">{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" /> : <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />}</span><span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
+      <span className={"market-quote-icon market-glass-symbol " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}>{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" /> : <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />}</span><span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
       <Change value={isLoading || isError ? null : quote.changePct} />{quote.id === "gold" && <span className="market-unit">USD/oz</span>}
     </Link>)}
     {fuelPrices.map((item) => { const Icon = item.icon; return <Link key={item.id} to="/markets" className="market-ticker-item" title={item.label + " · Giá bán lẻ Petrolimex vùng 1, áp dụng từ 10/12/2026"}>
-      <Icon aria-hidden className={"h-4 w-4 " + (item.id === "diesel" ? "market-diesel-icon" : "market-fuel-icon")} /><span className="market-ticker-label">{item.label}</span>
+      <span className="market-glass-symbol"><Icon aria-hidden className={"h-4 w-4 " + (item.id === "diesel" ? "market-diesel-icon" : "market-fuel-icon")} /></span><span className="market-ticker-label">{item.label}</span>
       <strong className="market-ticker-price">{new Intl.NumberFormat("vi-VN").format(item.price)}</strong>
       <FuelChange value={item.change} /><span className="market-unit">đ/l</span>
     </Link>; })}
