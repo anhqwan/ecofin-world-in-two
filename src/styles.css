@@ -224,3 +224,16 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .market-unit{color:var(--muted-foreground);font-size:.56rem}
 .market-ticker-source{display:block;margin-top:.35rem;text-align:right;color:var(--muted-foreground);font-size:.55rem;letter-spacing:.02em}
 @media(max-width:767px){.site-shell{width:calc(100% - .75rem)}.market-ticker-wrap{margin:.25rem .5rem .35rem;padding:.45rem .65rem}.market-ticker{justify-content:flex-start;gap:1.15rem}.market-ticker-source{text-align:left}}
+
+/* Desktop width correction: keep the full editorial navigation visible */
+@media (min-width: 768px) {
+  .site-shell { width: min(1320px, calc(100% - 3rem)); }
+  .eco-glass-nav { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
+  .eco-glass-nav > div { justify-content: center; gap: clamp(1rem, 2vw, 2rem); overflow-x: visible; }
+  .eco-glass-nav .eco-nav-link { font-size: .72rem; letter-spacing: .085em; }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .site-shell { width: calc(100% - 1.5rem); }
+  .eco-glass-nav > div { gap: .8rem; }
+  .eco-glass-nav .eco-nav-link { font-size: .64rem; letter-spacing: .045em; }
+}
