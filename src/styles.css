@@ -703,3 +703,45 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .site-shell .wordmark-glass,
   .site-shell .wordmark-glass-shine { animation:none !important; }
 }
+
+/* Definitive single-glyph logo: restore the original rich blue glass appearance.
+   Remove all legacy duplicate shine/shadow glyphs; animate only the glass gradient. */
+.site-shell header .wordmark-glass,
+.site-shell .wordmark-glass {
+  display:inline-block !important;
+  position:relative !important;
+  isolation:isolate;
+  background-image:linear-gradient(155deg,
+    rgba(103,181,218,.98) 0%,
+    rgba(55,143,192,.98) 16%,
+    rgba(25,105,164,.99) 37%,
+    rgba(20,78,143,.99) 57%,
+    rgba(48,133,187,.98) 76%,
+    rgba(117,195,226,.98) 100%) !important;
+  background-size:240% 160% !important;
+  background-position:0% 45% !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.45px rgba(18,83,137,.46) !important;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.82),
+    0 2px 0 rgba(29,104,157,.32),
+    0 4px 4px rgba(25,83,137,.20) !important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 3px 2px rgba(22,77,130,.22)) !important;
+  animation:ecofin-original-blue-glass 8s ease-in-out infinite !important;
+}
+.site-shell .wordmark-glass-shadow,
+.site-shell .wordmark-glass-shine,
+.site-shell .wordmark-glass-flow,
+.site-shell .wordmark-glass-depth {
+  display:none !important;
+}
+@keyframes ecofin-original-blue-glass {
+  0%,100% { background-position:0% 45%; }
+  50% { background-position:100% 55%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-shell .wordmark-glass { animation:none !important; }
+}
