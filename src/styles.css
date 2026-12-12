@@ -330,7 +330,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 
 /* Home reference match — compact 950px newspaper frame, as in the supplied screenshot. */
 @media (min-width:768px) {
-  .site-shell { width:min(calc(950px + 2.5cm),calc(100% - 2rem)) !important; }
+  .site-shell { width:min(1320px,calc(100% - 2rem)) !important; }
   .site-shell > header { padding-left:0 !important; padding-right:0 !important; }
   .site-shell > header .market-ticker-wrap { margin:0 auto .12rem; border-radius:.8rem; }
   .site-shell > header .eco-glass-nav { margin-top:.12rem; }
