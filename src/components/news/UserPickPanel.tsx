@@ -48,6 +48,15 @@ export function UserPickPanel({ candidates }: { candidates: NewsItem[] }) {
     await load();
   }
 
+  async function removeArchivedPick(articleId: string) {
+    if (!user) return;
+    setBusy(articleId); setError("");
+    const { error: removeError } = await supabase.from("user_picks" as any).delete().eq("user_id", user.id).eq("article_id", articleId);
+    setBusy(null);
+    if (removeError) { setError("Không thể bỏ lựa chọn. Thử lại nhé."); return; }
+    await load();
+  }
+
   return (
     <section aria-labelledby="users-pick-heading" className="mt-14 border-y-2 border-ink bg-[#F2E6DA]/65 px-5 py-7 sm:px-8 sm:py-9">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/25 pb-4">
@@ -65,6 +74,7 @@ export function UserPickPanel({ candidates }: { candidates: NewsItem[] }) {
             <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-ink">{link ? <Link to="/story/$id" params={{ id: item!.id }} className="headline-link">{entry.title}</Link> : <a href={entry.url} target="_blank" rel="noopener noreferrer" className="headline-link">{entry.title}</a>}</h3>
             <p className="meta mt-2">{entry.source}{entry.published_at ? " · " + new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium" }).format(new Date(entry.published_at)) : ""}</p>
             {item && <button onClick={() => void toggle(item)} disabled={busy === item.id} aria-pressed={isOwn} className={`mt-4 inline-flex items-center gap-2 border px-3 py-2 text-[11px] font-bold uppercase tracking-wider transition-colors ${isOwn ? "border-[#8C2638] bg-[#8C2638] text-white" : "border-ink/35 text-ink hover:border-[#8C2638] hover:text-[#8C2638]"} disabled:opacity-50`}>{isOwn ? <Check className="h-3.5 w-3.5"/> : <BookmarkPlus className="h-3.5 w-3.5"/>}{isOwn ? "Đã chọn" : "Chọn bài này"}</button>}
+            {!item && user && isOwn && <button onClick={() => void removeArchivedPick(entry.article_id)} disabled={busy === entry.article_id} className="mt-4 inline-flex items-center gap-2 border border-[#8C2638] px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-[#8C2638] disabled:opacity-50">Bỏ lựa chọn</button>}
           </article>;
         })}
       </div>
