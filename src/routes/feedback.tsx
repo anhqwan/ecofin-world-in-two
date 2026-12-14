@@ -54,8 +54,7 @@ function FeedbackPage() {
     ]);
     if (postError || totalsError) { setError("Chưa thể tải diễn đàn. Hãy tải lại trang sau ít phút."); setLoading(false); return; }
     const ids = (rows ?? []).map((p: any) => p.id);
-    const [{ data: voteRows }, { data: commentRows }, { data: mine }] = await Promise.all([
-      ids.length ? supabase.from("feedback_votes" as any).select("post_id").in("post_id", ids) : Promise.resolve({ data: [] }),
+    const [{ data: commentRows }, { data: mine }] = await Promise.all([
       ids.length ? supabase.from("feedback_comments" as any).select("post_id").in("post_id", ids) : Promise.resolve({ data: [] }),
       user && ids.length ? supabase.from("feedback_votes" as any).select("post_id").eq("user_id", user.id).in("post_id", ids) : Promise.resolve({ data: [] }),
     ]);
