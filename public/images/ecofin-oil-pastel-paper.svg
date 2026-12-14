@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1200" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <filter id="paperNoise" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" seed="19"/>
+  <feColorMatrix values=".65 0 0 0 .24  0 .62 0 0 .22  0 0 .58 0 .17  0 0 0 .13 0"/>
+ </filter>
+ <filter id="softEdge" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur stdDeviation="24"/>
+ </filter>
+ <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="17"/>
+ </filter>
+ <linearGradient id="washBlue" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#8dc8e3" stop-opacity=".78"/><stop offset=".55" stop-color="#b6d8e5" stop-opacity=".52"/><stop offset="1" stop-color="#e6e6dc" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="washGold" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#d9bd83" stop-opacity=".66"/><stop offset=".52" stop-color="#eee0bd" stop-opacity=".5"/><stop offset="1" stop-color="#f7f2e6" stop-opacity="0"/>
+ </linearGradient>
+ <pattern id="fibres" width="120" height="120" patternUnits="userSpaceOnUse">
+  <path d="M4 22l35-5m18 28l44-6M12 91l27-4m36 18l33-6M61 8l19-2" stroke="#9c927e" stroke-width="1.1" opacity=".23"/>
+  <path d="M19 58l3 0m65 45l4-1m18-71l5-1M40 112l2-1" stroke="#fff" stroke-width="2" opacity=".45"/>
+ </pattern>
+</defs>
+<rect width="1800" height="1200" fill="#f7f4eb"/>
+<!-- layered, irregular powder-blue oil pastel strokes on left -->
+<g filter="url(#chalk)" opacity=".92">
+ <path d="M-180 120C40 45 260 75 390 205c100 100 30 210-85 260C165 540 55 650-5 810c-48 126-80 240-180 320Z" fill="url(#washBlue)"/>
+ <path d="M-110 350C70 210 225 200 325 290c92 83 8 154-95 223C105 620 95 765-15 920" fill="none" stroke="#8fc4dd" stroke-width="110" stroke-linecap="round" opacity=".55"/>
+ <path d="M-70 735C60 610 170 590 270 645c88 48 105 128 24 206-66 72-148 118-215 230" fill="none" stroke="#c4dce2" stroke-width="72" stroke-linecap="round" opacity=".75"/>
+ <path d="M65 65C180 15 290 45 360 130" fill="none" stroke="#d8bd86" stroke-width="68" stroke-linecap="round" opacity=".62"/>
+ <path d="M-80 520C40 470 160 430 280 465" fill="none" stroke="#e2c98f" stroke-width="42" stroke-linecap="round" opacity=".55"/>
+</g>
+<!-- right side warm champagne and cerulean impasto -->
+<g filter="url(#chalk)" opacity=".9">
+ <path d="M1800 20c-210 5-370 70-450 195-80 127-12 225 112 270 135 49 210 160 224 310 13 139 44 263 114 405Z" fill="url(#washBlue)"/>
+ <path d="M1880 250c-180-10-310 50-370 165-54 102 18 165 130 215 117 53 165 165 160 290" fill="none" stroke="#8bbdd7" stroke-width="115" stroke-linecap="round" opacity=".6"/>
+ <path d="M1840 700c-140-120-270-140-355-68-86 72-70 155 18 230 68 58 126 130 142 240" fill="none" stroke="#dfc58d" stroke-width="90" stroke-linecap="round" opacity=".75"/>
+ <path d="M1750 60c-125 10-220 55-275 130" fill="none" stroke="#e0c58e" stroke-width="75" stroke-linecap="round" opacity=".7"/>
+ <path d="M1660 420c-95 35-150 90-170 160" fill="none" stroke="#b9d9e4" stroke-width="55" stroke-linecap="round" opacity=".65"/>
+</g>
+<!-- fine visible pastel strokes, deliberately irregular -->
+<g fill="none" stroke-linecap="round" filter="url(#chalk)">
+ <path d="M-40 260c105-110 210-145 310-102M-30 290c120-105 215-125 320-85M-20 325c95-78 190-110 285-75" stroke="#e7d5aa" stroke-width="13" opacity=".72"/>
+ <path d="M-50 610c120-100 230-115 340-70M-45 645c125-80 230-90 335-48M-30 680c110-65 210-80 300-42" stroke="#8ebfd4" stroke-width="16" opacity=".6"/>
+ <path d="M1500 150c90-75 190-90 320-50M1490 185c105-65 205-72 325-34M1470 220c110-48 220-55 330-15" stroke="#e2c68e" stroke-width="14" opacity=".7"/>
+ <path d="M1450 850c120-95 235-90 380-10M1460 890c120-75 235-65 370 12M1480 930c115-55 225-42 350 30" stroke="#8bbdd6" stroke-width="15" opacity=".55"/>
+</g>
+<!-- central paper remains deliberately quiet for reading -->
+<ellipse cx="900" cy="570" rx="610" ry="520" fill="#faf8f3" opacity=".76" filter="url(#softEdge)"/>
+<rect width="1800" height="1200" filter="url(#paperNoise)" opacity=".55"/>
+<rect width="1800" height="1200" fill="url(#fibres)" opacity=".45"/>
+</svg>

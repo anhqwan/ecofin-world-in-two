@@ -87,8 +87,8 @@
 
 :root {
   --radius: 0.125rem;
-  /* EcoFin palette: warm ivory paper, midnight navy ink, cobalt accent, sky/ice tints */
-  --background: oklch(0.975 0.013 85);
+  /* EcoFin art direction: soft mineral paper, atmospheric cobalt light, warm editorial highlights */
+  --background: oklch(0.985 0.012 86);
   --ink: oklch(0.21 0.055 262);
   --navy: oklch(0.25 0.075 262);
   --cobalt: oklch(0.47 0.19 263);
@@ -97,15 +97,15 @@
   --slate: oklch(0.52 0.03 255);
   --rule: oklch(0.21 0.055 262);
   --foreground: oklch(0.22 0.04 262);
-  --card: oklch(0.99 0.006 85);
+  --card: oklch(0.995 0.004 82);
   --card-foreground: oklch(0.22 0.04 262);
-  --popover: oklch(0.99 0.006 85);
+  --popover: oklch(0.995 0.004 82);
   --popover-foreground: oklch(0.22 0.04 262);
   --primary: oklch(0.47 0.19 263);
-  --primary-foreground: oklch(0.985 0.006 85);
+  --primary-foreground: oklch(0.985 0.004 82);
   --secondary: oklch(0.945 0.02 240);
   --secondary-foreground: oklch(0.25 0.075 262);
-  --muted: oklch(0.94 0.012 80);
+  --muted: oklch(0.94 0.012 245);
   --muted-foreground: oklch(0.5 0.03 255);
   --accent: oklch(0.945 0.02 240);
   --accent-foreground: oklch(0.25 0.075 262);
@@ -114,21 +114,21 @@
   --positive: oklch(0.52 0.12 155);
   --negative: oklch(0.55 0.18 27);
   --highlight: oklch(0.47 0.19 263);
-  --border: oklch(0.86 0.018 245);
-  --input: oklch(0.86 0.018 245);
+  --border: oklch(0.875 0.018 245);
+  --input: oklch(0.875 0.018 245);
   --ring: oklch(0.47 0.19 263);
   --chart-1: oklch(0.25 0.075 262);
   --chart-2: oklch(0.47 0.19 263);
   --chart-3: oklch(0.8 0.075 240);
   --chart-4: oklch(0.72 0.13 75);
   --chart-5: oklch(0.52 0.03 255);
-  --sidebar: oklch(0.985 0.006 85);
+  --sidebar: oklch(0.98 0.008 82);
   --sidebar-foreground: oklch(0.22 0.04 262);
   --sidebar-primary: oklch(0.25 0.075 262);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.945 0.02 240);
   --sidebar-accent-foreground: oklch(0.25 0.075 262);
-  --sidebar-border: oklch(0.86 0.018 245);
+  --sidebar-border: oklch(0.875 0.018 245);
   --sidebar-ring: oklch(0.47 0.19 263);
   --gradient-wordmark: linear-gradient(100deg, var(--navy) 35%, var(--cobalt) 100%);
 }
@@ -139,7 +139,10 @@
   }
 
   body {
-    background-color: var(--color-background);
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    background: #FAF8F3 url("/images/ecofin-oil-pastel-paper.svg") center center / cover fixed no-repeat;
     color: var(--color-foreground);
   }
 }
@@ -180,4 +183,379 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+
+
+/* EcoFin — full-bleed oil-pastel paper with one continuous glass editorial shell */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(250,248,243,.05),rgba(250,248,243,.12) 18%,rgba(250,248,243,.12) 82%,rgba(250,248,243,.05))}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");background-size:180px 180px}
+.site-shell{position:relative;z-index:1;width:min(1320px,calc(100% - 2rem));margin:0 auto;overflow:clip;border:1px solid rgba(255,255,255,.76);border-top:0;border-radius:0 0 1.5rem 1.5rem;background:rgba(255,253,249,.70);-webkit-backdrop-filter:blur(16px) saturate(1.12);backdrop-filter:blur(16px) saturate(1.12);box-shadow:0 18px 65px rgba(39,64,82,.10),inset 0 1px 0 rgba(255,255,255,.72)}
+.editorial-main{width:100%;margin:0;padding:clamp(1.1rem,2.3vw,2rem) clamp(.8rem,2.1vw,1.8rem) 3rem;border:0;border-top:1px solid rgba(111,145,164,.16);border-radius:0;background:transparent;box-shadow:none}
+.eco-glass-nav{border:1px solid rgba(255,255,255,.82)!important;border-radius:.75rem;padding:.05rem .6rem;background:rgba(255,253,249,.66);-webkit-backdrop-filter:blur(14px) saturate(1.16);backdrop-filter:blur(14px) saturate(1.16);box-shadow:0 5px 18px rgba(58,84,103,.075),inset 0 1px 0 rgba(255,255,255,.8)}
+.eco-nav-link::after{left:22%!important;right:22%!important;bottom:.22rem!important;height:4px!important;border-radius:999px;background:rgba(111,174,205,.55)!important;filter:blur(1.5px)}
+.eco-nav-link[aria-current="page"]{color:#245a78!important}
+.eco-nav-separator{align-self:center;flex:0 0 auto;color:rgba(91,151,181,.72);font-size:.7rem;line-height:1}
+.category-pill{display:inline-flex;align-items:center;border-radius:.35rem;padding:.2rem .55rem;font-size:.62rem;font-weight:700;line-height:1.35;letter-spacing:.09em;text-transform:uppercase;border:1px solid transparent}
+.category-pill--sky{color:#0369A1;background:rgba(125,190,220,.13);border-color:rgba(125,190,220,.18)}
+.category-pill--indigo{color:#1E3A8A;background:rgba(129,151,207,.11);border-color:rgba(129,151,207,.17)}
+.category-pill--gold{color:#A65B12;background:rgba(221,184,112,.14);border-color:rgba(221,184,112,.2)}
+.lang-tag{background:rgba(255,255,255,.34)!important;border-color:rgba(112,145,163,.35)!important;border-radius:.3rem;backdrop-filter:blur(6px)}
+
+/* Reference-matched centered editorial frame and market data ribbon */
+.site-shell{width:min(950px,calc(100% - 2rem))}
+.market-ticker-wrap{margin:0 auto .15rem;padding:.45rem .8rem .5rem;border:1px solid rgba(255,255,255,.76);border-radius:.8rem;background:rgba(255,253,249,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(54,75,91,.045),inset 0 1px 0 rgba(255,255,255,.75)}
+.market-ticker{display:flex;align-items:center;justify-content:space-between;gap:.65rem;overflow-x:auto;scrollbar-width:none}
+.market-ticker::-webkit-scrollbar{display:none}
+.market-ticker-item{display:inline-flex;flex:0 0 auto;align-items:center;gap:.42rem;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.68rem}
+.market-ticker-item:hover .market-ticker-label{color:var(--cobalt)}
+.market-ticker-label{color:var(--muted-foreground);font-size:.64rem;letter-spacing:.035em}
+.market-ticker-price{font-variant-numeric:tabular-nums;font-weight:700}
+.market-change{display:inline-flex;align-items:center;gap:.12rem;border-radius:.22rem;padding:.12rem .3rem;font-size:.62rem;font-weight:700;font-variant-numeric:tabular-nums}
+.market-change--up{color:#167347;background:rgba(34,197,94,.12)}
+.market-change--down{color:#b43c3c;background:rgba(239,68,68,.12)}
+.market-change--muted{color:#64748b;background:rgba(100,116,139,.10)}
+.market-unit{color:var(--muted-foreground);font-size:.56rem}
+.market-ticker-source{display:block;margin-top:.35rem;text-align:right;color:var(--muted-foreground);font-size:.55rem;letter-spacing:.02em}
+@media(max-width:767px){.site-shell{width:calc(100% - .75rem)}.market-ticker-wrap{margin:.25rem .5rem .35rem;padding:.45rem .65rem}.market-ticker{justify-content:flex-start;gap:1.15rem}.market-ticker-source{text-align:left}}
+
+/* Desktop width correction: keep the full editorial navigation visible */
+@media (min-width: 768px) {
+  .site-shell { width: min(1320px, calc(100% - 3rem)); }
+  .eco-glass-nav { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
+  .eco-glass-nav > div { justify-content: center; gap: clamp(1rem, 2vw, 2rem); overflow-x: visible; }
+  .eco-glass-nav .eco-nav-link { font-size: .72rem; letter-spacing: .085em; }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .site-shell { width: calc(100% - 1.5rem); }
+  .eco-glass-nav > div { gap: .8rem; }
+  .eco-glass-nav .eco-nav-link { font-size: .64rem; letter-spacing: .045em; }
+}
+
+
+/* Tiny animated commodity pictograms for the market ribbon */
+.market-gold-icon{display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 1px rgba(151,96,12,.24));animation:eco-gold-float 3.2s ease-in-out infinite;transform-origin:50% 65%}
+.market-gold-icon svg{overflow:visible}
+.market-quote-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.market-currency-icon{display:grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;font-family:Georgia,serif;font-size:.86rem;font-weight:700;color:#39758c;background:linear-gradient(145deg,#e4f6fb,#9bcbdc);box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 1px 3px rgba(38,99,125,.15)}
+.market-index-icon{font-size:.54rem;font-weight:800;letter-spacing:-.06em;color:#4e8299}
+.market-fuel-icon{color:#d18a27;filter:drop-shadow(0 1px 1px rgba(160,103,23,.2));transition:transform .25s ease}
+.market-ticker-item:hover .market-fuel-icon{transform:translateY(-2px) scale(1.12)}
+.market-diesel-icon{color:#4d8fa7;filter:drop-shadow(0 1px 1px rgba(45,105,132,.2))}
+@keyframes eco-gold-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+
+
+/* Translucent-glass motion language for market pictograms only */
+.market-gold-icon{position:relative;isolation:isolate;filter:drop-shadow(0 2px 4px rgba(167,126,51,.22));animation:eco-glass-drift 4.8s ease-in-out infinite}
+.market-gold-icon::after{content:"";position:absolute;inset:12% 8%;border-radius:45%;background:linear-gradient(112deg,transparent 24%,rgba(255,255,255,.08) 39%,rgba(255,255,255,.9) 49%,rgba(255,255,255,.08) 60%,transparent 74%);background-size:240% 100%;animation:eco-glass-glint 5.2s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
+.market-gold-icon svg{filter:saturate(.82)}
+.market-currency-icon{color:rgba(39,103,132,.82);background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(148,205,226,.28));border:1px solid rgba(255,255,255,.82);backdrop-filter:blur(5px);box-shadow:inset 0 1px 3px rgba(255,255,255,.95),0 2px 6px rgba(57,112,139,.12);animation:eco-glass-drift 5.2s ease-in-out infinite}
+.market-index-icon{display:grid;place-items:center;min-width:1.25rem;height:1.15rem;padding:0 .2rem;border:1px solid rgba(255,255,255,.82);border-radius:.35rem;color:rgba(54,111,139,.88);background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(151,199,218,.2));box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 1px 4px rgba(64,111,133,.1);backdrop-filter:blur(5px)}
+.market-fuel-icon,.market-diesel-icon{filter:drop-shadow(0 1px 3px rgba(93,133,150,.18));opacity:.78;animation:eco-glass-drift 5.6s ease-in-out infinite}
+.market-ticker-item:nth-child(3n) .market-fuel-icon{animation-delay:-1.7s}
+.market-ticker-item:nth-child(3n+1) .market-diesel-icon{animation-delay:-2.4s}
+@keyframes eco-glass-drift{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-2px,0) rotate(2deg)}}
+@keyframes eco-glass-glint{0%,18%{background-position:140% 0;opacity:.08}48%{opacity:.9}78%,100%{background-position:-140% 0;opacity:.12}}
+
+
+/* Ticker symbol repair: use vector pictograms instead of text glyphs */
+.market-symbol-svg{display:block;flex:0 0 auto;width:1.2rem;height:1.2rem;stroke-width:1.7}
+.market-currency-svg{color:rgba(39,103,132,.88);filter:drop-shadow(0 1px 2px rgba(57,112,139,.14))}
+.market-index-svg{width:1.18rem;height:1.18rem;color:rgba(54,111,139,.88);padding:.12rem;border:1px solid rgba(255,255,255,.82);border-radius:.35rem;background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(151,199,218,.2));box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 1px 4px rgba(64,111,133,.1);backdrop-filter:blur(5px)}
+
+
+/* Ticker pictograms: retain their existing shapes; translucent glass finish and restrained floating motion. */
+.market-gold-icon { opacity:.82; filter:drop-shadow(0 1px 3px rgba(174,135,65,.20)); animation:eco-symbol-float 5.2s ease-in-out infinite !important; }
+.market-gold-icon svg { opacity:.88; }
+.market-gold-icon::after { content:""; position:absolute; inset:10% 8%; border-radius:45%; pointer-events:none; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.68) 50%,transparent 68%); background-size:240% 100%; animation:eco-symbol-glint 6.5s ease-in-out infinite; mix-blend-mode:screen; }
+.market-fuel-icon,.market-diesel-icon,.market-currency-svg,.market-index-svg {
+  opacity:.76;
+  filter:drop-shadow(0 1px 2px rgba(95,145,166,.18));
+  animation:eco-symbol-float 5.8s ease-in-out infinite;
+}
+.market-ticker-item:nth-child(2n) .market-fuel-icon,
+.market-ticker-item:nth-child(2n) .market-diesel-icon,
+.market-ticker-item:nth-child(2n) .market-currency-svg,
+.market-ticker-item:nth-child(2n) .market-index-svg { animation-delay:-2.1s; }
+@keyframes eco-symbol-float {
+  0%,100% { transform:translateY(0) rotate(-1deg); }
+  50% { transform:translateY(-2px) rotate(1deg); }
+}
+@keyframes eco-symbol-glint {
+  0%,20% { background-position:130% 0; opacity:.08; }
+  50% { opacity:.65; }
+  80%,100% { background-position:-130% 0; opacity:.08; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .market-gold-icon,.market-gold-icon::after,
+  .market-fuel-icon,.market-diesel-icon,.market-currency-svg,.market-index-svg { animation:none !important; }
+}
+
+/* Each market pictogram reads as one small faceted glass object, not a flat faded glyph. */
+.market-glass-symbol {
+  position:relative;
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+  transform-style:preserve-3d;
+  animation:eco-symbol-block-float 5.4s ease-in-out infinite;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 2px 2px rgba(73,117,143,.2));
+}
+.market-glass-symbol::after {
+  content:"";
+  position:absolute;
+  inset:5%;
+  border-radius:40%;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.76) 49%,transparent 67%);
+  background-size:240% 100%;
+  animation:eco-symbol-block-shine 6.2s ease-in-out infinite;
+  mix-blend-mode:screen;
+}
+.market-glass-symbol--gold {filter:drop-shadow(0 1px 0 rgba(255,255,255,.75)) drop-shadow(0 2px 3px rgba(171,126,41,.28))}
+.market-glass-symbol--gold .market-gold-icon {animation:none!important;filter:none;opacity:.96}
+.market-glass-symbol--gold .market-gold-icon::after {display:none}
+.market-gold-icon svg {filter:drop-shadow(0 1px 0 rgba(255,255,255,.75)) drop-shadow(0 2px 1px rgba(161,116,36,.24))}
+.market-glass-symbol .market-fuel-icon {color:#c58a35;opacity:.92;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 1px rgba(174,125,48,.34))}
+.market-glass-symbol .market-diesel-icon {color:#679eb5;opacity:.92;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 1px rgba(60,117,144,.3))}
+.market-glass-symbol .market-currency-svg,.market-glass-symbol .market-index-svg {opacity:.94;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 1px rgba(58,111,140,.28))}
+.market-glass-symbol:nth-child(even) {animation-delay:-2.2s}
+@keyframes eco-symbol-block-float {0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-1.5px,0) rotate(1deg)}}
+@keyframes eco-symbol-block-shine {0%,16%{background-position:140% 0;opacity:.04}50%{opacity:.72}84%,100%{background-position:-140% 0;opacity:.05}}
+@media(prefers-reduced-motion:reduce) {
+ .market-glass-symbol,.market-glass-symbol::after {animation:none!important}
+}
+
+/* Home reference match — compact 950px newspaper frame, as in the supplied screenshot. */
+@media (min-width:768px) {
+  .site-shell { width:min(1320px,calc(100% - 2rem)) !important; }
+  .site-shell > header { padding-left:0 !important; padding-right:0 !important; }
+  .site-shell > header .market-ticker-wrap { margin:0 auto .12rem; border-radius:.8rem; }
+  .site-shell > header .eco-glass-nav { margin-top:.12rem; }
+  .editorial-main { padding:1.2rem 1.8rem 3rem !important; }
+}
+@media (min-width:768px) and (max-width:980px) {
+  .site-shell { width:calc(100% - 1.5rem) !important; }
+  .editorial-main { padding-left:1.25rem !important; padding-right:1.25rem !important; }
+}
+.eco-feature-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1rem;
+  padding-top:.9rem;
+}
+.eco-feature-heading-main { display:flex; min-width:0; align-items:center; gap:.7rem; }
+.eco-feature-monogram {
+  display:inline-flex;
+  width:2.15rem;
+  height:2.15rem;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  color:rgba(68,151,194,.9);
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:2rem;
+  font-weight:700;
+  letter-spacing:-.09em;
+  text-shadow:0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(40,111,151,.16);
+}
+.eco-feature-kicker {
+  color:#4c8fb5;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:.59rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  line-height:1.4;
+}
+.eco-feature-title {
+  margin-top:.12rem;
+  color:#101b30;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:1.9rem;
+  font-weight:700;
+  letter-spacing:-.045em;
+  line-height:1;
+}
+.eco-feature-note {
+  padding-bottom:.18rem;
+  color:#6d7d8e;
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:.8rem;
+  font-style:italic;
+  text-align:right;
+}
+.eco-feature-rule {
+  position:relative;
+  height:1px;
+  margin-top:.85rem;
+  background:linear-gradient(90deg,rgba(190,169,119,.72),rgba(190,169,119,.34) 48%,rgba(190,169,119,.72));
+}
+.eco-feature-rule span {
+  position:absolute;
+  top:50%;
+  left:50%;
+  padding:0 .4rem;
+  color:#bba77b;
+  background:rgba(255,253,249,.76);
+  font-size:.8rem;
+  transform:translate(-50%,-50%);
+}
+@media(max-width:767px) {
+  .eco-feature-heading { align-items:flex-start; }
+  .eco-feature-note { max-width:42%; font-size:.7rem; }
+  .eco-feature-title { font-size:1.55rem; }
+  .eco-feature-monogram { width:1.8rem;height:1.8rem;font-size:1.65rem; }
+}
+
+/* Respect reduced motion for market ticker pictograms only; wordmark restored to its original treatment. */
+@media(prefers-reduced-motion:reduce){.market-gold-icon,.market-gold-icon::after,.market-glass-symbol,.market-glass-symbol::after,.market-fuel-icon,.market-diesel-icon,.market-currency-svg,.market-index-svg{animation:none!important}}
+
+
+/* Visible but restrained motion on the actual EcoFin wordmark glyph. */
+.site-shell .wordmark-glass {
+  display:inline-block;
+  transform-origin:50% 62%;
+  will-change:transform,filter;
+  animation:eco-wordmark-float 5.4s cubic-bezier(.45,0,.55,1) infinite;
+}
+.market-glass-symbol--quote,
+.market-glass-symbol--fuel { will-change:transform; }
+@keyframes eco-wordmark-float {
+  0%,100% {
+    transform:translate3d(0,0,0) scale(1);
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 2px 2px rgba(35,91,132,.18));
+  }
+  50% {
+    transform:translate3d(0,-4px,0) scale(1.025) rotate(-0.35deg);
+    filter:drop-shadow(0 3px 3px rgba(255,255,255,.98)) drop-shadow(0 7px 10px rgba(35,105,151,.34));
+  }
+}
+/* The user explicitly requested a moving wordmark; keep its motion visible
+   while retaining reduced-motion handling for the rest of the interface. */
+@media(prefers-reduced-motion:reduce) {
+  .site-shell .wordmark-glass {
+    animation:eco-wordmark-float 5.4s cubic-bezier(.45,0,.55,1) infinite !important;
+    animation-duration:5.4s !important;
+    animation-iteration-count:infinite !important;
+  }
+}
+
+
+/* EcoFin crystal wordmark: the crystal stays still; only light inside it moves. */
+.site-shell .wordmark-crystal {
+  isolation:isolate;
+  vertical-align:middle;
+  padding:.095em .16em .12em;
+  border-radius:.16em;
+  overflow:hidden;
+  transform:none !important;
+  filter:drop-shadow(0 2px 3px rgba(35,91,132,.16));
+  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(176,222,245,.08) 48%,rgba(75,137,205,.13));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(83,145,190,.2),0 0 0 1px rgba(255,255,255,.58);
+}
+.site-shell .wordmark-crystal::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:
+    linear-gradient(132deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.12) 13%,transparent 31%),
+    linear-gradient(312deg,rgba(107,184,235,.2),transparent 38%,rgba(255,255,255,.22) 76%,rgba(255,255,255,.48));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.72),inset 0 0 14px rgba(255,255,255,.24);
+}
+.site-shell .wordmark-crystal::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:-35% -65%;
+  pointer-events:none;
+  background:linear-gradient(108deg,transparent 34%,rgba(255,255,255,.05) 43%,rgba(255,255,255,.76) 49%,rgba(150,215,255,.28) 53%,transparent 62%);
+  transform:translateX(-58%);
+  animation:eco-crystal-refraction 6.8s cubic-bezier(.45,0,.55,1) infinite;
+  mix-blend-mode:screen;
+}
+.site-shell .wordmark-crystal-flow {
+  position:absolute;
+  z-index:2;
+  inset:-28% -12%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 28% 62%,rgba(116,202,255,.42),transparent 33%),
+    radial-gradient(ellipse at 72% 34%,rgba(255,255,255,.54),transparent 29%),
+    linear-gradient(115deg,transparent 18%,rgba(95,177,235,.12) 42%,rgba(255,255,255,.22) 52%,transparent 74%);
+  background-size:145% 145%,135% 135%,180% 100%;
+  animation:eco-crystal-current 8s ease-in-out infinite alternate;
+  mix-blend-mode:screen;
+}
+.site-shell .wordmark-glass {
+  display:inline-block;
+  transform:none !important;
+  animation:none !important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 2px 2px rgba(35,91,132,.2));
+}
+@keyframes eco-crystal-refraction {
+  0%,12% { transform:translateX(-58%); opacity:.18; }
+  55% { opacity:.9; }
+  88%,100% { transform:translateX(58%); opacity:.18; }
+}
+@keyframes eco-crystal-current {
+  0% { background-position:0% 45%,100% 20%,0% 50%; }
+  100% { background-position:100% 55%,0% 80%,100% 50%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-shell .wordmark-crystal::after,
+  .site-shell .wordmark-crystal-flow { animation:none !important; }
+}
+
+
+/* The letters themselves are the crystal: no surrounding box or floating motion. */
+.site-shell .wordmark-crystal,
+.site-shell .wordmark-crystal-flow { display:none !important; }
+.site-shell .wordmark-glass.wordmark-crystal-text {
+  display:inline-block;
+  position:relative;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:
+    radial-gradient(ellipse at 22% 68%,rgba(31,112,205,.96) 0%,rgba(31,112,205,0) 36%),
+    radial-gradient(ellipse at 76% 28%,rgba(215,241,255,.96) 0%,rgba(215,241,255,0) 30%),
+    linear-gradient(112deg,
+      rgba(116,190,250,.98) 0%,
+      rgba(35,111,190,.94) 13%,
+      rgba(12,60,125,.98) 29%,
+      rgba(151,211,250,.98) 43%,
+      rgba(25,91,164,.96) 57%,
+      rgba(191,229,255,.98) 69%,
+      rgba(18,76,143,.98) 84%,
+      rgba(112,184,240,.98) 100%);
+  background-size:190% 170%,170% 160%,260% 100%;
+  background-position:0% 50%,100% 50%,0% 50%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.9))
+    drop-shadow(0 2px 1px rgba(36,105,157,.22))
+    drop-shadow(0 0 5px rgba(119,197,241,.16));
+  transform:none !important;
+  animation:eco-glass-inside-flow 7.5s ease-in-out infinite alternate !important;
+  will-change:background-position;
+}
+@keyframes eco-glass-inside-flow {
+  0% { background-position:0% 42%,100% 58%,0% 50%; }
+  45% { background-position:100% 65%,0% 35%,55% 50%; }
+  100% { background-position:15% 58%,85% 42%,100% 50%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-shell .wordmark-glass.wordmark-crystal-text {
+    animation:none !important;
+  }
 }

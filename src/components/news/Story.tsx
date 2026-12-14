@@ -168,7 +168,19 @@ export function StoryMeta({
   const origLang = storyLang(item.sourceId);
   return (
     <p className={`meta flex flex-wrap items-center gap-x-2 gap-y-1 ${className}`}>
-      {showCategory && <span className="kicker">{catLabel(item.category)}</span>}
+      {showCategory && (
+        <span
+          className={`category-pill ${
+            item.category === "finance" || item.category === "markets"
+              ? "category-pill--sky"
+              : item.category === "economy"
+                ? "category-pill--indigo"
+                : "category-pill--gold"
+          }`}
+        >
+          {catLabel(item.category)}
+        </span>
+      )}
       {showCategory && <span aria-hidden className="h-2.5 w-px bg-border" />}
       <span className="lang-tag" title={t.story.originalLang(origLang)}>
         {origLang.toUpperCase()}
@@ -213,30 +225,36 @@ export function LeadStory({
   asH1 = false,
   showCategory = true,
   showImageCredit = false,
+  editorial = false,
 }: {
   item: NewsItem;
   now: number | null;
   asH1?: boolean;
   showCategory?: boolean;
   showImageCredit?: boolean;
+  editorial?: boolean;
 }) {
   const { t } = useLang();
   const Heading = asH1 ? "h1" : "h2";
   return (
     <article className="group rise">
-      <StoryImage item={item} ratio="16 / 10" priority minWidth={720} minHeight={405} />
+      <StoryImage item={item} ratio="16 / 9" priority minWidth={720} minHeight={405} className="ring-1 ring-ink/10 shadow-[0_16px_36px_rgba(23,42,64,0.10)]" />
       {showImageCredit && item.image && (
         <p className="meta mt-2 text-right">{t.story.imageCredit(item.source)}</p>
       )}
-      <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14.5rem)] lg:gap-6">
+      <div className={editorial ? "mt-2.5" : "mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,14.5rem)] lg:gap-6"}>
         <div className="min-w-0">
           <StoryMeta item={item} now={now} showCategory={showCategory} />
-          <Heading className="mt-2.5 text-[clamp(1.65rem,4.8vw,3.15rem)] font-bold italic leading-[1.06] tracking-[-0.02em] text-ink sm:mt-3">
+          <Heading className={editorial
+            ? "mt-2 font-sans text-[1.28rem] font-semibold leading-[1.16] tracking-[-0.025em] text-ink sm:text-[1.42rem]"
+            : "mt-2.5 text-[clamp(1.85rem,5vw,3.55rem)] font-bold leading-[1.02] tracking-[-0.045em] text-ink sm:mt-3"}>
             <StoryLink item={item}>{item.title}</StoryLink>
           </Heading>
         </div>
         {item.description && (
-          <p className="line-clamp-5 border-l-2 border-cobalt pl-4 font-serif text-[0.98rem] leading-relaxed text-foreground/85 lg:mt-8 lg:line-clamp-6">
+          <p className={editorial
+            ? "mt-2 line-clamp-2 font-sans text-[0.78rem] leading-[1.55] text-foreground/80"
+            : "line-clamp-5 border-l-2 border-cobalt pl-4 font-serif text-[0.98rem] leading-relaxed text-foreground/85 lg:mt-8 lg:line-clamp-6"}>
             {item.description}
           </p>
         )}

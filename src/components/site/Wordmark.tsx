@@ -1,4 +1,4 @@
-/** EcoFin wordmark: translucent glass-like navy/cobalt lettering with restrained depth. */
+/** EcoFin lettering rendered as transparent glass, with refracted light moving inside each glyph. */
 export function Wordmark({
   size = "lg",
   className = "",
@@ -16,10 +16,7 @@ export function Wordmark({
     <span
       className={`relative inline-block font-display font-bold leading-[0.9] tracking-[-0.045em] ${cls} ${className}`}
     >
-      <span aria-hidden className="absolute left-[0.035em] top-[0.055em] select-none wordmark-glass-shadow">
-        Eco<span className="italic">Fin</span>
-      </span>
-      <span className="wordmark-glass relative">
+      <span className="wordmark-glass wordmark-crystal-text">
         Eco<span className="italic font-semibold">Fin</span>
       </span>
     </span>

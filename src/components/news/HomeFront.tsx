@@ -39,24 +39,29 @@ function SectionRule({
 }) {
   const { t } = useLang();
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-2 border-ink pt-3">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 id={id} className="label-caps flex items-center gap-2.5">
-          <span aria-hidden className="h-2 w-2 bg-cobalt" />
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-sky/30 pt-4">
+      <div className="min-w-0">
+        <p className="kicker mb-2 flex items-center gap-2">
+          <span aria-hidden className="h-1.5 w-8 rounded-full bg-sky/80 shadow-[0_0_10px_rgba(125,190,220,.35)]" />
+          ECOFIN / THE DESK
+        </p>
+        <h2 id={id} className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.045em] text-ink sm:text-[2.15rem]">
           {title}
         </h2>
-        {note && <span className="meta">{note}</span>}
       </div>
-      {toCategory && (
-        <Link
-          to="/section/$category"
-          params={{ category: toCategory }}
-          className="meta inline-flex items-center gap-1 font-semibold text-navy transition-colors hover:text-cobalt"
-        >
-          {t.home.viewAll}
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      )}
+      <div className="ml-auto flex max-w-full flex-wrap items-end justify-end gap-4">
+        {note && <span className="meta text-right">{note}</span>}
+        {toCategory && (
+          <Link
+            to="/section/$category"
+            params={{ category: toCategory }}
+            className="mb-0.5 inline-flex items-center gap-2 border-b border-sky/50 pb-1 font-sans text-[0.68rem] font-bold uppercase tracking-[0.14em] text-cobalt transition-colors hover:border-ink hover:text-ink"
+          >
+            {t.home.viewAll}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
@@ -115,7 +120,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const latest = items.filter((i) => !used.has(i.id));
 
   return (
-    <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
+    <div className="mx-auto max-w-[900px] px-0">
       <Freshness meta={meta} />
 
       {!heroItem ? (
@@ -125,15 +130,21 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
       ) : (
         <>
           {/* TOP STORIES — automatic recency ranking with a source cap */}
-          <section aria-labelledby="top-stories-h" className="mt-6 sm:mt-8">
-            <SectionRule
-              id="top-stories-h"
-              title={t.home.topStories}
-              note={t.home.topStoriesNote}
-            />
+          <section aria-labelledby="top-stories-h" className="mt-7 sm:mt-8">
+            <div className="eco-feature-heading">
+              <div className="eco-feature-heading-main">
+                <span className="eco-feature-monogram" aria-hidden="true">EF</span>
+                <div className="min-w-0">
+                  <p className="eco-feature-kicker">ECOFIN / THE DESK</p>
+                  <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>
+                </div>
+              </div>
+              <p className="eco-feature-note">{t.home.topStoriesNote}</p>
+            </div>
+            <div className="eco-feature-rule" aria-hidden="true"><span>✦</span></div>
             <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
               <div className="lg:pr-10">
-                <LeadStory item={heroItem} now={now} asH1 showImageCredit={showLeadCredit} />
+                <LeadStory item={heroItem} now={now} asH1 editorial showImageCredit={showLeadCredit} />
               </div>
               {side.length > 0 && (
                 <div
@@ -166,7 +177,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {ranked.length > 0 && (
             <section
               aria-labelledby="also-h"
-              className="mt-12 bg-ice px-5 py-7 sm:mt-14 sm:px-8 sm:py-8"
+              className="mt-14 border-y border-cobalt/25 bg-white/65 px-5 py-8 sm:mt-16 sm:px-9 sm:py-10"
             >
               <h2 id="also-h" className="label-caps mb-6 text-navy">
                 {t.home.alsoLeading}
@@ -183,7 +194,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {(vietnamStories.length > 0 || economyStories.length > 0) && (
             <section
               aria-label={t.home.desksHeading}
-              className="mt-14 grid gap-12 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border"
+              className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border"
             >
               {vietnamStories.length > 0 && (
                 <div className="lg:pr-10">
@@ -240,7 +251,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
           {/* WORLD — wide visual strip */}
           {worldStories.length > 0 && (
-            <section aria-labelledby="desk-world" className="mt-14 lg:mt-16">
+            <section aria-labelledby="desk-world" className="mt-16 lg:mt-20">
               <SectionRule id="desk-world" title={catLabel("world")} toCategory="world" />
               <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
                 {worldStories.map((s) => (
@@ -259,7 +270,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
           {/* FINANCE + BUSINESS & MARKETS — dense numbered desks */}
           {(financeStories.length > 0 || marketStories.length > 0) && (
-            <section className="mt-14 grid gap-12 lg:mt-16 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-border">
+            <section className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-border">
               {financeStories.length > 0 && (
                 <div className="lg:pr-10">
                   <SectionRule id="desk-finance" title={catLabel("finance")} toCategory="finance" />
@@ -286,7 +297,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {/* PERSONALIZED NEWS — account-based preferences */}
           <section
             aria-labelledby="for-you-h"
-            className="mt-14 border-y border-ink bg-ice/55 px-5 py-7 sm:mt-16 sm:px-8 sm:py-8"
+            className="mt-16 border-y border-cobalt/30 bg-[#e8eef5]/70 px-5 py-8 sm:mt-20 sm:px-9 sm:py-10"
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -306,7 +317,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {latest.length > 0 && (
             <section
               aria-labelledby="latest-h"
-              className="mt-14 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]"
+              className="mt-16 grid gap-12 lg:mt-20 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]"
             >
               <div>
                 <SectionRule id="latest-h" title={t.home.latest} />
