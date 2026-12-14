@@ -4,6 +4,14 @@ const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
 const MAX_PER_SOURCE = 2;
 const TOP_COUNT = 7;
 
+// Editorial source-quality signal: primary central-bank feeds and established publishers
+// receive a modest tie-break bonus; source diversity remains capped below.
+const HIGH_CONFIDENCE_SOURCES = new Set([
+  "fed-press", "ecb-press", "vnexpress-kinh-doanh", "tuoitre-kinh-doanh",
+  "thanhnien-kinh-te", "vneconomy-tai-chinh", "cnbc-finance",
+  "bbc-business", "vneconomy-chung-khoan", "vneconomy-the-gioi",
+]);
+
 export interface TopSelection {
   lead?: NewsItem;
   side: NewsItem[];
