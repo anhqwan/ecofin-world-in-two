@@ -252,6 +252,9 @@ export function Header() {
           </div>
         </div>
       )}
+      <a href="/feedback" aria-label="Gửi góp ý cho EcoFin" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 border border-[#8C2638]/25 bg-[#FFF1E6]/95 px-4 py-3 text-[11px] font-bold uppercase tracking-[.14em] text-[#8C2638] shadow-[0_8px_28px_rgba(28,28,28,.14)] backdrop-blur transition hover:bg-[#8C2638] hover:text-white">
+        <MessageSquare className="h-4 w-4" /> Feedback
+      </a>
     </>
   );
 }
