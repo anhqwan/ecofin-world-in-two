@@ -108,6 +108,7 @@ export function Header() {
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
+            <a href="/feedback" className={navCls}>Cộng đồng</a>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -158,6 +159,7 @@ export function Header() {
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
+            <a href="/feedback" className={navCls}>Cộng đồng</a>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -244,6 +246,7 @@ export function Header() {
                 >
                   {t.nav.sourcesMethod}
                 </Link>
+                <a href="/feedback" className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-slate hover:text-cobalt">Cộng đồng & góp ý</a>
               </div>
             </nav>
           </div>
@@ -276,6 +279,7 @@ export function Footer() {
               <Link to="/sources" className="text-ink hover:text-cobalt">
                 {t.nav.sourcesMethod}
               </Link>
+              <a href="/feedback" className="text-ink hover:text-cobalt">Cộng đồng</a>
             </nav>
           </div>
         </div>
