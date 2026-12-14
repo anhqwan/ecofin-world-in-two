@@ -147,8 +147,12 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
               <div className="lg:pr-10">
                 <LeadStory item={heroItem} now={now} asH1 editorial showImageCredit={showLeadCredit} />
               </div>
-              <aside className="min-w-0 lg:pl-10" aria-label="Readers' picks and more top stories">
-                <div className="flex flex-col gap-7">
+              {side.length > 0 && (
+                <div
+                  className="flex flex-col gap-7 sm:grid sm:grid-cols-2 lg:flex lg:flex-col lg:pl-10"
+                  aria-label={t.home.moreTopAria}
+                  role="group"
+                >
                   {side[0] && (
                     <SecondaryStory item={side[0]} now={now} ratio="3 / 2" showCategory />
                   )}
@@ -165,9 +169,8 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                       )}
                     </article>
                   )}
-                  <UserPickPanel candidates={rankedTop} />
                 </div>
-              </aside>
+              )}
             </div>
           </section>
 
@@ -187,6 +190,8 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
               </div>
             </section>
           )}
+
+          <UserPickPanel candidates={rankedTop} />
 
           {/* VIETNAM (mosaic) + ECONOMY (text-led policy desk) */}
           {(vietnamStories.length > 0 || economyStories.length > 0) && (
