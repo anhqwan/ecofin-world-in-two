@@ -139,28 +139,15 @@ export function Header() {
           <span>{now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}</span>
           <span>{t.fromFeeds}</span>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] items-center gap-5 px-5 pb-5 pt-5 sm:px-8 lg:gap-7">
-          <div className="flex min-w-0 items-center gap-4">
-            <div className="flex h-[54px] w-[54px] shrink-0 items-center justify-center bg-[#b42332] font-display text-[1.45rem] font-black tracking-[-0.08em] text-white shadow-[4px_4px_0_rgba(180,35,50,.16)]">
-              EF
-            </div>
-            <div className="min-w-0 border-l-2 border-[#b42332] pl-4">
-              <p className="font-sans text-[0.78rem] font-black uppercase tracking-[0.18em] text-[#a51f2d] sm:text-[0.88rem]">
-                THE GLOBAL ECONOMY
-              </p>
-              <p className="mt-1 font-sans text-[0.68rem] font-bold uppercase tracking-[0.13em] text-ink/70 sm:text-[0.75rem]">
-                NEWS · FINANCE · BUSINESS · MARKETS
-              </p>
-            </div>
-          </div>
-          <div className="min-w-0 border-x border-border/60 px-4">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 pb-4 pt-4 sm:px-8 lg:gap-5">
+          <div className="masthead-market min-w-0">
             <MarketTicker />
           </div>
-          <div className="flex min-w-0 flex-col items-end gap-1.5 text-right">
+          <div className="flex min-w-0 flex-col items-end gap-0.5 text-right">
             <Link to="/" aria-label={t.nav.homeAria} className="inline-flex shrink-0 items-center">
-              <Wordmark size="lg" />
+              <Wordmark size="md" />
             </Link>
-            <p className="max-w-md font-serif text-[0.82rem] italic leading-snug text-slate sm:text-[0.9rem]">
+            <p className="max-w-[15rem] font-serif text-[0.68rem] italic leading-snug text-slate sm:text-[0.74rem]">
               {t.tagline}
             </p>
           </div>
