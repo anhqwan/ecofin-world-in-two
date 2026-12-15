@@ -10,7 +10,7 @@ import { ReaderEntry } from "./ReaderEntry";
 import { MarketTicker } from "./MarketTicker";
 
 const navCls =
-  "relative shrink-0 whitespace-nowrap py-2.5 font-sans text-[0.76rem] font-bold uppercase tracking-[0.065em] text-slate transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3 lg:text-[0.82rem] lg:tracking-[0.06em]";
+  "relative shrink-0 whitespace-nowrap py-2.5 font-sans text-[0.76rem] font-bold uppercase tracking-[0.065em] text-ink/75 transition-colors hover:text-cobalt eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3 lg:text-[0.82rem] lg:tracking-[0.06em]";
 const activeCls = { className: "text-cobalt after:scale-x-100" };
 
 
@@ -140,14 +140,12 @@ export function Header() {
           <span>{now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}</span>
           <span>{t.fromFeeds}</span>
         </div>
-        <div className="relative pb-4 pt-3 text-center lg:pb-4 lg:pt-3">
-          <Link to="/" aria-label={t.nav.homeAria} className="inline-block">
+        <div className="flex items-center justify-start gap-6 px-5 pb-4 pt-4 text-left sm:px-8 lg:gap-8">
+          <Link to="/" aria-label={t.nav.homeAria} className="inline-flex shrink-0 items-center">
             <Wordmark size="lg" />
           </Link>
-          <p className="mx-auto mt-2 flex max-w-xl items-center justify-center gap-3 font-serif text-[0.88rem] italic text-slate">
-            <span aria-hidden className="h-px w-8 bg-cobalt" />
+          <p className="max-w-xl border-l border-cobalt/35 pl-5 font-serif text-[0.88rem] italic text-slate">
             {t.tagline}
-            <span aria-hidden className="h-px w-8 bg-cobalt" />
           </p>
         </div>
         <nav
