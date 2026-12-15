@@ -46,7 +46,7 @@ function SectionRule({
           <span aria-hidden className="h-1.5 w-8 rounded-full bg-sky/80 shadow-[0_0_10px_rgba(125,190,220,.35)]" />
           ECOFIN / THE DESK
         </p>
-        <h2 id={id} className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.045em] text-ink sm:text-[2.15rem]">
+        <h2 id={id} className="font-display text-[1.95rem] font-bold leading-none tracking-[-0.045em] text-ink sm:text-[2.4rem]">
           {title}
         </h2>
       </div>
@@ -139,10 +139,10 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                   <p className="eco-feature-kicker">ECOFIN / THE DESK</p>
                   <div className="flex flex-wrap items-center gap-3">
                     <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 font-sans text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-red-700" aria-label="Đang cập nhật trực tiếp">
-                      <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75 motion-reduce:animate-none" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
+                    <span className="inline-flex items-center gap-2.5 rounded-sm border border-[#8f1422] bg-[#c51f32] px-3.5 py-2 font-sans text-[0.78rem] font-black uppercase tracking-[0.2em] text-white shadow-[0_5px_16px_rgba(197,31,50,.28)] ring-1 ring-[#c51f32]/20" aria-label="Đang cập nhật trực tiếp">
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-90 motion-reduce:animate-none" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_0_2px_rgba(255,255,255,.25)]" />
                       </span>
                       LIVE
                     </span>
@@ -314,7 +314,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="kicker">ECOFIN PERSONAL</p>
-                <h2 id="for-you-h" className="mt-2 font-display text-[1.5rem] font-bold italic text-ink sm:text-[1.75rem]">
+                <h2 id="for-you-h" className="mt-2 font-display text-[1.75rem] font-bold italic text-ink sm:text-[2rem]">
                   Dành riêng cho bạn
                 </h2>
                 <p className="meta mt-2 max-w-xl">Theo dõi các chủ đề, doanh nghiệp và xu hướng bạn quan tâm — đồng bộ theo tài khoản EcoFin.</p>
