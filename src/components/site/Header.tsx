@@ -139,7 +139,7 @@ export function Header() {
           <span>{now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}</span>
           <span>{t.fromFeeds}</span>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-5 pb-5 pt-5 sm:px-8 lg:gap-10">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] items-center gap-5 px-5 pb-5 pt-5 sm:px-8 lg:gap-7">
           <div className="flex min-w-0 items-center gap-4">
             <div className="flex h-[54px] w-[54px] shrink-0 items-center justify-center bg-[#b42332] font-display text-[1.45rem] font-black tracking-[-0.08em] text-white shadow-[4px_4px_0_rgba(180,35,50,.16)]">
               EF
@@ -153,6 +153,9 @@ export function Header() {
               </p>
             </div>
           </div>
+          <div className="min-w-0 border-x border-border/60 px-4">
+            <MarketTicker />
+          </div>
           <div className="flex min-w-0 flex-col items-end gap-1.5 text-right">
             <Link to="/" aria-label={t.nav.homeAria} className="inline-flex shrink-0 items-center">
               <Wordmark size="lg" />
@@ -161,9 +164,6 @@ export function Header() {
               {t.tagline}
             </p>
           </div>
-        </div>
-        <div className="border-y border-border/70 bg-[#fbfaf7] px-5 py-2 sm:px-8">
-          <MarketTicker />
         </div>
         <nav
           aria-label={t.nav.sectionsAria}
@@ -237,7 +237,7 @@ export function Header() {
                 {t.nav.latest}
               </Link>
               <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
-            {CATEGORIES.map((c) => (
+              {CATEGORIES.map((c) => (
                 <Link
                   key={c.id}
                   to="/section/$category"
