@@ -148,7 +148,11 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                   </div>
                 </div>
               </div>
-              <p className="eco-feature-note">{t.home.topStoriesNote}</p>
+              <div className="eco-feature-side" aria-label="EcoFin global newsroom">
+                <span className="eco-feature-side-label">GLOBAL NEWSROOM</span>
+                <span className="eco-feature-side-topics">ECONOMY <i>·</i> FINANCE <i>·</i> MARKETS</span>
+                <p className="eco-feature-note">{t.home.topStoriesNote}</p>
+              </div>
             </div>
             <div className="eco-feature-rule" aria-hidden="true"><span>✦</span></div>
             <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
