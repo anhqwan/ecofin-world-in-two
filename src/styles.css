@@ -1226,3 +1226,35 @@ body::after{content:none}
     line-height:1 !important;
   }
 }
+
+
+/* Compact navigation sizing so every label remains readable in the row. */
+@media (min-width:768px) {
+  .site-shell .eco-glass-nav > div:first-child {
+    gap:clamp(.3rem,.65vw,.62rem) !important;
+    justify-content:space-between !important;
+    overflow-x:visible !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a {
+    font-size:.88rem !important;
+    letter-spacing:0 !important;
+    padding-inline:.08rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a:nth-of-type(1) {
+    font-size:1.02rem !important;
+  }
+  .site-shell .eco-glass-nav .eco-nav-separator {
+    font-size:.58rem !important;
+  }
+}
+@media (min-width:768px) and (max-width:1050px) {
+  .site-shell .eco-glass-nav > div:first-child {
+    gap:.22rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a {
+    font-size:.78rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a:nth-of-type(1) {
+    font-size:.92rem !important;
+  }
+}
