@@ -379,42 +379,99 @@ body::after{content:none}
   letter-spacing:-.045em;
   line-height:1;
 }
-.eco-feature-side {
+.eco-feature-banner {
+  position:relative;
   display:flex;
-  min-width:12rem;
+  min-width:17rem;
+  width:min(43%,30rem);
+  min-height:6.1rem;
+  align-items:center;
+  justify-content:space-between;
+  overflow:hidden;
+  border:1px solid rgba(71,112,139,.24);
+  border-radius:.35rem;
+  background:linear-gradient(112deg,#e8f0f3 0%,#dce8ed 52%,#cbdce5 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 16px rgba(37,67,88,.07);
+  padding:.75rem 1rem;
+}
+.eco-feature-banner::before {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent 45%,rgba(255,255,255,.24));
+  content:"";
+  pointer-events:none;
+}
+.eco-feature-banner-copy {
+  position:relative;
+  z-index:1;
+  display:flex;
+  min-width:0;
   flex-direction:column;
-  align-items:flex-end;
-  gap:.22rem;
-  border-right:2px solid rgba(68,143,181,.55);
-  padding:.12rem .8rem .12rem 1rem;
-  text-align:right;
+  gap:.2rem;
 }
-.eco-feature-side-label {
-  color:#4c8fb5;
+.eco-feature-banner-copy span {
+  color:#477b98;
   font-family:"Be Vietnam Pro",sans-serif;
-  font-size:.57rem;
+  font-size:.52rem;
   font-weight:800;
-  letter-spacing:.18em;
+  letter-spacing:.2em;
 }
-.eco-feature-side-topics {
-  color:#263f57;
-  font-family:"Be Vietnam Pro",sans-serif;
-  font-size:.64rem;
+.eco-feature-banner-copy strong {
+  color:#17364a;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:1.22rem;
   font-weight:700;
-  letter-spacing:.08em;
+  letter-spacing:-.035em;
+  line-height:1.05;
 }
-.eco-feature-side-topics i {
-  padding:0 .12rem;
-  color:#a5b4bf;
-  font-style:normal;
-}
-.eco-feature-note {
-  padding-bottom:.02rem;
-  color:#6d7d8e;
+.eco-feature-banner-copy small {
+  color:#5e7483;
   font-family:"Source Serif 4",Georgia,serif;
-  font-size:.76rem;
+  font-size:.66rem;
   font-style:italic;
-  text-align:right;
+}
+.eco-feature-banner-globe {
+  position:absolute;
+  top:50%;
+  right:1.1rem;
+  width:5.2rem;
+  height:5.2rem;
+  border:1px solid rgba(52,105,137,.34);
+  border-radius:50%;
+  background:repeating-linear-gradient(0deg,transparent 0 10px,rgba(56,112,145,.14) 11px 12px),repeating-linear-gradient(90deg,transparent 0 14px,rgba(56,112,145,.13) 15px 16px),radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(120,165,190,.16) 68%,rgba(47,105,139,.18));
+  box-shadow:inset -9px -5px 18px rgba(37,86,117,.12),0 0 0 7px rgba(255,255,255,.16);
+  transform:translateY(-50%);
+}
+.eco-feature-banner-globe::before,.eco-feature-banner-globe::after {
+  position:absolute;
+  inset:0.55rem 1.25rem;
+  border:1px solid rgba(52,105,137,.28);
+  border-radius:50%;
+  content:"";
+}
+.eco-feature-banner-globe::after {
+  inset:1.25rem .55rem;
+}
+.eco-feature-banner-globe span {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:.38rem;
+  height:.38rem;
+  border-radius:50%;
+  background:#c51f32;
+  box-shadow:0 0 0 4px rgba(197,31,50,.12),0 0 14px rgba(197,31,50,.3);
+  transform:translate(-50%,-50%);
+}
+.eco-feature-banner-index {
+  position:absolute;
+  right:.55rem;
+  bottom:.35rem;
+  color:rgba(39,79,104,.58);
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:.43rem;
+  font-weight:800;
+  letter-spacing:.12em;
 }
 .eco-feature-rule {
   position:relative;
@@ -434,10 +491,12 @@ body::after{content:none}
 }
 @media(max-width:767px) {
   .eco-feature-heading { align-items:flex-start; }
-  .eco-feature-side { min-width:0; max-width:46%; padding-right:.55rem; }
-  .eco-feature-side-label { font-size:.5rem; }
-  .eco-feature-side-topics { font-size:.55rem; }
-  .eco-feature-note { max-width:100%; font-size:.68rem; }
+  .eco-feature-banner { width:44%; min-width:0; min-height:4.8rem; padding:.55rem .65rem; }
+  .eco-feature-banner-copy span { font-size:.43rem; }
+  .eco-feature-banner-copy strong { max-width:9rem; font-size:.9rem; }
+  .eco-feature-banner-copy small { max-width:8.5rem; font-size:.56rem; line-height:1.15; }
+  .eco-feature-banner-globe { right:-.5rem; width:4rem; height:4rem; opacity:.7; }
+  .eco-feature-banner-index { display:none; }
   .eco-feature-title { font-size:1.55rem; }
   .eco-feature-monogram { width:1.8rem;height:1.8rem;font-size:1.65rem; }
 }
