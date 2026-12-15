@@ -10,7 +10,7 @@ import { ReaderEntry } from "./ReaderEntry";
 import { MarketTicker } from "./MarketTicker";
 
 const navCls =
-  "relative shrink-0 whitespace-nowrap py-2.5 font-sans text-[0.76rem] font-bold uppercase tracking-[0.065em] text-ink/75 transition-colors hover:text-cobalt eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3 lg:text-[0.82rem] lg:tracking-[0.06em]";
+  "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.88rem] font-extrabold uppercase tracking-[0.045em] text-ink transition-colors hover:text-cobalt eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.98rem] lg:tracking-[0.035em]";
 const activeCls = { className: "text-cobalt after:scale-x-100" };
 
 
@@ -111,13 +111,13 @@ export function Header() {
         <nav aria-label={t.nav.sectionsAria} className="eco-glass-nav border-t border-transparent">
           <div
             ref={stripRef}
-            className="nav-fade flex gap-5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="nav-fade flex gap-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
-            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
+            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành riêng cho bạn</Link>
             <a href="/feedback" className={navCls}>Cộng đồng</a>
             {CATEGORIES.map((c) => (
               <Link
@@ -140,19 +140,34 @@ export function Header() {
           <span>{now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}</span>
           <span>{t.fromFeeds}</span>
         </div>
-        <div className="flex items-center justify-start gap-6 px-5 pb-4 pt-4 text-left sm:px-8 lg:gap-8">
-          <Link to="/" aria-label={t.nav.homeAria} className="inline-flex shrink-0 items-center">
-            <Wordmark size="lg" />
-          </Link>
-          <p className="max-w-xl border-l border-cobalt/35 pl-5 font-serif text-[0.88rem] italic text-slate">
-            {t.tagline}
-          </p>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-5 pb-5 pt-5 sm:px-8 lg:gap-10">
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="flex h-[54px] w-[54px] shrink-0 items-center justify-center bg-[#b42332] font-display text-[1.45rem] font-black tracking-[-0.08em] text-white shadow-[4px_4px_0_rgba(180,35,50,.16)]">
+              EF
+            </div>
+            <div className="min-w-0 border-l-2 border-[#b42332] pl-4">
+              <p className="font-sans text-[0.78rem] font-black uppercase tracking-[0.18em] text-[#a51f2d] sm:text-[0.88rem]">
+                THE GLOBAL ECONOMY
+              </p>
+              <p className="mt-1 font-sans text-[0.68rem] font-bold uppercase tracking-[0.13em] text-ink/70 sm:text-[0.75rem]">
+                NEWS · FINANCE · BUSINESS · MARKETS
+              </p>
+            </div>
+          </div>
+          <div className="flex min-w-0 flex-col items-end gap-1.5 text-right">
+            <Link to="/" aria-label={t.nav.homeAria} className="inline-flex shrink-0 items-center">
+              <Wordmark size="lg" />
+            </Link>
+            <p className="max-w-md font-serif text-[0.82rem] italic leading-snug text-slate sm:text-[0.9rem]">
+              {t.tagline}
+            </p>
+          </div>
         </div>
         <nav
           aria-label={t.nav.sectionsAria}
           className="eco-glass-nav mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border/70 px-5 sm:px-8"
         >
-          <div className="-mb-px flex min-w-0 items-center justify-start gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-8">
+          <div className="-mb-px flex min-w-0 items-center justify-start gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-5">
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
