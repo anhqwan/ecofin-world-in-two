@@ -941,18 +941,18 @@ body::after{content:none}
 }
 
 
-/* Highlight the market snapshot as a distinct, warm gold panel beside the EcoFin logo. */
+/* Market ribbon — cool mineral blue to harmonize with EcoFin's blue wordmark and warm paper canvas. */
 @media (min-width: 768px) {
   .masthead-market .market-ticker-wrap {
-    background: linear-gradient(135deg, #F6E7B8 0%, #EBCB79 100%) !important;
-    border: 1px solid #D5AD55 !important;
+    background: linear-gradient(135deg, #EAF1F4 0%, #DCE8EE 100%) !important;
+    border: 1px solid #C3D3DC !important;
     border-radius: .55rem !important;
-    box-shadow: 0 3px 12px rgba(132, 91, 22, .14), inset 0 1px 0 rgba(255,255,255,.58) !important;
+    box-shadow: 0 2px 9px rgba(43, 77, 96, .08), inset 0 1px 0 rgba(255,255,255,.82) !important;
   }
-  .masthead-market .market-ticker-label { color: #66501F !important; }
-  .masthead-market .market-ticker-price { color: #302513 !important; }
-  .masthead-market .market-unit { color: #725B2C !important; }
-  .masthead-market .market-ticker-source { color: #715A2D !important; }
-  .masthead-market .market-ticker-item { border-right-color: rgba(104,76,25,.2) !important; }
-  .masthead-market .market-ticker-item:hover { background: rgba(255,255,255,.2) !important; }
+  .masthead-market .market-ticker-label { color: #587181 !important; }
+  .masthead-market .market-ticker-price { color: #203B4A !important; }
+  .masthead-market .market-unit { color: #718895 !important; }
+  .masthead-market .market-ticker-source { color: #718895 !important; }
+  .masthead-market .market-ticker-item { border-right-color: rgba(48, 83, 101, .16) !important; }
+  .masthead-market .market-ticker-item:hover { background: rgba(255,255,255,.48) !important; }
 }
