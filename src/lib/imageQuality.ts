@@ -30,17 +30,19 @@ export function chooseAdequateLead(
   canUseImage: (item: NewsItem) => boolean = () => true,
 ): NewsItem | undefined {
   const current = rankedItems[0];
-  if (!current?.image) return current;
+  if (!current) return undefined;
 
-  const currentSize = measurements[current.image];
-  if (canUseImage(current) && (!currentSize || imageMeetsSlot(currentSize, minimum))) {
-    return current;
-  }
+  const hasUsableLeadImage = (item: NewsItem) => {
+    if (!item.image || !canUseImage(item)) return false;
+    const size = measurements[item.image];
+    // Unknown dimensions are allowed while the browser is still measuring the URL.
+    return !size || imageMeetsSlot(size, minimum);
+  };
 
-  return (
-    rankedItems.slice(1).find((item) => {
-      if (!item.image || !canUseImage(item)) return false;
-      return imageMeetsSlot(measurements[item.image], minimum);
-    }) ?? current
-  );
+  if (hasUsableLeadImage(current)) return current;
+
+  // Never leave the opening story without an image when another ranked story has one.
+  return rankedItems.find(hasUsableLeadImage) ??
+    rankedItems.find((item) => Boolean(item.image && canUseImage(item))) ??
+    current;
 }
