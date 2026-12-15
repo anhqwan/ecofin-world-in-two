@@ -8,8 +8,8 @@ import { ReaderEntry } from "./ReaderEntry";
 import { MarketTicker } from "./MarketTicker";
 
 const navCls =
-  "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.88rem] font-extrabold uppercase tracking-[0.045em] text-ink transition-colors hover:text-cobalt eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.98rem] lg:tracking-[0.035em]";
-const activeCls = { className: "text-cobalt after:scale-x-100" };
+  "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.88rem] font-extrabold uppercase tracking-[0.045em] text-ink transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-ink after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.98rem] lg:tracking-[0.035em]";
+const activeCls = { className: "text-ink after:scale-x-100" };
 
 
 export function Header() {
