@@ -896,3 +896,46 @@ body::after{content:none}
   flex:0 0 auto !important;
   white-space:nowrap !important;
 }
+
+
+/* Masthead: keep the complete market ribbon visible beside a compact EcoFin wordmark. */
+@media (min-width: 768px) {
+  .masthead-market { min-width: 0; width: 100%; }
+  .masthead-market .market-ticker-wrap { padding: .28rem .35rem; overflow: visible; }
+  .masthead-market .market-ticker {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: .08rem !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  .masthead-market .market-ticker-item {
+    min-width: 0 !important;
+    flex: initial !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: .12rem .22rem !important;
+    padding: .12rem .18rem !important;
+    white-space: normal !important;
+    font-size: .58rem !important;
+  }
+  .masthead-market .market-ticker-label,
+  .masthead-market .market-ticker-price,
+  .masthead-market .market-change,
+  .masthead-market .market-unit {
+    font-size: .52rem !important;
+    white-space: nowrap !important;
+  }
+  .masthead-market .market-ticker-source {
+    margin-top: .12rem;
+    font-size: .43rem;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .masthead-market .market-ticker-item { gap: .08rem .14rem !important; padding-inline: .1rem !important; }
+  .masthead-market .market-ticker-label,
+  .masthead-market .market-ticker-price,
+  .masthead-market .market-change,
+  .masthead-market .market-unit { font-size: .46rem !important; }
+}
