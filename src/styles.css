@@ -559,3 +559,154 @@ body::after{content:none}
     animation:none !important;
   }
 }
+
+
+/* Editorial market ribbon — restrained typography, tabular figures, no decorative pictograms. */
+.market-ticker-wrap {
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:.45rem 0 .38rem;
+  border:0;
+  border-top:1px solid rgba(23,35,45,.16);
+  border-bottom:1px solid rgba(23,35,45,.2);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.market-ticker-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  margin:0 0 .28rem;
+  color:#7b746c;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:.49rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  line-height:1.4;
+}
+.market-ticker-heading span:last-child {
+  font-weight:500;
+  letter-spacing:.1em;
+}
+.market-ticker {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  align-items:stretch;
+  gap:0;
+  overflow:visible;
+}
+.market-ticker-item {
+  display:flex;
+  min-width:0;
+  flex:initial;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:.12rem;
+  padding:.14rem .52rem .16rem;
+  border-right:1px solid rgba(23,35,45,.12);
+  color:#17232d;
+  font-size:inherit;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:background-color .18s ease;
+}
+.market-ticker-item:first-child { padding-left:0; }
+.market-ticker-item:last-child { padding-right:0; border-right:0; }
+.market-ticker-item:hover { background:rgba(23,35,45,.035); }
+.market-ticker-label {
+  color:#777168;
+  font-size:.55rem;
+  font-weight:700;
+  letter-spacing:.075em;
+  line-height:1.35;
+}
+.market-ticker-reading {
+  display:flex;
+  min-width:0;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.28rem .38rem;
+}
+.market-ticker-price {
+  color:#17232d;
+  font-size:.76rem;
+  font-weight:700;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums lining-nums;
+  letter-spacing:-.025em;
+}
+.market-change {
+  display:inline-flex;
+  align-items:center;
+  gap:.06rem;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  font-size:.55rem;
+  font-weight:650;
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+}
+.market-change svg { width:.68rem; height:.68rem; }
+.market-change--up { color:#28734d; background:transparent; }
+.market-change--down { color:#b13d3d; background:transparent; }
+.market-change--muted { color:#8b857d; background:transparent; }
+.market-unit {
+  color:#918a81;
+  font-size:.49rem;
+  letter-spacing:.035em;
+  line-height:1.25;
+}
+.market-ticker-source {
+  display:flex;
+  justify-content:flex-end;
+  gap:.2rem;
+  margin-top:.28rem;
+  color:#8b857d;
+  font-size:.48rem;
+  line-height:1.35;
+  letter-spacing:.025em;
+  text-align:right;
+}
+.market-quote-icon,.market-glass-symbol,.market-gold-icon { display:none !important; }
+@media (min-width:768px) and (max-width:1120px) {
+  .market-ticker { grid-template-columns:repeat(4,minmax(118px,1fr)); overflow-x:auto; scrollbar-width:thin; }
+  .market-ticker-item { min-height:2.9rem; }
+}
+@media (max-width:767px) {
+  .market-ticker-wrap {
+    margin:0;
+    padding:.38rem .75rem .35rem;
+    border-top:1px solid rgba(23,35,45,.12);
+    border-bottom:1px solid rgba(23,35,45,.16);
+    background:#f7f4ef;
+  }
+  .market-ticker-heading { font-size:.47rem; }
+  .market-ticker {
+    display:flex;
+    justify-content:flex-start;
+    gap:0;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  .market-ticker::-webkit-scrollbar { display:none; }
+  .market-ticker-item {
+    min-width:126px;
+    min-height:2.8rem;
+    padding:.12rem .72rem .12rem .2rem;
+  }
+  .market-ticker-item:first-child { padding-left:0; }
+  .market-ticker-price { font-size:.72rem; }
+  .market-ticker-source { justify-content:flex-start; text-align:left; white-space:nowrap; overflow:hidden; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .market-ticker-item { transition:none; }
+}
