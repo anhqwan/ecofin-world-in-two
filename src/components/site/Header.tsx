@@ -104,7 +104,7 @@ export function Header() {
               {t.nav.latest}
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
-            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành riêng cho bạn</Link>
+            <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
             <Link to="/feedback" className={navCls} activeProps={activeCls}>Cộng đồng</Link>
             {CATEGORIES.map((c) => (
               <Link
@@ -146,7 +146,7 @@ export function Header() {
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
-            <a href="/feedback" className={navCls}>Cộng đồng</a>
+            <Link to="/feedback" className={navCls} activeProps={activeCls}>Cộng đồng</Link>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
