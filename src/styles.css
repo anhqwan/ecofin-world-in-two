@@ -939,3 +939,20 @@ body::after{content:none}
   .masthead-market .market-change,
   .masthead-market .market-unit { font-size: .46rem !important; }
 }
+
+
+/* Highlight the market snapshot as a distinct, warm gold panel beside the EcoFin logo. */
+@media (min-width: 768px) {
+  .masthead-market .market-ticker-wrap {
+    background: linear-gradient(135deg, #F6E7B8 0%, #EBCB79 100%) !important;
+    border: 1px solid #D5AD55 !important;
+    border-radius: .55rem !important;
+    box-shadow: 0 3px 12px rgba(132, 91, 22, .14), inset 0 1px 0 rgba(255,255,255,.58) !important;
+  }
+  .masthead-market .market-ticker-label { color: #66501F !important; }
+  .masthead-market .market-ticker-price { color: #302513 !important; }
+  .masthead-market .market-unit { color: #725B2C !important; }
+  .masthead-market .market-ticker-source { color: #715A2D !important; }
+  .masthead-market .market-ticker-item { border-right-color: rgba(104,76,25,.2) !important; }
+  .masthead-market .market-ticker-item:hover { background: rgba(255,255,255,.2) !important; }
+}
