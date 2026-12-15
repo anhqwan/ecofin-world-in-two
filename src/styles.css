@@ -1135,3 +1135,43 @@ body::after{content:none}
     border-color:rgba(0,0,0,.12) !important;
   }
 }
+
+/* Navigation hierarchy: make Latest the visual anchor, then step down gently. */
+.site-shell .eco-glass-nav > div:first-child > a {
+  font-size:1.02rem !important;
+  line-height:1.2 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a:nth-of-type(1) {
+  font-size:1.22rem !important;
+  font-weight:900 !important;
+  letter-spacing:.015em !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a:nth-of-type(2) {
+  font-size:1.10rem !important;
+  font-weight:850 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a:nth-of-type(3) {
+  font-size:1.04rem !important;
+  font-weight:800 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a:nth-of-type(n+4) {
+  font-size:.99rem !important;
+  font-weight:750 !important;
+}
+@media (max-width:767px) {
+  .site-shell .eco-glass-nav > div:first-child > a {
+    font-size:.96rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a:nth-of-type(1) {
+    font-size:1.12rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a:nth-of-type(2) {
+    font-size:1.04rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a:nth-of-type(3) {
+    font-size:1rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a:nth-of-type(n+4) {
+    font-size:.96rem !important;
+  }
+}
