@@ -10,8 +10,8 @@ import { ReaderEntry } from "./ReaderEntry";
 import { MarketTicker } from "./MarketTicker";
 
 const navCls =
-  "relative shrink-0 whitespace-nowrap py-2.5 font-sans text-[0.64rem] font-semibold uppercase tracking-[0.07em] text-slate transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt/70 after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3 lg:text-[0.68rem] lg:tracking-[0.075em]";
-const activeCls = { className: "text-ink after:scale-x-100" };
+  "relative shrink-0 whitespace-nowrap py-2.5 font-sans text-[0.76rem] font-bold uppercase tracking-[0.065em] text-slate transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3 lg:text-[0.82rem] lg:tracking-[0.06em]";
+const activeCls = { className: "text-cobalt after:scale-x-100" };
 
 
 export function Header() {
@@ -152,9 +152,9 @@ export function Header() {
         </div>
         <nav
           aria-label={t.nav.sectionsAria}
-          className="eco-glass-nav mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"
+          className="eco-glass-nav mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border/70 px-5 sm:px-8"
         >
-          <div className="-mb-px flex min-w-0 items-center justify-between gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:justify-center lg:gap-6">
+          <div className="-mb-px flex min-w-0 items-center justify-start gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-8">
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
