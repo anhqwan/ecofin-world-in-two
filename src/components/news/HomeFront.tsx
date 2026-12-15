@@ -85,10 +85,6 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
     (item) => !item.sourceId.startsWith("cafef-"),
   );
   const heroItem = lead ? { ...lead } : undefined;
-  if (heroItem?.sourceId.startsWith("cafef-")) {
-    delete heroItem.image;
-    delete heroItem.imageOriginal;
-  }
   const leadSize = heroItem?.image ? measurements[heroItem.image] : undefined;
   const leadOriginalSize = heroItem?.imageOriginal
     ? measurements[heroItem.imageOriginal]
