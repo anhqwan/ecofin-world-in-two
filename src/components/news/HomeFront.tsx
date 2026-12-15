@@ -122,7 +122,12 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
   const latest = items.filter((i) => !used.has(i.id));
   const dailyPicks = items
-    .filter((item) => !selection.topIds.has(item.id) && item.id !== lead?.id)
+    .filter(
+      (item) =>
+        !selection.topIds.has(item.id) &&
+        item.id !== lead?.id &&
+        Boolean(item.image || item.imageOriginal),
+    )
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
     .slice(0, 3);
 
