@@ -1258,3 +1258,48 @@ body::after{content:none}
     font-size:.92rem !important;
   }
 }
+
+
+/* Editorial hierarchy: make "Mới nhất" the clear entry point and harmonize source metadata. */
+.site-shell .eco-glass-nav > div:first-child > a:first-of-type {
+  position:relative !important; display:inline-flex !important; align-items:center !important;
+  justify-content:center !important; align-self:center !important; min-height:2.25rem !important;
+  height:2.25rem !important; padding:0 .82rem !important; margin-right:.18rem !important;
+  border:1px solid #203f55 !important; border-radius:.38rem !important;
+  background:#203f55 !important; color:#fff !important;
+  font-family:Georgia,"Times New Roman",serif !important; font-size:1.02rem !important;
+  font-weight:700 !important; letter-spacing:-.015em !important; line-height:1 !important;
+  box-shadow:0 2px 5px rgba(25,55,73,.14),inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a:first-of-type::before {
+  content:""; width:.38rem; height:.38rem; margin-right:.42rem; border-radius:50%;
+  background:#9ed2e5; box-shadow:0 0 0 3px rgba(158,210,229,.14);
+}
+.site-shell .eco-glass-nav > div:first-child > a:first-of-type::after { display:none !important; }
+.site-shell .eco-glass-nav > div:first-child > a:not(:first-of-type) {
+  font-family:Inter,Arial,sans-serif !important; font-size:.86rem !important;
+  font-weight:650 !important; letter-spacing:-.012em !important; color:#343b40 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a:not(:first-of-type):hover {
+  color:#173f57 !important; background:rgba(32,63,85,.07) !important;
+}
+.site-shell .eco-glass-nav .eco-nav-separator { color:rgba(32,63,85,.24) !important; font-size:.52rem !important; }
+.market-ticker-source {
+  display:flex !important; align-items:center !important; justify-content:flex-end !important;
+  gap:.3rem !important; margin-top:.42rem !important; padding-top:.3rem !important;
+  border-top:1px solid rgba(32,63,85,.12) !important; color:#78858c !important;
+  font-family:Inter,Arial,sans-serif !important; font-size:.52rem !important;
+  font-weight:500 !important; line-height:1.3 !important; letter-spacing:.015em !important;
+}
+.market-ticker-source::before {
+  content:"NGUỒN DỮ LIỆU"; color:#536d7c; font-size:.47rem;
+  font-weight:750; letter-spacing:.09em;
+}
+@media (max-width:767px) {
+  .site-shell .eco-glass-nav > div:first-child > a:first-of-type {
+    min-height:2.05rem !important; height:2.05rem !important;
+    padding-inline:.68rem !important; font-size:.94rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a:not(:first-of-type) { font-size:.82rem !important; }
+  .market-ticker-source { justify-content:flex-start !important; white-space:normal !important; }
+}
