@@ -148,10 +148,16 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                   </div>
                 </div>
               </div>
-              <div className="eco-feature-side" aria-label="EcoFin global newsroom">
-                <span className="eco-feature-side-label">GLOBAL NEWSROOM</span>
-                <span className="eco-feature-side-topics">ECONOMY <i>·</i> FINANCE <i>·</i> MARKETS</span>
-                <p className="eco-feature-note">{t.home.topStoriesNote}</p>
+              <div className="eco-feature-banner" aria-label="EcoFin — The world in context">
+                <div className="eco-feature-banner-copy">
+                  <span>ECONOMY IN MOTION</span>
+                  <strong>The world, in context.</strong>
+                  <small>News that moves markets. Insight that moves you.</small>
+                </div>
+                <div className="eco-feature-banner-globe" aria-hidden="true">
+                  <span />
+                </div>
+                <div className="eco-feature-banner-index" aria-hidden="true">EF / 01</div>
               </div>
             </div>
             <div className="eco-feature-rule" aria-hidden="true"><span>✦</span></div>
