@@ -1406,3 +1406,80 @@ body::after{content:none}
   }
   .site-shell .eco-glass-nav .eco-nav-link:first-of-type { font-size: .9rem !important; }
 }
+
+
+/* EcoFin navigation — restore the dark translucent glass ribbon and clear "Mới nhất" hierarchy. */
+.site-shell .eco-glass-nav {
+  position:relative !important;
+  isolation:isolate !important;
+  background:rgba(18, 27, 35, .82) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  border-radius:.55rem !important;
+  -webkit-backdrop-filter:blur(18px) saturate(135%) !important;
+  backdrop-filter:blur(18px) saturate(135%) !important;
+  box-shadow:0 8px 24px rgba(12,20,27,.16), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link,
+.site-shell .eco-glass-nav .eco-nav-link:not(:first-of-type) {
+  color:rgba(246,248,250,.84) !important;
+  background:transparent !important;
+  border:0 !important;
+  text-shadow:0 1px 1px rgba(0,0,0,.18) !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link:hover,
+.site-shell .eco-glass-nav .eco-nav-link:not(:first-of-type):hover {
+  color:#fff !important;
+  background:rgba(255,255,255,.09) !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link[aria-current="page"] {
+  color:#fff !important;
+  font-weight:800 !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link::after {
+  background:#8dc8e2 !important;
+  box-shadow:0 0 10px rgba(116,190,220,.34) !important;
+  opacity:0 !important;
+  height:2px !important;
+  bottom:.2rem !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link[aria-current="page"]::after {
+  opacity:1 !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link:first-of-type {
+  color:#fff !important;
+  font-family:"Source Serif 4", Georgia, serif !important;
+  font-size:1.08rem !important;
+  font-weight:800 !important;
+  letter-spacing:-.035em !important;
+  padding-inline:.72rem !important;
+  border:1px solid rgba(153,207,229,.34) !important;
+  border-radius:.36rem !important;
+  background:linear-gradient(135deg,rgba(100,166,194,.24),rgba(255,255,255,.07)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.12) !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link:first-of-type::before {
+  background:#9bd7ed !important;
+  box-shadow:0 0 0 3px rgba(155,215,237,.13),0 0 10px rgba(155,215,237,.34) !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link:first-of-type::after {
+  display:none !important;
+}
+.site-shell .eco-glass-nav .eco-nav-separator {
+  color:rgba(255,255,255,.3) !important;
+}
+.site-shell .eco-glass-nav > div:first-child {
+  align-items:center !important;
+}
+@media (max-width:767px) {
+  .site-shell .eco-glass-nav {
+    background:rgba(18,27,35,.86) !important;
+    border-left:0 !important;
+    border-right:0 !important;
+    border-radius:0 !important;
+    -webkit-backdrop-filter:blur(18px) saturate(135%) !important;
+    backdrop-filter:blur(18px) saturate(135%) !important;
+  }
+  .site-shell .eco-glass-nav .eco-nav-link:first-of-type {
+    font-size:.94rem !important;
+  }
+}
