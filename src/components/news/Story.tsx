@@ -112,7 +112,11 @@ export function StoryImage({
         { width: minWidth, height: minHeight },
       )
     ) {
-      setRejectedSrc(activeSrc);
+      if (item.image && item.imageOriginal && activeSrc === item.image) {
+        setRetriedImage(item.image);
+      } else {
+        setRejectedSrc(activeSrc);
+      }
     }
   }, [activeSrc, item.image, item.imageOriginal, minWidth, minHeight]);
 
@@ -137,7 +141,11 @@ export function StoryImage({
               { width: minWidth, height: minHeight },
             )
           ) {
-            setRejectedSrc(activeSrc);
+            if (item.image && item.imageOriginal && activeSrc === item.image) {
+              setRetriedImage(item.image);
+            } else {
+              setRejectedSrc(activeSrc);
+            }
           }
         }}
         onError={() => {
