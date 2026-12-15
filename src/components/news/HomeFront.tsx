@@ -67,6 +67,74 @@ function SectionRule({
   );
 }
 
+type DailyEditorialArtworkProps = { now: number | null };
+
+function DailyEditorialArtwork({ now }: DailyEditorialArtworkProps) {
+  const dateKey = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now ?? Date.UTC(2026, 11, 15));
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+  const scene = ((dayNumber % 5) + 5) % 5;
+  const themes = ["GLOBAL TRADE", "ENERGY SHIFT", "THE CITY ECONOMY", "DIGITAL FRONTIER", "A CHANGING WORLD"];
+
+  return (
+    <div className="eco-daily-art" role="img" aria-label={`EcoFin daily editorial illustration: ${themes[scene]}`}>
+      <svg className="eco-daily-artwork" viewBox="0 0 640 210" aria-hidden="true">
+        <defs>
+          <linearGradient id="eco-paper" x2="0" y2="1"><stop stopColor="#f2e7cf"/><stop offset="1" stopColor="#d9c8a7"/></linearGradient>
+          <linearGradient id="eco-sea" x2="0" y2="1"><stop stopColor="#7ba9b0"/><stop offset="1" stopColor="#315f73"/></linearGradient>
+          <pattern id="eco-grain" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#4c4032" opacity=".18"/><circle cx="9" cy="10" r=".5" fill="#fff" opacity=".45"/></pattern>
+        </defs>
+        <rect width="640" height="210" fill="url(#eco-paper)"/>
+        <path d="M0 145 Q110 122 220 146 T440 139 T640 132 V210 H0Z" fill="#c6b28d"/>
+        {scene === 0 && <g stroke="#293e4b" strokeWidth="2" strokeLinejoin="round">
+          <path d="M0 144 L72 132 110 142 148 122 202 143 242 130 294 146 350 130 405 144 470 128 520 145 580 128 640 141 V210 H0Z" fill="url(#eco-sea)"/>
+          <path d="M80 135 L510 135 474 177 124 177Z" fill="#b64c3d"/><path d="M135 135V91H211V135M219 135V75H298V135M306 135V98H380V135M388 135V83H466V135" fill="#e0a65f"/>
+          <path d="M142 101h62M226 87h65M314 109h60M397 94h57" stroke="#f7e7c9" strokeWidth="4"/>
+          <path d="M120 177H490L528 188H90Z" fill="#283f4a"/><path d="M80 192Q170 184 260 194T440 191T640 194" fill="none" stroke="#f6e6c9" strokeWidth="3"/>
+          <path d="M500 54l25-19 26 19-8 43h-35Z" fill="#4d7181"/><path d="M526 35V14" stroke="#293e4b" strokeWidth="3"/>
+        </g>}
+        {scene === 1 && <g stroke="#35434a" strokeWidth="2" strokeLinejoin="round">
+          <circle cx="475" cy="64" r="35" fill="#d47b45"/><path d="M0 152Q115 131 250 150T640 143V210H0Z" fill="#647f70"/>
+          <path d="M72 156L110 83 150 156Z" fill="#3c5050"/><path d="M110 83V46M98 55h24" strokeWidth="4"/>
+          <path d="M270 159Q310 105 350 159" fill="none" stroke="#273d47" strokeWidth="8"/><path d="M310 154V88M296 106l14-18 14 18" fill="none" stroke="#d8e0d0" strokeWidth="4"/>
+          <path d="M400 158L425 112 448 158Z" fill="#bd573e"/><path d="M445 157L470 101 495 157Z" fill="#d9a35e"/>
+          <path d="M535 155l-15-36 15-30 15 30-15 36" fill="#e5c18c"/><path d="M535 89V51" strokeWidth="3"/>
+          <path d="M0 184Q90 172 180 186T360 184T540 183T640 188" fill="none" stroke="#e6d4af" strokeWidth="4"/>
+        </g>}
+        {scene === 2 && <g stroke="#34424a" strokeWidth="2" strokeLinejoin="round">
+          <path d="M0 158V106H65V158M70 158V64H126V158M132 158V88H185V158M190 158V43H256V158M262 158V96H310V158M316 158V70H380V158M386 158V111H430V158" fill="#587989"/>
+          <path d="M0 158H440V210H0Z" fill="#b76c4d"/><path d="M24 122h16m-16 12h16m51-53h18m-18 13h18m-18 13h18m72-45h24m-24 13h24m-24 13h24m-24 13h24m79-5h18m-18 13h18" stroke="#e8d7b8" strokeWidth="4"/>
+          <path d="M470 210Q475 140 520 118Q565 140 570 210" fill="#58725f"/><path d="M520 126V48M520 90l-32-25m32 37 32-35" fill="none" stroke="#354d45" strokeWidth="5"/>
+          <circle cx="520" cy="38" r="17" fill="#d9a45f"/><path d="M442 170h198" stroke="#e9d8b9" strokeWidth="4"/>
+        </g>}
+        {scene === 3 && <g stroke="#34434c" strokeWidth="2" strokeLinejoin="round">
+          <path d="M0 164L72 145 140 161 220 132 300 159 375 136 450 156 520 126 640 150V210H0Z" fill="#6f8b8d"/>
+          <rect x="210" y="38" width="220" height="130" rx="10" fill="#263e4d"/><rect x="222" y="50" width="196" height="106" rx="5" fill="#d8b878"/>
+          <path d="M250 75h140M250 92h100M250 109h120" stroke="#f5e8cb" strokeWidth="5"/>
+          <circle cx="360" cy="130" r="16" fill="#bd553e"/><path d="M360 114v32m-16-16h32" stroke="#f4e4c6" strokeWidth="3"/>
+          <path d="M70 100l34-35 34 35v52H70Z" fill="#d18b58"/><path d="M104 65V35m-12 14h24" strokeWidth="4"/>
+          <path d="M490 153V77l38-24 38 24v76Z" fill="#d8a75e"/><path d="M510 94h36m-36 17h36m-36 17h36" stroke="#f4e4c6" strokeWidth="4"/>
+        </g>}
+        {scene === 4 && <g stroke="#34434c" strokeWidth="2" strokeLinejoin="round">
+          <circle cx="320" cy="102" r="76" fill="#6e9ca3"/><path d="M264 55l27-16 19 13-5 21-24 7-17 23-13-10 4-23Zm76-12 31 7 17 24-17 13-21-9-15-20Zm-12 65 25-9 24 16-9 33-23 20-17-18Z" fill="#d9c28f" stroke="none"/>
+          <path d="M0 168Q120 146 220 166T430 164T640 163V210H0Z" fill="#b87c55"/>
+          <path d="M60 157l35-51 35 51m-17-24 17-27 18 27" fill="none" stroke="#526f5d" strokeWidth="6"/>
+          <path d="M500 154V91h60v63m-48-47h36m-36 15h36m-36 15h36" fill="#d6a65d"/>
+        </g>}
+        <rect width="640" height="210" fill="url(#eco-grain)" opacity=".65"/>
+        <path d="M12 12h616v186H12Z" fill="none" stroke="#3d4140" strokeWidth="1.2" opacity=".42"/>
+      </svg>
+      <div className="eco-daily-art-caption"><span>ILLUSTRATION OF THE DAY</span><strong>{themes[scene]}</strong><small>{dateKey.split("-").reverse().join(".")}</small></div>
+      <span className="eco-daily-art-mark">EF / DAILY</span>
+    </div>
+  );
+}
+
 export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsMeta }) {
   const now = useNow();
   const { t, catLabel } = useLang();
@@ -148,17 +216,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                   </div>
                 </div>
               </div>
-              <div className="eco-feature-banner" aria-label="EcoFin — The world in context">
-                <div className="eco-feature-banner-copy">
-                  <span>ECONOMY IN MOTION</span>
-                  <strong>The world, in context.</strong>
-                  <small>News that moves markets. Insight that moves you.</small>
-                </div>
-                <div className="eco-feature-banner-globe" aria-hidden="true">
-                  <span />
-                </div>
-                <div className="eco-feature-banner-index" aria-hidden="true">EF / 01</div>
-              </div>
+              <DailyEditorialArtwork now={now} />
             </div>
             <div className="eco-feature-rule" aria-hidden="true"><span>✦</span></div>
             <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
