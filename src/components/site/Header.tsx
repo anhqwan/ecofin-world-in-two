@@ -70,15 +70,6 @@ export function Header() {
 
   return (
     <>
-      {/* Desktop utility rail: discreet account and source links */}
-      <div className="hidden items-center justify-end gap-3 border-b border-border/70 px-5 py-1 sm:px-8 md:flex">
-        <div className="scale-[0.88] origin-right">
-          <ReaderEntry compact />
-        </div>
-        <Link to="/sources" className="font-sans text-[0.58rem] font-semibold uppercase tracking-[0.07em] text-slate/80 transition-colors hover:text-cobalt">
-          {t.nav.sources}
-        </Link>
-      </div>
       {/* Compact sticky mobile bar (< md) */}
       <div className="sticky top-0 z-30 border-b border-white/60 bg-[rgba(255,253,249,0.82)] shadow-[0_4px_18px_rgba(54,75,91,0.05)] backdrop-blur-xl md:hidden">
         <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5">
@@ -135,10 +126,6 @@ export function Header() {
 
       {/* Full editorial masthead (md+) */}
       <header className="mx-auto hidden w-full px-0 md:block">
-        <div className="flex items-center justify-between border-b border-border/50 px-5 py-1.5 font-sans text-[0.58rem] uppercase tracking-[0.1em] text-slate sm:px-8">
-          <span>{now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}</span>
-          <span>{t.fromFeeds}</span>
-        </div>
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 pb-4 pt-4 sm:px-8 lg:gap-5">
           <div className="masthead-market min-w-0">
             <MarketTicker />
@@ -175,14 +162,22 @@ export function Header() {
               </Link>
             ))}
           </div>
-          <Link
-            to="/search"
-            search={{ q: "" }}
-            aria-label={t.nav.searchAria}
-            className="shrink-0 rounded-full p-2 text-slate transition-colors hover:bg-ice hover:text-cobalt"
-          >
-            <Search className="h-4 w-4" />
-          </Link>
+          <div className="flex shrink-0 items-center gap-3">
+            <Link to="/sources" className="whitespace-nowrap font-sans text-[0.62rem] font-semibold uppercase tracking-[0.06em] text-slate transition-colors hover:text-cobalt">
+              {t.nav.sources}
+            </Link>
+            <div className="scale-[0.88] origin-right">
+              <ReaderEntry compact />
+            </div>
+            <Link
+              to="/search"
+              search={{ q: "" }}
+              aria-label={t.nav.searchAria}
+              className="shrink-0 rounded-full p-2 text-slate transition-colors hover:bg-ice hover:text-cobalt"
+            >
+              <Search className="h-4 w-4" />
+            </Link>
+          </div>
         </nav>
       </header>
 
