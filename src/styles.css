@@ -644,24 +644,25 @@ body::after{content:none}
   padding:0;
   border:0;
   border-radius:0;
-  background:linear-gradient(110deg,
-    #090909 0%,
-    #090909 34%,
-    #777 45%,
-    #f4f4f4 50%,
-    #777 55%,
-    #090909 67%,
-    #090909 100%);
-  background-size:260% 100%;
+  /* Translucent smoked-glass lettering with a narrow moving refraction inside each glyph. */
+  background:linear-gradient(108deg,
+    rgba(8,8,8,.94) 0%,
+    rgba(8,8,8,.94) 31%,
+    rgba(100,100,100,.76) 42%,
+    rgba(255,255,255,.98) 49%,
+    rgba(170,170,170,.84) 53%,
+    rgba(12,12,12,.94) 64%,
+    rgba(12,12,12,.94) 100%);
+  background-size:320% 100%;
   background-position:100% 50%;
   background-clip:text;
   -webkit-background-clip:text;
   color:transparent !important;
   -webkit-text-fill-color:transparent;
   text-shadow:none;
-  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55));
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 1px 2px rgba(0,0,0,.14));
   transform:none !important;
-  animation:eco-glass-inside-flow 6s ease-in-out infinite !important;
+  animation:eco-glass-inside-flow 5.8s cubic-bezier(.45,0,.55,1) infinite !important;
   will-change:background-position;
 }
 @keyframes eco-glass-inside-flow {
