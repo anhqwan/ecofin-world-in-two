@@ -128,8 +128,8 @@ function FeedbackPage() {
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-ink/70 pb-2.5">
         <p className="kicker text-[0.58rem]">ECOFIN COMMUNITY</p>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div><h1 className="font-display text-4xl font-bold italic text-ink sm:text-5xl">Góc cộng đồng</h1>
-            <p className="mt-3 max-w-2xl font-serif text-lg leading-relaxed text-slate">Chia sẻ ý tưởng, báo lỗi và cùng góp phần hoàn thiện EcoFin.</p></div>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1"><h1 className="font-display text-base font-semibold tracking-tight text-ink sm:text-lg">Góc cộng đồng</h1>
+            <p className="max-w-2xl font-serif text-xs leading-relaxed text-slate sm:text-sm">Chia sẻ ý tưởng, báo lỗi và cùng góp phần hoàn thiện EcoFin.</p></div>
           <Button onClick={() => setShowComposer((v) => !v)} className="rounded-none bg-[#8C2638] hover:bg-[#70202f]"><Plus className="h-4 w-4" /> Gửi góp ý</Button>
         </div>
       </header>
