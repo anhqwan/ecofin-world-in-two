@@ -89,10 +89,11 @@ export function StoryImage({
   const [rejectedSrc, setRejectedSrc] = useState<string | null>(null);
   const [retriedImage, setRetriedImage] = useState<string | null>(null);
   const ref = useRef<HTMLImageElement>(null);
+  const primarySrc = item.image || item.imageOriginal;
   const activeSrc =
     item.image && item.imageOriginal && retriedImage === item.image
       ? item.imageOriginal
-      : item.image;
+      : primarySrc;
 
   // Catch failures that happened before hydration and reject small images for large slots.
   useEffect(() => {
