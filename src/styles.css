@@ -1676,3 +1676,69 @@ body::after{content:none}
     align-items: stretch !important;
   }
 }
+
+
+/* Navigation interaction + proportion correction:
+   black underline is visible on hover and remains on the active route. */
+.site-shell .eco-glass-nav {
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:3.05rem !important;
+}
+.site-shell .eco-glass-nav > div:first-child {
+  min-height:3.05rem !important;
+  align-items:stretch !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type {
+  box-sizing:border-box !important;
+  align-self:stretch !important;
+  height:auto !important;
+  min-height:3.05rem !important;
+  padding:0 .18rem !important;
+  border:0 !important;
+  border-bottom:3px solid transparent !important;
+  border-radius:0 !important;
+  transition:color .16s ease,border-color .16s ease !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:hover,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type:hover {
+  border-bottom:3px solid #171717 !important;
+  color:#202020 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"],
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"]:hover {
+  border-bottom:3px solid #171717 !important;
+  color:#202020 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link::after,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type::after {
+  display:none !important;
+  content:none !important;
+}
+@media (min-width:768px) {
+  .site-shell .eco-glass-nav {
+    padding-left:1.25rem !important;
+    padding-right:1.25rem !important;
+  }
+}
+@media (min-width:640px) and (max-width:767px) {
+  .site-shell .eco-glass-nav { padding-left:0 !important; padding-right:0 !important; }
+}
+@media (max-width:767px) {
+  .site-shell .eco-glass-nav {
+    min-height:2.8rem !important;
+    border-left:0 !important;
+    border-right:0 !important;
+    border-radius:0 !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child {
+    min-height:2.8rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link,
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type {
+    min-height:2.8rem !important;
+    height:auto !important;
+    padding-inline:.12rem !important;
+  }
+}
