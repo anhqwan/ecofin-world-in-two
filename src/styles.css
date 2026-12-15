@@ -1838,3 +1838,20 @@ body::after{content:none}
     font-size:.78rem !important;
   }
 }
+
+
+/* Outer canvas: warm stone/greige instead of the previous deep navy backdrop. */
+@layer base {
+  body {
+    background:#E7E1D8 !important;
+    color:var(--color-foreground);
+  }
+}
+body::before {
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.58),transparent 48%),
+    linear-gradient(145deg,#EAE5DD 0%,#DED8CF 55%,#E8E2D9 100%) !important;
+}
+.site-shell {
+  box-shadow:0 14px 42px rgba(55,45,34,.11) !important;
+}
