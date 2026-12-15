@@ -558,31 +558,12 @@ body::after{content:none}
 /* Visible but restrained motion on the actual EcoFin wordmark glyph. */
 .site-shell .wordmark-glass {
   display:inline-block;
-  transform-origin:50% 62%;
-  will-change:transform,filter;
-  animation:eco-wordmark-float 5.4s cubic-bezier(.45,0,.55,1) infinite;
+  transform:none !important;
+  filter:none;
+  animation:none !important;
 }
 .market-glass-symbol--quote,
 .market-glass-symbol--fuel { will-change:transform; }
-@keyframes eco-wordmark-float {
-  0%,100% {
-    transform:translate3d(0,0,0) scale(1);
-    filter:drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 2px 2px rgba(35,91,132,.18));
-  }
-  50% {
-    transform:translate3d(0,-4px,0) scale(1.025) rotate(-0.35deg);
-    filter:drop-shadow(0 3px 3px rgba(255,255,255,.98)) drop-shadow(0 7px 10px rgba(35,105,151,.34));
-  }
-}
-/* The user explicitly requested a moving wordmark; keep its motion visible
-   while retaining reduced-motion handling for the rest of the interface. */
-@media(prefers-reduced-motion:reduce) {
-  .site-shell .wordmark-glass {
-    animation:eco-wordmark-float 5.4s cubic-bezier(.45,0,.55,1) infinite !important;
-    animation-duration:5.4s !important;
-    animation-iteration-count:infinite !important;
-  }
-}
 
 
 /* EcoFin crystal wordmark: the crystal stays still; only light inside it moves. */
@@ -663,42 +644,32 @@ body::after{content:none}
   padding:0;
   border:0;
   border-radius:0;
-  background:
-    radial-gradient(ellipse at 22% 68%,rgba(31,112,205,.96) 0%,rgba(31,112,205,0) 36%),
-    radial-gradient(ellipse at 76% 28%,rgba(215,241,255,.96) 0%,rgba(215,241,255,0) 30%),
-    linear-gradient(112deg,
-      rgba(116,190,250,.98) 0%,
-      rgba(35,111,190,.94) 13%,
-      rgba(12,60,125,.98) 29%,
-      rgba(151,211,250,.98) 43%,
-      rgba(25,91,164,.96) 57%,
-      rgba(191,229,255,.98) 69%,
-      rgba(18,76,143,.98) 84%,
-      rgba(112,184,240,.98) 100%);
-  background-size:190% 170%,170% 160%,260% 100%;
-  background-position:0% 50%,100% 50%,0% 50%;
+  background:linear-gradient(110deg,
+    #090909 0%,
+    #090909 34%,
+    #777 45%,
+    #f4f4f4 50%,
+    #777 55%,
+    #090909 67%,
+    #090909 100%);
+  background-size:260% 100%;
+  background-position:100% 50%;
   background-clip:text;
   -webkit-background-clip:text;
   color:transparent !important;
   -webkit-text-fill-color:transparent;
   text-shadow:none;
-  filter:
-    drop-shadow(0 1px 0 rgba(255,255,255,.9))
-    drop-shadow(0 2px 1px rgba(36,105,157,.22))
-    drop-shadow(0 0 5px rgba(119,197,241,.16));
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55));
   transform:none !important;
-  animation:eco-glass-inside-flow 7.5s ease-in-out infinite alternate !important;
+  animation:eco-glass-inside-flow 6s ease-in-out infinite !important;
   will-change:background-position;
 }
 @keyframes eco-glass-inside-flow {
-  0% { background-position:0% 42%,100% 58%,0% 50%; }
-  45% { background-position:100% 65%,0% 35%,55% 50%; }
-  100% { background-position:15% 58%,85% 42%,100% 50%; }
+  0%,100% { background-position:100% 50%; }
+  50% { background-position:0% 50%; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .site-shell .wordmark-glass.wordmark-crystal-text {
-    animation:none !important;
-  }
+  .site-shell .wordmark-crystal-text { animation:none !important; }
 }
 
 
