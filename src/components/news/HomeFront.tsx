@@ -142,7 +142,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
       ) : (
         <>
           {/* TOP STORIES — automatic recency ranking with a source cap */}
-          <section aria-labelledby="top-stories-h" className="mt-3 sm:mt-4">
+          <section aria-labelledby="top-stories-h" className="eco-top-stories mt-3 sm:mt-4">
             <div className="eco-feature-heading">
               <div className="eco-feature-heading-main">
                 <div className="min-w-0">
