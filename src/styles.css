@@ -860,3 +860,39 @@ body::after{content:none}
 .market-ticker-wrap .market-quote-icon,
 .market-ticker-wrap .market-glass-symbol,
 .market-ticker-wrap .market-gold-icon { display:inline-flex !important; }
+
+
+/* Final ticker layout correction: every market quote stays on one horizontal line. */
+.market-ticker-wrap .market-ticker {
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:.85rem !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  white-space:nowrap !important;
+  scrollbar-width:none;
+}
+.market-ticker-wrap .market-ticker-item {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:.42rem !important;
+  min-width:max-content !important;
+  min-height:0 !important;
+  padding:.14rem .4rem !important;
+  white-space:nowrap !important;
+}
+.market-ticker-wrap .market-ticker-price,
+.market-ticker-wrap .market-change,
+.market-ticker-wrap .market-unit,
+.market-ticker-wrap .market-ticker-label {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  white-space:nowrap !important;
+}
