@@ -70,15 +70,14 @@ export function Header() {
 
   return (
     <>
-      {/* Desktop market and account utility rail */}
-      <div className="hidden items-center gap-4 border-b border-border/70 px-5 py-2 md:grid md:grid-cols-[minmax(0,1fr)_auto]">
-        <MarketTicker />
-        <div className="flex shrink-0 items-center gap-4">
-          <ReaderEntry />
-          <Link to="/sources" className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.08em] text-slate transition-colors hover:text-cobalt">
-            {t.nav.sources}
-          </Link>
+      {/* Desktop utility rail: discreet account and source links */}
+      <div className="hidden items-center justify-end gap-3 border-b border-border/70 px-5 py-1 sm:px-8 md:flex">
+        <div className="scale-[0.88] origin-right">
+          <ReaderEntry compact />
         </div>
+        <Link to="/sources" className="font-sans text-[0.58rem] font-semibold uppercase tracking-[0.07em] text-slate/80 transition-colors hover:text-cobalt">
+          {t.nav.sources}
+        </Link>
       </div>
       {/* Compact sticky mobile bar (< md) */}
       <div className="sticky top-0 z-30 border-b border-white/60 bg-[rgba(255,253,249,0.82)] shadow-[0_4px_18px_rgba(54,75,91,0.05)] backdrop-blur-xl md:hidden">
@@ -162,6 +161,9 @@ export function Header() {
               {t.tagline}
             </p>
           </div>
+        </div>
+        <div className="border-y border-border/70 bg-[#fbfaf7] px-5 py-2 sm:px-8">
+          <MarketTicker />
         </div>
         <nav
           aria-label={t.nav.sectionsAria}
