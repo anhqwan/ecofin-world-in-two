@@ -1650,3 +1650,29 @@ body::after{content:none}
   }
   .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link::after { bottom:.06rem !important; }
 }
+
+
+/* Active navigation indicator — use a real bottom border so it remains visible across browsers/routes. */
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type {
+  box-sizing: border-box !important;
+  border-bottom: 3px solid transparent !important;
+  text-decoration: none !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"],
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"]:first-of-type {
+  border-bottom: 3px solid #171717 !important;
+  color: #202a31 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"]::after,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"]:first-of-type::after {
+  display: none !important;
+}
+.site-shell .eco-glass-nav > div:first-child {
+  align-items: stretch !important;
+}
+@media (max-width: 767px) {
+  .site-shell .eco-glass-nav > div:first-child {
+    align-items: stretch !important;
+  }
+}
