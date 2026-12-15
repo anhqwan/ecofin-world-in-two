@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ChartNoAxesCombined, CircleDollarSign, Coins, Droplet, Fuel, Minus } from "lucide-react";
 import { getMarketQuotes, type MarketQuote } from "@/lib/markets.functions";
 import { useLang } from "@/lib/i18n/context";
 
@@ -23,6 +23,14 @@ function Change({ value, unavailable = false }: { value: number | null; unavaila
       {value > 0 ? "+" : ""}{value.toFixed(2)}%
     </span>
   );
+}
+
+function QuoteIcon({ id }: { id: string }) {
+  const normalized = id.toLowerCase();
+  if (normalized.includes("gold")) return <Coins aria-hidden className="market-ticker-icon market-ticker-icon--gold" />;
+  if (normalized.includes("oil") || normalized.includes("crude") || normalized.includes("brent") || normalized.includes("wti")) return <Droplet aria-hidden className="market-ticker-icon market-ticker-icon--oil" />;
+  if (normalized.includes("usd") || normalized.includes("currency") || normalized.includes("fx")) return <CircleDollarSign aria-hidden className="market-ticker-icon market-ticker-icon--currency" />;
+  return <ChartNoAxesCombined aria-hidden className="market-ticker-icon market-ticker-icon--index" />;
 }
 
 type FuelPrice = { id: string; label: string; price: number; change: number };
@@ -69,7 +77,7 @@ export function MarketTicker() {
       <div className="market-ticker" aria-label={lang === "en" ? "Market snapshot" : "Tóm tắt thị trường"}>
         {(data ?? fallback).map((quote) => (
           <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
-            <span className="market-ticker-label">{quote.label}</span>
+            <span className="market-ticker-label"><QuoteIcon id={quote.id} />{quote.label}</span>
             <span className="market-ticker-reading">
               <strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
               <Change value={quote.changePct} unavailable={isLoading || isError} />
@@ -79,7 +87,7 @@ export function MarketTicker() {
         ))}
         {fuelPrices.map((item) => (
           <Link key={item.id} to="/markets" className="market-ticker-item" title={item.label + " · Giá bán lẻ Petrolimex vùng 1, áp dụng từ 10/12/2026"}>
-            <span className="market-ticker-label">{item.label}</span>
+            <span className="market-ticker-label"><span className="market-ticker-icon-wrap">{item.id === "diesel" ? <Droplet aria-hidden className="market-ticker-icon market-ticker-icon--oil" /> : <Fuel aria-hidden className="market-ticker-icon market-ticker-icon--fuel" />}</span>{item.label}</span>
             <span className="market-ticker-reading">
               <strong className="market-ticker-price">{new Intl.NumberFormat("vi-VN").format(item.price)}</strong>
               <FuelChange value={item.change} />
