@@ -1742,3 +1742,99 @@ body::after{content:none}
     padding-inline:.12rem !important;
   }
 }
+
+
+/* Final user-requested nav balance: labels stay regular; only a black underline marks hover/active. */
+.site-shell > header .eco-glass-nav {
+  box-sizing:border-box !important;
+  width:100% !important;
+  margin-inline:0 !important;
+  padding:0 !important;
+  min-height:3.1rem !important;
+  display:grid !important;
+  align-items:stretch !important;
+  background:rgba(255,255,255,.84) !important;
+  border:1px solid rgba(32,63,85,.16) !important;
+  border-radius:.5rem !important;
+  box-shadow:0 3px 12px rgba(24,43,54,.07),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(125%) !important;
+  backdrop-filter:blur(16px) saturate(125%) !important;
+}
+.site-shell > header .eco-glass-nav > div:first-child {
+  box-sizing:border-box !important;
+  min-height:3.1rem !important;
+  align-items:stretch !important;
+  padding-inline:1.25rem !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"] {
+  box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  align-self:stretch !important;
+  min-height:3.1rem !important;
+  height:auto !important;
+  padding:0 .12rem !important;
+  color:#46515a !important;
+  background:transparent !important;
+  border:0 !important;
+  border-bottom:2px solid transparent !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  font-family:"Be Vietnam Pro",Arial,sans-serif !important;
+  font-size:.86rem !important;
+  font-weight:500 !important;
+  letter-spacing:-.018em !important;
+  line-height:1 !important;
+  transition:border-color .16s ease !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:hover,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"] {
+  color:#46515a !important;
+  font-weight:500 !important;
+  background:transparent !important;
+  border-bottom:2px solid #171717 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link::before,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link::after {
+  display:none !important;
+  content:none !important;
+}
+.site-shell .eco-glass-nav .eco-nav-separator { color:rgba(54,83,99,.25) !important; }
+.site-shell .eco-glass-nav .eco-nav-group-divider {
+  display:block !important;
+  width:1px !important;
+  height:1.45rem !important;
+  flex:0 0 1px !important;
+  background:rgba(32,42,49,.25) !important;
+}
+@media (min-width:768px) {
+  .site-shell > header .eco-glass-nav { padding-inline:0 !important; }
+  .site-shell > header .eco-glass-nav > div:first-child { padding-inline:1.25rem !important; }
+}
+@media (max-width:767px) {
+  .site-shell > div.sticky .eco-glass-nav {
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-height:2.8rem !important;
+    padding:0 !important;
+    background:rgba(255,255,255,.84) !important;
+    border:0 !important;
+    border-top:1px solid rgba(32,63,85,.12) !important;
+    border-bottom:1px solid rgba(32,63,85,.12) !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+  }
+  .site-shell > div.sticky .eco-glass-nav > div:first-child {
+    min-height:2.8rem !important;
+    padding-inline:1rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link,
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type,
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"] {
+    min-height:2.8rem !important;
+    font-size:.78rem !important;
+  }
+}
