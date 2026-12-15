@@ -1181,3 +1181,48 @@ body::after{content:none}
     font-weight:900 !important;
   }
 }
+
+
+/* Navigation alignment correction: keep every section on one centered baseline. */
+@media (min-width:768px) {
+  .site-shell .eco-glass-nav {
+    display:flex !important;
+    align-items:center !important;
+    min-height:3.55rem !important;
+    padding-block:.2rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child {
+    display:flex !important;
+    flex:1 1 auto !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:clamp(.45rem,1vw,.9rem) !important;
+    min-width:0 !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    padding-block:0 !important;
+    scrollbar-width:none;
+  }
+  .site-shell .eco-glass-nav > div:first-child::-webkit-scrollbar { display:none; }
+  .site-shell .eco-glass-nav > div:first-child > a {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    height:2.55rem !important;
+    padding:0 .12rem !important;
+    font-size:1.02rem !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a:nth-of-type(1) {
+    height:2.55rem !important;
+    font-size:1.2rem !important;
+    line-height:1 !important;
+  }
+  .site-shell .eco-glass-nav .eco-nav-separator {
+    align-self:center !important;
+    line-height:1 !important;
+  }
+}
