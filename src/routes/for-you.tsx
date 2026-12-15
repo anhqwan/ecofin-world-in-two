@@ -74,21 +74,21 @@ function ForYouPage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1080px] px-4 py-10 sm:px-8 sm:py-14">
-      <header className="border-b-2 border-ink pb-6">
-        <p className="kicker flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" /> ECOFIN PERSONAL</p>
-        <h1 className="mt-3 font-display text-4xl font-bold italic text-ink sm:text-5xl">Dành riêng cho bạn</h1>
-        <p className="mt-3 max-w-2xl font-serif text-lg leading-relaxed text-slate">Bảng tin được tuyển chọn theo lĩnh vực, doanh nghiệp và xu hướng bạn muốn theo dõi.</p>
+    <main className="mx-auto max-w-[1080px] px-4 py-4 sm:px-8 sm:py-6">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-ink/70 pb-2.5">
+        <p className="kicker flex items-center gap-1.5 text-[0.58rem]"><Sparkles className="h-3 w-3" /> ECOFIN PERSONAL</p>
+        <h1 className="font-display text-base font-semibold tracking-tight text-ink sm:text-lg">Dành riêng cho bạn</h1>
+        <p className="max-w-2xl font-serif text-xs leading-relaxed text-slate sm:text-sm">Bảng tin được tuyển chọn theo lĩnh vực, doanh nghiệp và xu hướng bạn muốn theo dõi.</p>
       </header>
       {!ready ? <p className="py-12 font-serif text-slate">{t.reader.loading}</p> : !user ? (
-        <section className="mt-8 border border-border bg-ice/50 p-6 sm:p-8">
+        <section className="mt-4 border border-border bg-ice/50 p-6 sm:p-8">
           <h2 className="font-display text-2xl font-semibold text-ink">Đăng nhập để cá nhân hoá bảng tin</h2>
           <p className="mt-2 max-w-xl font-serif leading-relaxed text-slate">Sở thích được lưu trong tài khoản EcoFin và đồng bộ trên các thiết bị.</p>
           <Button asChild className="mt-5 rounded-none"><Link to="/auth">Đăng nhập / Tạo tài khoản <ArrowUpRight className="ml-2 h-4 w-4" /></Link></Button>
         </section>
       ) : (
         <>
-          <section className="mt-8 border border-border p-5 sm:p-7">
+          <section className="mt-4 border border-border p-5 sm:p-7">
             <p className="kicker flex items-center gap-2"><Settings2 className="h-3.5 w-3.5" /> THIẾT LẬP SỞ THÍCH</p>
             <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2"><h2 className="font-display text-2xl font-semibold text-ink">Bạn muốn theo dõi điều gì?</h2><span className="meta">{selected.length}/12 chủ đề</span></div>
             <p className="meta mt-1">Chọn tối đa 12 chủ đề. Có thể thêm chủ đề riêng và chỉnh sửa bất cứ lúc nào.</p>
@@ -102,7 +102,7 @@ function ForYouPage() {
             <form onSubmit={addCustom} className="mt-5 flex max-w-xl gap-2"><Input value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="Thêm chủ đề: Bitcoin, Apple, logistics..." maxLength={60} className="h-11 rounded-none" /><Button type="submit" variant="outline" className="h-11 rounded-none">Thêm</Button></form>
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5"><Button disabled={save.isPending} onClick={() => save.mutate(selected)} className="rounded-none">{save.isPending ? "Đang lưu..." : "Lưu sở thích"}</Button>{save.isSuccess && <span className="meta text-emerald-700" role="status">Đã lưu vào tài khoản</span>}{(save.isError || prefs.isError) && <span className="meta text-destructive" role="alert">Không thể lưu hoặc tải sở thích. Hãy thử lại.</span>}</div>
           </section>
-          <section className="mt-10">
+          <section className="mt-5">
             <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3"><div><p className="kicker">YOUR NEWS DESK</p><h2 className="mt-1 font-display text-2xl font-bold text-ink">Bản tin của bạn</h2></div>{prefs.data?.interests.length ? <span className="meta">{prefs.data.interests.length} chủ đề đang theo dõi</span> : null}</div>
             {!prefs.data?.interests.length ? <p className="py-10 font-serif text-slate">Chọn và lưu ít nhất một chủ đề để EcoFin xây dựng bảng tin cho bạn.</p> : news.isPending ? <p className="py-10 font-serif text-slate">Đang tìm tin theo sở thích của bạn…</p> : news.isError ? <p className="py-10 font-serif text-destructive">Chưa thể tải bảng tin cá nhân. Vui lòng thử lại.</p> : !news.data?.length ? <p className="py-10 font-serif text-slate">Chưa tìm thấy tin phù hợp. Thử thêm hoặc đổi chủ đề.</p> : <div className="divide-y divide-border">{news.data.map((item) => <article key={item.id} className="grid gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start"><div><a href={item.url} target="_blank" rel="noreferrer" className="font-display text-xl font-semibold leading-snug text-ink hover:text-cobalt">{item.title} <ArrowUpRight className="inline h-4 w-4" /></a>{item.description && <p className="mt-2 line-clamp-2 font-serif text-[0.96rem] leading-relaxed text-slate">{item.description}</p>}</div><p className="meta whitespace-nowrap">{item.source} · {new Date(item.publishedAt).toLocaleDateString("vi-VN")}</p></article>)}</div>}
             <p className="meta mt-4 border-t border-border pt-3">Bảng tin hiện dựa trên chủ đề bạn chọn và kết quả tìm kiếm tin mới. EcoFin chưa tự học từ lịch sử đọc hoặc hành vi nhấp chuột.</p>

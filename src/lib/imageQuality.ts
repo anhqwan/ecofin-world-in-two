@@ -30,17 +30,17 @@ export function chooseAdequateLead(
   canUseImage: (item: NewsItem) => boolean = () => true,
 ): NewsItem | undefined {
   const current = rankedItems[0];
-  if (!current?.image) return current;
+  if (!current) return undefined;
 
-  const currentSize = measurements[current.image];
-  if (canUseImage(current) && (!currentSize || imageMeetsSlot(currentSize, minimum))) {
-    return current;
-  }
+  const hasUsableLeadImage = (item: NewsItem) => {
+    if (!item.image || !canUseImage(item)) return false;
+    const size = measurements[item.image];
+    // Unknown dimensions are allowed while the browser is still measuring the URL.
+    return size === undefined || imageMeetsSlot(size, minimum);
+  };
 
-  return (
-    rankedItems.slice(1).find((item) => {
-      if (!item.image || !canUseImage(item)) return false;
-      return imageMeetsSlot(measurements[item.image], minimum);
-    }) ?? current
-  );
+  if (hasUsableLeadImage(current)) return current;
+
+  // If no replacement has a confirmed usable image, retain the ranked lead.
+  return rankedItems.find(hasUsableLeadImage) ?? current;
 }

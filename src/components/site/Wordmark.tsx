@@ -17,7 +17,7 @@ export function Wordmark({
       className={`relative inline-block font-display font-bold leading-[0.9] tracking-[-0.045em] ${cls} ${className}`}
     >
       <span className="wordmark-glass wordmark-crystal-text">
-        Eco<span className="italic font-semibold">Fin</span>
+        Eco<span className="not-italic font-semibold">Fin</span>
       </span>
     </span>
   );

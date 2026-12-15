@@ -2,21 +2,18 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Search, X, MessageSquare } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n/context";
-import { formatLongDay } from "@/lib/i18n/format";
 import { CATEGORIES } from "@/lib/news/sources";
-import { useNow } from "@/lib/news/time";
 import { Wordmark } from "./Wordmark";
 import { ReaderEntry } from "./ReaderEntry";
 import { MarketTicker } from "./MarketTicker";
 
 const navCls =
-  "relative shrink-0 whitespace-nowrap py-2.5 font-sans text-[0.64rem] font-semibold uppercase tracking-[0.07em] text-slate transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt/70 after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3 lg:text-[0.68rem] lg:tracking-[0.075em]";
+  "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.88rem] font-medium uppercase tracking-[0.045em] text-ink transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-ink after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.98rem] lg:tracking-[0.035em]";
 const activeCls = { className: "text-ink after:scale-x-100" };
 
 
 export function Header() {
-  const now = useNow();
-  const { lang, t, catLabel } = useLang();
+  const { t, catLabel } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -70,16 +67,6 @@ export function Header() {
 
   return (
     <>
-      {/* Desktop market and account utility rail */}
-      <div className="hidden items-center gap-4 border-b border-border/70 px-5 py-2 md:grid md:grid-cols-[minmax(0,1fr)_auto]">
-        <MarketTicker />
-        <div className="flex shrink-0 items-center gap-4">
-          <ReaderEntry />
-          <Link to="/sources" className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.08em] text-slate transition-colors hover:text-cobalt">
-            {t.nav.sources}
-          </Link>
-        </div>
-      </div>
       {/* Compact sticky mobile bar (< md) */}
       <div className="sticky top-0 z-30 border-b border-white/60 bg-[rgba(255,253,249,0.82)] shadow-[0_4px_18px_rgba(54,75,91,0.05)] backdrop-blur-xl md:hidden">
         <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5">
@@ -111,14 +98,14 @@ export function Header() {
         <nav aria-label={t.nav.sectionsAria} className="eco-glass-nav border-t border-transparent">
           <div
             ref={stripRef}
-            className="nav-fade flex gap-5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="nav-fade flex gap-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
-            <a href="/feedback" className={navCls}>Cộng đồng</a>
+            <Link to="/feedback" className={navCls} activeProps={activeCls}>Cộng đồng</Link>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -136,31 +123,30 @@ export function Header() {
 
       {/* Full editorial masthead (md+) */}
       <header className="mx-auto hidden w-full px-0 md:block">
-        <div className="flex items-center justify-between border-b border-border/50 px-5 py-1.5 font-sans text-[0.58rem] uppercase tracking-[0.1em] text-slate sm:px-8">
-          <span>{now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}</span>
-          <span>{t.fromFeeds}</span>
-        </div>
-        <div className="relative pb-4 pt-3 text-center lg:pb-4 lg:pt-3">
-          <Link to="/" aria-label={t.nav.homeAria} className="inline-block">
-            <Wordmark size="lg" />
-          </Link>
-          <p className="mx-auto mt-2 flex max-w-xl items-center justify-center gap-3 font-serif text-[0.88rem] italic text-slate">
-            <span aria-hidden className="h-px w-8 bg-cobalt" />
-            {t.tagline}
-            <span aria-hidden className="h-px w-8 bg-cobalt" />
-          </p>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 pb-4 pt-4 sm:px-8 lg:gap-5">
+          <div className="masthead-market min-w-0">
+            <MarketTicker />
+          </div>
+          <div className="flex min-w-0 flex-col items-end gap-0.5 text-right">
+            <Link to="/" aria-label={t.nav.homeAria} className="inline-flex shrink-0 items-center">
+              <Wordmark size="md" />
+            </Link>
+            <p className="max-w-[15rem] font-serif text-[0.68rem] italic leading-snug text-slate sm:text-[0.74rem]">
+              {t.tagline}
+            </p>
+          </div>
         </div>
         <nav
           aria-label={t.nav.sectionsAria}
-          className="eco-glass-nav mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"
+          className="eco-glass-nav mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border/70 px-5 sm:px-8"
         >
-          <div className="-mb-px flex min-w-0 items-center justify-between gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:justify-center lg:gap-6">
+          <div className="-mb-px flex min-w-0 items-center justify-start gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:gap-5">
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
-            <a href="/feedback" className={navCls}>Cộng đồng</a>
+            <Link to="/feedback" className={navCls} activeProps={activeCls}>Cộng đồng</Link>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -173,14 +159,23 @@ export function Header() {
               </Link>
             ))}
           </div>
-          <Link
-            to="/search"
-            search={{ q: "" }}
-            aria-label={t.nav.searchAria}
-            className="shrink-0 rounded-full p-2 text-slate transition-colors hover:bg-ice hover:text-cobalt"
-          >
-            <Search className="h-4 w-4" />
-          </Link>
+          <div className="flex shrink-0 items-center gap-3">
+            <span aria-hidden className="eco-nav-group-divider" />
+            <Link to="/sources" className="whitespace-nowrap font-sans text-[0.62rem] font-semibold uppercase tracking-[0.06em] text-slate transition-colors hover:text-cobalt">
+              {t.nav.sources}
+            </Link>
+            <div className="scale-[0.88] origin-right">
+              <ReaderEntry compact />
+            </div>
+            <Link
+              to="/search"
+              search={{ q: "" }}
+              aria-label={t.nav.searchAria}
+              className="shrink-0 rounded-full p-2 text-slate transition-colors hover:bg-ice hover:text-cobalt"
+            >
+              <Search className="h-4 w-4" />
+            </Link>
+          </div>
         </nav>
       </header>
 
@@ -222,7 +217,7 @@ export function Header() {
                 {t.nav.latest}
               </Link>
               <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
-            {CATEGORIES.map((c) => (
+              {CATEGORIES.map((c) => (
                 <Link
                   key={c.id}
                   to="/section/$category"
@@ -247,7 +242,7 @@ export function Header() {
                 >
                   {t.nav.sourcesMethod}
                 </Link>
-                <a href="/feedback" className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-slate hover:text-cobalt">Cộng đồng & góp ý</a>
+                <Link to="/feedback" className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-slate hover:text-cobalt" activeProps={{ className: "text-ink underline decoration-2 underline-offset-4" }}>Cộng đồng & góp ý</Link>
               </div>
             </nav>
           </div>

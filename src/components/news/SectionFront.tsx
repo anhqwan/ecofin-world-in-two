@@ -49,25 +49,23 @@ export function SectionFront({
     <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
       <Freshness meta={meta} />
 
-      <header className="mt-7 grid gap-4 border-b-2 border-ink pb-6 sm:mt-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-        <div className="min-w-0">
-          <p className="kicker">{t.section.kicker}</p>
-          <h1 className="mt-2 text-[clamp(2.25rem,6vw,4.4rem)] font-bold italic leading-[0.98] tracking-[-0.03em] text-ink">
+      <header className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-1 border-b border-ink/25 pb-2.5 sm:mt-4">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
+          <p className="kicker text-[0.58rem]">{t.section.kicker}</p>
+          <h1 className="text-[1.15rem] font-semibold leading-tight tracking-[-0.015em] text-ink sm:text-[1.25rem]">
             {catLabel(category)}
           </h1>
-          <p className="mt-3 max-w-2xl font-serif text-[1.05rem] leading-relaxed text-slate">
+          <p className="max-w-2xl text-[0.78rem] leading-snug text-slate sm:text-[0.84rem]">
             {catIntro(category)}
           </p>
         </div>
-        <p className="meta sm:text-right">
-          {t.section.count(raw.length)}
-          <br />
-          {t.section.newestFirst}
+        <p className="meta text-[0.62rem] sm:text-right">
+          {t.section.count(raw.length)} · {t.section.newestFirst}
         </p>
       </header>
 
       {!lead ? (
-        <div className="mt-10">
+        <div className="mt-5">
           <EmptyNews message={t.home.empty} />
         </div>
       ) : (
@@ -75,7 +73,7 @@ export function SectionFront({
           {/* Section lead + category-specific secondary treatment */}
           <section
             aria-label={t.section.featured}
-            className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border"
+            className="mt-4 grid gap-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border sm:mt-5"
           >
             <div className="lg:pr-10">
               <LeadStory item={lead} now={now} showCategory={false} />

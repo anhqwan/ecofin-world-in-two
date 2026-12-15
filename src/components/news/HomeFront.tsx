@@ -24,6 +24,7 @@ import {
   SecondaryStory,
   StoryLink,
   StoryMeta,
+  StoryImage,
   StoryRow,
 } from "./Story";
 
@@ -46,7 +47,7 @@ function SectionRule({
           <span aria-hidden className="h-1.5 w-8 rounded-full bg-sky/80 shadow-[0_0_10px_rgba(125,190,220,.35)]" />
           ECOFIN / THE DESK
         </p>
-        <h2 id={id} className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.045em] text-ink sm:text-[2.15rem]">
+        <h2 id={id} className="font-display text-[1.95rem] font-bold leading-none tracking-[-0.045em] text-ink sm:text-[2.4rem]">
           {title}
         </h2>
       </div>
@@ -75,19 +76,19 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const items = dedupeImages(displayOrder, new Set(), raw);
   const displayById = new Map(items.map((item) => [item.id, item]));
   const rankedTop = selection.top.map((item) => displayById.get(item.id) ?? item);
-  const candidateImages = rankedTop.flatMap((item) => [item.image, item.imageOriginal]);
+  const leadCandidates = [
+    ...rankedTop,
+    ...items.filter((item) => !selection.topIds.has(item.id) && Boolean(item.image)),
+  ];
+  const candidateImages = leadCandidates.flatMap((item) => [item.image, item.imageOriginal]);
   const measurements = useImageDimensions(candidateImages);
   const lead = chooseAdequateLead(
-    rankedTop,
+    leadCandidates,
     measurements,
     LEAD_IMAGE_MIN,
     (item) => !item.sourceId.startsWith("cafef-"),
   );
   const heroItem = lead ? { ...lead } : undefined;
-  if (heroItem?.sourceId.startsWith("cafef-")) {
-    delete heroItem.image;
-    delete heroItem.imageOriginal;
-  }
   const leadSize = heroItem?.image ? measurements[heroItem.image] : undefined;
   const leadOriginalSize = heroItem?.imageOriginal
     ? measurements[heroItem.imageOriginal]
@@ -105,6 +106,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const side = orderedRemainder.slice(0, 2);
   const ranked = orderedRemainder.slice(2);
   const used = new Set<string>(selection.topIds);
+  if (lead?.id) used.add(lead.id);
 
   const takeCategory = (cat: CategoryId, count: number) => {
     const list = items.filter((i) => i.category === cat && !used.has(i.id)).slice(0, count);
@@ -119,6 +121,15 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const marketStories = takeCategory("markets", 4);
 
   const latest = items.filter((i) => !used.has(i.id));
+  const dailyPicks = items
+    .filter(
+      (item) =>
+        !selection.topIds.has(item.id) &&
+        item.id !== lead?.id &&
+        Boolean(item.image || item.imageOriginal),
+    )
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .slice(0, 3);
 
   return (
     <div className="mx-auto w-full max-w-[1160px] px-0">
@@ -131,19 +142,47 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
       ) : (
         <>
           {/* TOP STORIES — automatic recency ranking with a source cap */}
-          <section aria-labelledby="top-stories-h" className="mt-7 sm:mt-8">
+          <section aria-labelledby="top-stories-h" className="eco-top-stories mt-3 sm:mt-4">
             <div className="eco-feature-heading">
               <div className="eco-feature-heading-main">
-                <span className="eco-feature-monogram" aria-hidden="true">EF</span>
                 <div className="min-w-0">
                   <p className="eco-feature-kicker">ECOFIN / THE DESK</p>
-                  <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-2.5 rounded-sm border border-[#8f1422] bg-[#c51f32] px-3.5 py-2 font-sans text-[0.78rem] font-black uppercase tracking-[0.2em] text-white shadow-[0_5px_16px_rgba(197,31,50,.28)] ring-1 ring-[#c51f32]/20" aria-label="Đang cập nhật trực tiếp">
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-90 motion-reduce:animate-none" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_0_2px_rgba(255,255,255,.25)]" />
+                      </span>
+                      LIVE
+                    </span>
+                    <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>
+                  </div>
                 </div>
               </div>
-              <p className="eco-feature-note">{t.home.topStoriesNote}</p>
+            {dailyPicks.length > 0 && (
+              <div className="eco-picks-strip" aria-label="Gợi ý tin đọc hôm nay">
+                {dailyPicks.map((item) => (
+                  <article key={item.id} className="eco-pick-card">
+                    <div className="eco-pick-copy">
+                      <span className="eco-pick-category">{catLabel(item.category)}</span>
+                      <h3 className="eco-pick-title">
+                        <StoryLink item={item}>{item.title}</StoryLink>
+                      </h3>
+                    </div>
+                    <StoryImage
+                      item={item}
+                      ratio="1 / 1"
+                      className="eco-pick-image"
+                      minWidth={100}
+                      minHeight={100}
+                    />
+                  </article>
+                ))}
+              </div>
+            )}
             </div>
             <div className="eco-feature-rule" aria-hidden="true"><span>✦</span></div>
-            <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
+            <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
               <div className="lg:pr-10">
                 <LeadStory item={heroItem} now={now} asH1 editorial showImageCredit={showLeadCredit} />
               </div>
@@ -178,7 +217,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {ranked.length > 0 && (
             <section
               aria-labelledby="also-h"
-              className="mt-9 border-y border-cobalt/25 bg-white/75 px-5 py-6 sm:mt-10 sm:px-8 sm:py-7"
+              className="mt-6 border-y border-cobalt/25 bg-white/75 px-5 py-5 sm:mt-7 sm:px-8 sm:py-6"
             >
               <h2 id="also-h" className="label-caps mb-6 text-navy">
                 {t.home.alsoLeading}
@@ -197,12 +236,12 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {(vietnamStories.length > 0 || economyStories.length > 0) && (
             <section
               aria-label={t.home.desksHeading}
-              className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border"
+              className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border"
             >
               {vietnamStories.length > 0 && (
                 <div className="lg:pr-10">
                   <SectionRule id="desk-vietnam" title={catLabel("vietnam")} toCategory="vietnam" />
-                  <div className="mt-6 grid gap-7 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-5 sm:grid-cols-2">
                     {vietnamStories[0] && (
                       <div className="sm:col-span-2">
                         <SecondaryStory
@@ -231,7 +270,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
               {economyStories.length > 0 && (
                 <div className="lg:pl-10">
                   <SectionRule id="desk-economy" title={catLabel("economy")} toCategory="economy" />
-                  <div className="mt-6 space-y-6">
+                  <div className="mt-4 space-y-5">
                     {economyStories[0] && <FeatureTextStory item={economyStories[0]} now={now} />}
                     {economyStories.slice(1).map((s) => (
                       <article key={s.id} className="border-t border-border pt-5">
@@ -254,9 +293,9 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
           {/* WORLD — wide visual strip */}
           {worldStories.length > 0 && (
-            <section aria-labelledby="desk-world" className="mt-10 lg:mt-12">
+            <section aria-labelledby="desk-world" className="mt-6 lg:mt-8">
               <SectionRule id="desk-world" title={catLabel("world")} toCategory="world" />
-              <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
+              <div className="mt-4 grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
                 {worldStories.map((s) => (
                   <div key={s.id} className="md:px-6 md:first:pl-0 md:last:pr-0">
                     <SecondaryStory item={s} now={now} ratio="16 / 10" showCategory={false} />
@@ -273,11 +312,11 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
           {/* FINANCE + BUSINESS & MARKETS — dense numbered desks */}
           {(financeStories.length > 0 || marketStories.length > 0) && (
-            <section className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-border">
+            <section className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-border">
               {financeStories.length > 0 && (
                 <div className="lg:pr-10">
                   <SectionRule id="desk-finance" title={catLabel("finance")} toCategory="finance" />
-                  <div className="mt-5">
+                  <div className="mt-4">
                     {financeStories.map((s, idx) => (
                       <DenseNumberedRow key={s.id} item={s} now={now} n={idx + 1} />
                     ))}
@@ -300,12 +339,12 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {/* PERSONALIZED NEWS — account-based preferences */}
           <section
             aria-labelledby="for-you-h"
-            className="mt-10 border-y border-cobalt/30 bg-[#e8eef5]/85 px-5 py-6 sm:mt-12 sm:px-8 sm:py-7"
+            className="mt-6 border-y border-cobalt/30 bg-[#e8eef5]/85 px-5 py-5 sm:mt-8 sm:px-8 sm:py-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="kicker">ECOFIN PERSONAL</p>
-                <h2 id="for-you-h" className="mt-2 font-display text-[1.5rem] font-bold italic text-ink sm:text-[1.75rem]">
+                <h2 id="for-you-h" className="mt-2 font-display text-[1.75rem] font-bold italic text-ink sm:text-[2rem]">
                   Dành riêng cho bạn
                 </h2>
                 <p className="meta mt-2 max-w-xl">Theo dõi các chủ đề, doanh nghiệp và xu hướng bạn quan tâm — đồng bộ theo tài khoản EcoFin.</p>
@@ -320,11 +359,11 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {latest.length > 0 && (
             <section
               aria-labelledby="latest-h"
-              className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]"
+              className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]"
             >
               <div>
                 <SectionRule id="latest-h" title={t.home.latest} />
-                <div className="mt-6">
+                <div className="mt-4">
                   {latest.map((s) => (
                     <StoryRow key={s.id} item={s} now={now} showCategory />
                   ))}
