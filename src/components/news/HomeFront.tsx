@@ -76,10 +76,14 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const items = dedupeImages(displayOrder, new Set(), raw);
   const displayById = new Map(items.map((item) => [item.id, item]));
   const rankedTop = selection.top.map((item) => displayById.get(item.id) ?? item);
-  const candidateImages = rankedTop.flatMap((item) => [item.image, item.imageOriginal]);
+  const leadCandidates = [
+    ...rankedTop,
+    ...items.filter((item) => !selection.topIds.has(item.id) && Boolean(item.image)),
+  ];
+  const candidateImages = leadCandidates.flatMap((item) => [item.image, item.imageOriginal]);
   const measurements = useImageDimensions(candidateImages);
   const lead = chooseAdequateLead(
-    rankedTop,
+    leadCandidates,
     measurements,
     LEAD_IMAGE_MIN,
     (item) => !item.sourceId.startsWith("cafef-"),
@@ -102,6 +106,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
   const side = orderedRemainder.slice(0, 2);
   const ranked = orderedRemainder.slice(2);
   const used = new Set<string>(selection.topIds);
+  if (lead?.id) used.add(lead.id);
 
   const takeCategory = (cat: CategoryId, count: number) => {
     const list = items.filter((i) => i.category === cat && !used.has(i.id)).slice(0, count);
@@ -117,7 +122,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
   const latest = items.filter((i) => !used.has(i.id));
   const dailyPicks = items
-    .filter((item) => !selection.topIds.has(item.id))
+    .filter((item) => !selection.topIds.has(item.id) && item.id !== lead?.id)
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
     .slice(0, 3);
 
