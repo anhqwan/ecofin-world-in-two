@@ -36,13 +36,11 @@ export function chooseAdequateLead(
     if (!item.image || !canUseImage(item)) return false;
     const size = measurements[item.image];
     // Unknown dimensions are allowed while the browser is still measuring the URL.
-    return !size || imageMeetsSlot(size, minimum);
+    return size === undefined || imageMeetsSlot(size, minimum);
   };
 
   if (hasUsableLeadImage(current)) return current;
 
-  // Never leave the opening story without an image when another ranked story has one.
-  return rankedItems.find(hasUsableLeadImage) ??
-    rankedItems.find((item) => Boolean(item.image && canUseImage(item))) ??
-    current;
+  // If no replacement has a confirmed usable image, retain the ranked lead.
+  return rankedItems.find(hasUsableLeadImage) ?? current;
 }
