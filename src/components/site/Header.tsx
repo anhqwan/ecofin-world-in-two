@@ -10,7 +10,7 @@ import { ReaderEntry } from "./ReaderEntry";
 import { MarketTicker } from "./MarketTicker";
 
 const navCls =
-  "relative shrink-0 whitespace-nowrap py-3 font-sans text-[0.7rem] font-bold uppercase tracking-[0.12em] text-slate transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-center after:scale-x-0 after:rounded-full after:bg-sky/50 after:blur-[1px] after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3.5 lg:text-[0.78rem] lg:tracking-[0.11em]";
+  "relative shrink-0 whitespace-nowrap py-2.5 font-sans text-[0.64rem] font-semibold uppercase tracking-[0.07em] text-slate transition-colors hover:text-ink eco-nav-link after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:scale-x-0 after:rounded-full after:bg-cobalt/70 after:transition-transform after:duration-300 hover:after:scale-x-100 lg:py-3 lg:text-[0.68rem] lg:tracking-[0.075em]";
 const activeCls = { className: "text-ink after:scale-x-100" };
 
 
@@ -70,6 +70,16 @@ export function Header() {
 
   return (
     <>
+      {/* Desktop market and account utility rail */}
+      <div className="hidden items-center gap-4 border-b border-border/70 px-5 py-2 md:grid md:grid-cols-[minmax(0,1fr)_auto]">
+        <MarketTicker />
+        <div className="flex shrink-0 items-center gap-4">
+          <ReaderEntry />
+          <Link to="/sources" className="font-sans text-[0.65rem] font-bold uppercase tracking-[0.08em] text-slate transition-colors hover:text-cobalt">
+            {t.nav.sources}
+          </Link>
+        </div>
+      </div>
       {/* Compact sticky mobile bar (< md) */}
       <div className="sticky top-0 z-30 border-b border-white/60 bg-[rgba(255,253,249,0.82)] shadow-[0_4px_18px_rgba(54,75,91,0.05)] backdrop-blur-xl md:hidden">
         <div className="mx-auto grid max-w-[1240px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5">
@@ -126,19 +136,11 @@ export function Header() {
 
       {/* Full editorial masthead (md+) */}
       <header className="mx-auto hidden w-full px-0 md:block">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border-b border-border/80 px-5 py-2.5 font-sans text-[0.62rem] uppercase tracking-[0.14em] text-slate sm:px-8">
-          <span className="truncate">
-            {now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}
-          </span>
-          <span className="text-center">{t.fromFeeds}</span>
-          <div className="flex items-center justify-end gap-4">
-            <ReaderEntry />
-            <Link to="/sources" className="transition-colors hover:text-cobalt">
-              {t.nav.sources}
-            </Link>
-          </div>
+        <div className="flex items-center justify-between border-b border-border/50 px-5 py-1.5 font-sans text-[0.58rem] uppercase tracking-[0.1em] text-slate sm:px-8">
+          <span>{now ? formatLongDay(new Date(now).toISOString(), lang) : t.mastheadFallbackDate}</span>
+          <span>{t.fromFeeds}</span>
         </div>
-        <div className="relative pb-6 pt-5 text-center lg:pb-6 lg:pt-5">
+        <div className="relative pb-4 pt-3 text-center lg:pb-4 lg:pt-3">
           <Link to="/" aria-label={t.nav.homeAria} className="inline-block">
             <Wordmark size="lg" />
           </Link>
@@ -148,12 +150,11 @@ export function Header() {
             <span aria-hidden className="h-px w-8 bg-cobalt" />
           </p>
         </div>
-        <MarketTicker />
         <nav
           aria-label={t.nav.sectionsAria}
           className="eco-glass-nav mt-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"
         >
-          <div className="-mb-px flex min-w-0 items-center justify-between gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:justify-center lg:gap-9">
+          <div className="-mb-px flex min-w-0 items-center justify-between gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:justify-center lg:gap-6">
             <Link to="/" activeOptions={{ exact: true }} className={navCls} activeProps={activeCls}>
               {t.nav.latest}
             </Link>

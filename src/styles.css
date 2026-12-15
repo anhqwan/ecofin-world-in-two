@@ -142,7 +142,7 @@
     min-height: 100vh;
     position: relative;
     isolation: isolate;
-    background: #FFF1E6 url("/images/ecofin-oil-pastel-paper.svg") center center / cover fixed no-repeat;
+    background: #17232D;
     color: var(--color-foreground);
   }
 }
@@ -187,12 +187,12 @@
 
 
 
-/* EcoFin — full-bleed oil-pastel paper with one continuous glass editorial shell */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(250,248,243,.05),rgba(250,248,243,.12) 18%,rgba(250,248,243,.12) 82%,rgba(250,248,243,.05))}
-body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");background-size:180px 180px}
-.site-shell{position:relative;z-index:1;width:min(1320px,calc(100% - 2rem));margin:0 auto;overflow:clip;border:1px solid rgba(255,255,255,.76);border-top:0;border-radius:0 0 1.5rem 1.5rem;background:rgba(255,241,230,.78);-webkit-backdrop-filter:blur(16px) saturate(1.12);backdrop-filter:blur(16px) saturate(1.12);box-shadow:0 18px 65px rgba(39,64,82,.10),inset 0 1px 0 rgba(255,255,255,.72)}
+/* EcoFin — restrained financial-newsroom canvas and compact editorial shell */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.035),transparent 42%,rgba(0,0,0,.12))}
+body::after{content:none}
+.site-shell{position:relative;z-index:1;width:min(1320px,calc(100% - 2rem));margin:0 auto;overflow:clip;border:1px solid rgba(255,255,255,.76);border-top:0;border-radius:0 0 1.5rem 1.5rem;background:#F7F4EF;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 18px 55px rgba(0,0,0,.22)}
 .editorial-main{width:100%;margin:0;padding:clamp(1.1rem,2.3vw,2rem) clamp(.8rem,2.1vw,1.8rem) 3rem;border:0;border-top:1px solid rgba(111,145,164,.16);border-radius:0;background:transparent;box-shadow:none}
-.eco-glass-nav{border:1px solid rgba(255,255,255,.82)!important;border-radius:.75rem;padding:.05rem .6rem;background:rgba(255,241,230,.78);-webkit-backdrop-filter:blur(14px) saturate(1.16);backdrop-filter:blur(14px) saturate(1.16);box-shadow:0 5px 18px rgba(58,84,103,.075),inset 0 1px 0 rgba(255,255,255,.8)}
+.eco-glass-nav{border:1px solid rgba(23,35,45,.14)!important;border-radius:.35rem;padding:0 .45rem;background:#EEE8E0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .eco-nav-link::after{left:22%!important;right:22%!important;bottom:.22rem!important;height:4px!important;border-radius:999px;background:rgba(111,174,205,.55)!important;filter:blur(1.5px)}
 .eco-nav-link[aria-current="page"]{color:#245a78!important}
 .eco-nav-separator{align-self:center;flex:0 0 auto;color:rgba(91,151,181,.72);font-size:.7rem;line-height:1}
@@ -203,8 +203,8 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .lang-tag{background:rgba(255,255,255,.34)!important;border-color:rgba(112,145,163,.35)!important;border-radius:.3rem;backdrop-filter:blur(6px)}
 
 /* Reference-matched centered editorial frame and market data ribbon */
-.site-shell{width:min(950px,calc(100% - 2rem))}
-.market-ticker-wrap{margin:0 auto .15rem;padding:.45rem .8rem .5rem;border:1px solid rgba(255,255,255,.76);border-radius:.8rem;background:rgba(255,241,230,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(54,75,91,.045),inset 0 1px 0 rgba(255,255,255,.75)}
+.site-shell{width:min(1320px,calc(100% - 2rem))}
+.market-ticker-wrap{margin:0 auto .15rem;padding:.45rem .8rem .5rem;border:1px solid rgba(255,255,255,.76);border-radius:.8rem;background:#E9E1D7;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .market-ticker{display:flex;align-items:center;justify-content:space-between;gap:.65rem;overflow-x:auto;scrollbar-width:none}
 .market-ticker::-webkit-scrollbar{display:none}
 .market-ticker-item{display:inline-flex;flex:0 0 auto;align-items:center;gap:.42rem;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.68rem}
@@ -224,12 +224,12 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   .site-shell { width: min(1320px, calc(100% - 3rem)); }
   .eco-glass-nav { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
   .eco-glass-nav > div { justify-content: center; gap: clamp(1rem, 2vw, 2rem); overflow-x: visible; }
-  .eco-glass-nav .eco-nav-link { font-size: .72rem; letter-spacing: .085em; }
+   .eco-glass-nav .eco-nav-link { font-size: .66rem; letter-spacing: .065em; }
 }
 @media (min-width: 768px) and (max-width: 1050px) {
   .site-shell { width: calc(100% - 1.5rem); }
   .eco-glass-nav > div { gap: .8rem; }
-  .eco-glass-nav .eco-nav-link { font-size: .64rem; letter-spacing: .045em; }
+   .eco-glass-nav .eco-nav-link { font-size: .61rem; letter-spacing: .035em; }
 }
 
 
