@@ -342,22 +342,23 @@ body::after{content:none}
 }
 .eco-feature-heading {
   display:flex;
+  flex-direction:column;
   align-items:stretch;
-  justify-content:space-between;
-  gap:1rem;
+  gap:0;
   padding-top:.25rem;
 }
 .eco-feature-heading-main {
   display:flex;
   flex:0 0 auto;
-  align-self:stretch;
+  align-self:flex-start;
   align-items:center;
-  padding-top:.45rem;
+  padding-top:.2rem;
 }
 .eco-picks-strip {
-  flex:1 1 0;
+  flex:0 0 auto;
+  width:100%;
   min-width:0;
-  margin-top:0;
+  margin-top:1rem;
   align-self:stretch;
 }
 .eco-feature-heading-main { display:flex; min-width:0; align-items:center; gap:.7rem; }
@@ -476,9 +477,9 @@ body::after{content:none}
   transform:translate(-50%,-50%);
 }
 @media(max-width:767px) {
-  .eco-feature-heading { flex-direction:column; align-items:stretch; gap:.55rem; }
+  .eco-feature-heading { flex-direction:column; align-items:stretch; gap:0; }
   .eco-feature-heading-main { align-self:flex-start; padding-top:0; }
-  .eco-picks-strip { width:100%; grid-template-columns:1fr; }
+  .eco-picks-strip { width:100%; margin-top:.75rem; grid-template-columns:1fr; }
   .eco-pick-card { min-height:6.4rem; padding:.7rem .8rem; }
   .eco-pick-card + .eco-pick-card { border-left:0; border-top:1px solid rgba(31,51,67,.14); }
   .eco-pick-image { width:5rem; height:5rem; flex-basis:5rem; }
