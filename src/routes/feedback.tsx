@@ -124,17 +124,17 @@ function FeedbackPage() {
   }
 
   return (
-    <main className="mx-auto max-w-[1040px] px-4 py-10 sm:px-8 sm:py-14">
-      <header className="border-b-2 border-ink pb-6">
-        <p className="kicker">ECOFIN COMMUNITY</p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+    <main className="mx-auto max-w-[1040px] px-4 py-4 sm:px-8 sm:py-6">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-ink/70 pb-2.5">
+        <p className="kicker text-[0.58rem]">ECOFIN COMMUNITY</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div><h1 className="font-display text-4xl font-bold italic text-ink sm:text-5xl">Góc cộng đồng</h1>
             <p className="mt-3 max-w-2xl font-serif text-lg leading-relaxed text-slate">Chia sẻ ý tưởng, báo lỗi và cùng góp phần hoàn thiện EcoFin.</p></div>
           <Button onClick={() => setShowComposer((v) => !v)} className="rounded-none bg-[#8C2638] hover:bg-[#70202f]"><Plus className="h-4 w-4" /> Gửi góp ý</Button>
         </div>
       </header>
 
-      {showComposer && <section className="mt-7 border border-border bg-white/70 p-5 sm:p-7">
+      {showComposer && <section className="mt-4 border border-border bg-white/70 p-5 sm:p-7">
         <div className="flex items-center justify-between"><div><p className="kicker">NEW DISCUSSION</p><h2 className="mt-1 font-display text-2xl font-semibold text-ink">Đăng góp ý mới</h2></div><button onClick={() => setShowComposer(false)} aria-label="Đóng" className="p-2 text-slate hover:text-ink"><X className="h-5 w-5" /></button></div>
         {!ready ? <p className="meta mt-4">Đang kiểm tra tài khoản…</p> : !user ? <div className="mt-4"><p className="font-serif text-slate">Đăng nhập để tạo bài viết và tham gia thảo luận.</p><Button asChild className="mt-3 rounded-none"><Link to="/auth">Đăng nhập / Tạo tài khoản</Link></Button></div> : <form onSubmit={submitPost} className="mt-5 space-y-4">
           <label className="block"><span className="meta mb-1 block">Tiêu đề</span><Input required minLength={8} maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ví dụ: Nên có bộ lọc tin theo ngành…" className="rounded-none" /></label>
