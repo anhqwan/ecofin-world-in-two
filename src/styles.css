@@ -857,8 +857,6 @@ body::after{content:none}
   .site-shell { width:calc(100% - 1.5rem) !important; }
   .editorial-main { padding-left:1.25rem !important; padding-right:1.25rem !important; }
 }
-.eco-feature-heading {
-
 .market-ticker-wrap .market-quote-icon,
 .market-ticker-wrap .market-glass-symbol,
 .market-ticker-wrap .market-gold-icon { display:inline-flex !important; }
