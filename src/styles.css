@@ -1579,3 +1579,74 @@ body::after{content:none}
   }
   .site-shell .eco-glass-nav .eco-nav-link::after { bottom:.06rem !important; }
 }
+
+
+/* Hard override for legacy high-specificity nav rules (especially the old first-item badge). */
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"] {
+  display:inline-flex !important;
+  position:relative !important;
+  align-items:center !important;
+  justify-content:center !important;
+  align-self:stretch !important;
+  min-height:2.65rem !important;
+  height:2.65rem !important;
+  margin:0 !important;
+  padding:0 .12rem !important;
+  color:#46515a !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  font-family:"Be Vietnam Pro",Arial,sans-serif !important;
+  font-size:.86rem !important;
+  font-weight:600 !important;
+  letter-spacing:-.018em !important;
+  line-height:1 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link::before,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type::before {
+  display:none !important;
+  content:none !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link::after,
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type::after {
+  display:block !important;
+  content:"" !important;
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:.08rem !important;
+  height:3px !important;
+  background:#171717 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  opacity:0 !important;
+  transform:scaleX(.65) !important;
+  transform-origin:center !important;
+  filter:none !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"] {
+  color:#202a31 !important;
+}
+.site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"]::after {
+  display:block !important;
+  opacity:1 !important;
+  transform:scaleX(1) !important;
+}
+.site-shell .eco-glass-nav .eco-nav-group-divider {
+  display:block !important;
+}
+@media (max-width:767px) {
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link,
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link:first-of-type,
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link[aria-current="page"] {
+    min-height:2.5rem !important;
+    height:2.5rem !important;
+    font-size:.78rem !important;
+  }
+  .site-shell .eco-glass-nav > div:first-child > a.eco-nav-link::after { bottom:.06rem !important; }
+}
