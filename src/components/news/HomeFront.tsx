@@ -134,11 +134,9 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           <section aria-labelledby="top-stories-h" className="mt-7 sm:mt-8">
             <div className="eco-feature-heading">
               <div className="eco-feature-heading-main">
-                <span className="eco-feature-monogram" aria-hidden="true">EF</span>
                 <div className="min-w-0">
                   <p className="eco-feature-kicker">ECOFIN / THE DESK</p>
                   <div className="flex flex-wrap items-center gap-3">
-                    <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>
                     <span className="inline-flex items-center gap-2.5 rounded-sm border border-[#8f1422] bg-[#c51f32] px-3.5 py-2 font-sans text-[0.78rem] font-black uppercase tracking-[0.2em] text-white shadow-[0_5px_16px_rgba(197,31,50,.28)] ring-1 ring-[#c51f32]/20" aria-label="Đang cập nhật trực tiếp">
                       <span className="relative flex h-2.5 w-2.5">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-90 motion-reduce:animate-none" />
@@ -146,6 +144,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                       </span>
                       LIVE
                     </span>
+                    <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>
                   </div>
                 </div>
               </div>
