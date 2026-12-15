@@ -2,9 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Search, X, MessageSquare } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n/context";
-import { formatLongDay } from "@/lib/i18n/format";
 import { CATEGORIES } from "@/lib/news/sources";
-import { useNow } from "@/lib/news/time";
 import { Wordmark } from "./Wordmark";
 import { ReaderEntry } from "./ReaderEntry";
 import { MarketTicker } from "./MarketTicker";
@@ -15,8 +13,7 @@ const activeCls = { className: "text-cobalt after:scale-x-100" };
 
 
 export function Header() {
-  const now = useNow();
-  const { lang, t, catLabel } = useLang();
+  const { t, catLabel } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   const stripRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
