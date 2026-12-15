@@ -379,99 +379,70 @@ body::after{content:none}
   letter-spacing:-.045em;
   line-height:1;
 }
-.eco-feature-banner {
+.eco-daily-art {
   position:relative;
-  display:flex;
-  min-width:17rem;
-  width:min(43%,30rem);
-  min-height:6.1rem;
-  align-items:center;
-  justify-content:space-between;
+  width:min(48%,34rem);
+  min-width:18rem;
+  height:8.4rem;
   overflow:hidden;
-  border:1px solid rgba(71,112,139,.24);
-  border-radius:.35rem;
-  background:linear-gradient(112deg,#e8f0f3 0%,#dce8ed 52%,#cbdce5 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 16px rgba(37,67,88,.07);
-  padding:.75rem 1rem;
+  isolation:isolate;
+  background:#e5d4b2;
+  box-shadow:0 2px 9px rgba(49,55,49,.12);
 }
-.eco-feature-banner::before {
+.eco-daily-artwork {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:saturate(.88) contrast(1.02);
+}
+.eco-daily-art::after {
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,transparent 45%,rgba(255,255,255,.24));
   content:"";
   pointer-events:none;
+  background:linear-gradient(90deg,rgba(18,31,39,.04),transparent 48%,rgba(18,31,39,.16));
 }
-.eco-feature-banner-copy {
-  position:relative;
+.eco-daily-art-caption {
+  position:absolute;
   z-index:1;
+  left:.9rem;
+  bottom:.72rem;
   display:flex;
-  min-width:0;
   flex-direction:column;
-  gap:.2rem;
+  gap:.12rem;
+  color:#fff9e9;
+  text-shadow:0 1px 5px rgba(19,31,37,.72);
 }
-.eco-feature-banner-copy span {
-  color:#477b98;
+.eco-daily-art-caption span {
   font-family:"Be Vietnam Pro",sans-serif;
-  font-size:.52rem;
+  font-size:.48rem;
   font-weight:800;
-  letter-spacing:.2em;
+  letter-spacing:.19em;
 }
-.eco-feature-banner-copy strong {
-  color:#17364a;
+.eco-daily-art-caption strong {
   font-family:"Playfair Display",Georgia,serif;
-  font-size:1.22rem;
+  font-size:1.02rem;
   font-weight:700;
-  letter-spacing:-.035em;
+  letter-spacing:.015em;
   line-height:1.05;
 }
-.eco-feature-banner-copy small {
-  color:#5e7483;
-  font-family:"Source Serif 4",Georgia,serif;
-  font-size:.66rem;
-  font-style:italic;
-}
-.eco-feature-banner-globe {
-  position:absolute;
-  top:50%;
-  right:1.1rem;
-  width:5.2rem;
-  height:5.2rem;
-  border:1px solid rgba(52,105,137,.34);
-  border-radius:50%;
-  background:repeating-linear-gradient(0deg,transparent 0 10px,rgba(56,112,145,.14) 11px 12px),repeating-linear-gradient(90deg,transparent 0 14px,rgba(56,112,145,.13) 15px 16px),radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(120,165,190,.16) 68%,rgba(47,105,139,.18));
-  box-shadow:inset -9px -5px 18px rgba(37,86,117,.12),0 0 0 7px rgba(255,255,255,.16);
-  transform:translateY(-50%);
-}
-.eco-feature-banner-globe::before,.eco-feature-banner-globe::after {
-  position:absolute;
-  inset:0.55rem 1.25rem;
-  border:1px solid rgba(52,105,137,.28);
-  border-radius:50%;
-  content:"";
-}
-.eco-feature-banner-globe::after {
-  inset:1.25rem .55rem;
-}
-.eco-feature-banner-globe span {
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:.38rem;
-  height:.38rem;
-  border-radius:50%;
-  background:#c51f32;
-  box-shadow:0 0 0 4px rgba(197,31,50,.12),0 0 14px rgba(197,31,50,.3);
-  transform:translate(-50%,-50%);
-}
-.eco-feature-banner-index {
-  position:absolute;
-  right:.55rem;
-  bottom:.35rem;
-  color:rgba(39,79,104,.58);
+.eco-daily-art-caption small {
   font-family:"Be Vietnam Pro",sans-serif;
-  font-size:.43rem;
-  font-weight:800;
+  font-size:.48rem;
   letter-spacing:.12em;
+}
+.eco-daily-art-mark {
+  position:absolute;
+  z-index:1;
+  top:.55rem;
+  right:.65rem;
+  color:rgba(255,249,233,.9);
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:.47rem;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-shadow:0 1px 5px rgba(19,31,37,.65);
 }
 .eco-feature-rule {
   position:relative;
@@ -490,13 +461,13 @@ body::after{content:none}
   transform:translate(-50%,-50%);
 }
 @media(max-width:767px) {
-  .eco-feature-heading { align-items:flex-start; }
-  .eco-feature-banner { width:44%; min-width:0; min-height:4.8rem; padding:.55rem .65rem; }
-  .eco-feature-banner-copy span { font-size:.43rem; }
-  .eco-feature-banner-copy strong { max-width:9rem; font-size:.9rem; }
-  .eco-feature-banner-copy small { max-width:8.5rem; font-size:.56rem; line-height:1.15; }
-  .eco-feature-banner-globe { right:-.5rem; width:4rem; height:4rem; opacity:.7; }
-  .eco-feature-banner-index { display:none; }
+  .eco-feature-heading { align-items:flex-start; gap:.7rem; }
+  .eco-daily-art { width:47%; min-width:0; height:6rem; }
+  .eco-daily-art-caption { left:.55rem; bottom:.48rem; }
+  .eco-daily-art-caption span { font-size:.37rem; }
+  .eco-daily-art-caption strong { font-size:.78rem; }
+  .eco-daily-art-caption small { font-size:.4rem; }
+  .eco-daily-art-mark { top:.35rem; right:.4rem; font-size:.37rem; }
   .eco-feature-title { font-size:1.55rem; }
   .eco-feature-monogram { width:1.8rem;height:1.8rem;font-size:1.65rem; }
 }
