@@ -105,7 +105,7 @@ export function Header() {
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành riêng cho bạn</Link>
-            <a href="/feedback" className={navCls}>Cộng đồng</a>
+            <Link to="/feedback" className={navCls} activeProps={activeCls}>Cộng đồng</Link>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -160,6 +160,7 @@ export function Header() {
             ))}
           </div>
           <div className="flex shrink-0 items-center gap-3">
+            <span aria-hidden className="eco-nav-group-divider" />
             <Link to="/sources" className="whitespace-nowrap font-sans text-[0.62rem] font-semibold uppercase tracking-[0.06em] text-slate transition-colors hover:text-cobalt">
               {t.nav.sources}
             </Link>
@@ -241,7 +242,7 @@ export function Header() {
                 >
                   {t.nav.sourcesMethod}
                 </Link>
-                <a href="/feedback" className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-slate hover:text-cobalt">Cộng đồng & góp ý</a>
+                <Link to="/feedback" className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-slate hover:text-cobalt" activeProps={{ className: "text-ink underline decoration-2 underline-offset-4" }}>Cộng đồng & góp ý</Link>
               </div>
             </nav>
           </div>
