@@ -136,7 +136,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
       ) : (
         <>
           {/* TOP STORIES — automatic recency ranking with a source cap */}
-          <section aria-labelledby="top-stories-h" className="mt-7 sm:mt-8">
+          <section aria-labelledby="top-stories-h" className="mt-3 sm:mt-4">
             <div className="eco-feature-heading">
               <div className="eco-feature-heading-main">
                 <div className="min-w-0">
@@ -176,7 +176,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
             )}
             </div>
             <div className="eco-feature-rule" aria-hidden="true"><span>✦</span></div>
-            <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
+            <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
               <div className="lg:pr-10">
                 <LeadStory item={heroItem} now={now} asH1 editorial showImageCredit={showLeadCredit} />
               </div>
@@ -211,7 +211,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {ranked.length > 0 && (
             <section
               aria-labelledby="also-h"
-              className="mt-9 border-y border-cobalt/25 bg-white/75 px-5 py-6 sm:mt-10 sm:px-8 sm:py-7"
+              className="mt-6 border-y border-cobalt/25 bg-white/75 px-5 py-5 sm:mt-7 sm:px-8 sm:py-6"
             >
               <h2 id="also-h" className="label-caps mb-6 text-navy">
                 {t.home.alsoLeading}
@@ -230,12 +230,12 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {(vietnamStories.length > 0 || economyStories.length > 0) && (
             <section
               aria-label={t.home.desksHeading}
-              className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border"
+              className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-0 lg:divide-x lg:divide-border"
             >
               {vietnamStories.length > 0 && (
                 <div className="lg:pr-10">
                   <SectionRule id="desk-vietnam" title={catLabel("vietnam")} toCategory="vietnam" />
-                  <div className="mt-6 grid gap-7 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-5 sm:grid-cols-2">
                     {vietnamStories[0] && (
                       <div className="sm:col-span-2">
                         <SecondaryStory
@@ -264,7 +264,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
               {economyStories.length > 0 && (
                 <div className="lg:pl-10">
                   <SectionRule id="desk-economy" title={catLabel("economy")} toCategory="economy" />
-                  <div className="mt-6 space-y-6">
+                  <div className="mt-4 space-y-5">
                     {economyStories[0] && <FeatureTextStory item={economyStories[0]} now={now} />}
                     {economyStories.slice(1).map((s) => (
                       <article key={s.id} className="border-t border-border pt-5">
@@ -287,9 +287,9 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
           {/* WORLD — wide visual strip */}
           {worldStories.length > 0 && (
-            <section aria-labelledby="desk-world" className="mt-10 lg:mt-12">
+            <section aria-labelledby="desk-world" className="mt-6 lg:mt-8">
               <SectionRule id="desk-world" title={catLabel("world")} toCategory="world" />
-              <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
+              <div className="mt-4 grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
                 {worldStories.map((s) => (
                   <div key={s.id} className="md:px-6 md:first:pl-0 md:last:pr-0">
                     <SecondaryStory item={s} now={now} ratio="16 / 10" showCategory={false} />
@@ -306,11 +306,11 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
 
           {/* FINANCE + BUSINESS & MARKETS — dense numbered desks */}
           {(financeStories.length > 0 || marketStories.length > 0) && (
-            <section className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-border">
+            <section className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-border">
               {financeStories.length > 0 && (
                 <div className="lg:pr-10">
                   <SectionRule id="desk-finance" title={catLabel("finance")} toCategory="finance" />
-                  <div className="mt-5">
+                  <div className="mt-4">
                     {financeStories.map((s, idx) => (
                       <DenseNumberedRow key={s.id} item={s} now={now} n={idx + 1} />
                     ))}
@@ -333,7 +333,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {/* PERSONALIZED NEWS — account-based preferences */}
           <section
             aria-labelledby="for-you-h"
-            className="mt-10 border-y border-cobalt/30 bg-[#e8eef5]/85 px-5 py-6 sm:mt-12 sm:px-8 sm:py-7"
+            className="mt-6 border-y border-cobalt/30 bg-[#e8eef5]/85 px-5 py-5 sm:mt-8 sm:px-8 sm:py-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -353,11 +353,11 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
           {latest.length > 0 && (
             <section
               aria-labelledby="latest-h"
-              className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]"
+              className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]"
             >
               <div>
                 <SectionRule id="latest-h" title={t.home.latest} />
-                <div className="mt-6">
+                <div className="mt-4">
                   {latest.map((s) => (
                     <StoryRow key={s.id} item={s} now={now} showCategory />
                   ))}
