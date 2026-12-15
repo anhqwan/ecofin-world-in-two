@@ -710,3 +710,26 @@ body::after{content:none}
 @media(prefers-reduced-motion:reduce) {
   .market-ticker-item { transition:none; }
 }
+
+
+/* Keep asset symbols: small, semantic and editorial rather than decorative. */
+.market-ticker-wrap .market-ticker-label {
+  display:inline-flex;
+  align-items:center;
+  gap:.32rem;
+}
+.market-ticker-wrap .market-ticker-icon {
+  display:inline-block !important;
+  width:.78rem;
+  height:.78rem;
+  flex:0 0 auto;
+  stroke-width:1.8;
+}
+.market-ticker-wrap .market-ticker-icon--gold { color:#a77a32; }
+.market-ticker-wrap .market-ticker-icon--oil { color:#526a78; }
+.market-ticker-wrap .market-ticker-icon--fuel { color:#777168; }
+.market-ticker-wrap .market-ticker-icon--currency { color:#647b70; }
+.market-ticker-wrap .market-ticker-icon--index { color:#6e7880; }
+@media(max-width:767px) {
+  .market-ticker-wrap .market-ticker-icon { width:.74rem; height:.74rem; }
+}
