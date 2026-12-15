@@ -1483,3 +1483,49 @@ body::after{content:none}
     font-size:.94rem !important;
   }
 }
+
+/* Navigation correction — light glass bar, black active underline, no special Mới nhất treatment. */
+.site-shell .eco-glass-nav {
+  position:relative !important; isolation:isolate !important;
+  background:rgba(255,255,255,.82) !important;
+  border:1px solid rgba(32,63,85,.14) !important; border-radius:.45rem !important;
+  -webkit-backdrop-filter:blur(16px) saturate(125%) !important;
+  backdrop-filter:blur(16px) saturate(125%) !important;
+  box-shadow:0 2px 9px rgba(24,43,54,.055),inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link,
+.site-shell .eco-glass-nav .eco-nav-link:first-of-type {
+  position:relative !important; display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  min-height:2.6rem !important; height:2.6rem !important; padding:0 .12rem !important;
+  color:#46515a !important; background:transparent !important; border:0 !important; border-radius:0 !important;
+  box-shadow:none !important; text-shadow:none !important;
+  font-family:"Be Vietnam Pro",Arial,sans-serif !important; font-size:.86rem !important; font-weight:600 !important;
+  letter-spacing:-.018em !important; line-height:1 !important; white-space:nowrap !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link::before { display:none !important; content:none !important; }
+.site-shell .eco-glass-nav .eco-nav-link:hover { color:#202a31 !important; background:transparent !important; }
+.site-shell .eco-glass-nav .eco-nav-link::after {
+  content:"" !important; position:absolute !important; left:0 !important; right:0 !important; bottom:.28rem !important;
+  height:2px !important; border-radius:0 !important; background:#202020 !important; box-shadow:none !important;
+  opacity:0 !important; transform:scaleX(.65) !important; transform-origin:center !important; filter:none !important;
+  transition:opacity .16s ease,transform .16s ease !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link[aria-current="page"] {
+  color:#202a31 !important; background:transparent !important; box-shadow:none !important;
+  font-family:"Be Vietnam Pro",Arial,sans-serif !important; font-size:.86rem !important;
+  font-weight:600 !important; letter-spacing:-.018em !important;
+}
+.site-shell .eco-glass-nav .eco-nav-link[aria-current="page"]::after { opacity:1 !important; transform:scaleX(1) !important; }
+.site-shell .eco-glass-nav .eco-nav-separator { color:rgba(54,83,99,.25) !important; font-size:.48rem !important; }
+.site-shell .eco-glass-nav > div:first-child { align-items:center !important; gap:clamp(.55rem,1.15vw,1.05rem) !important; }
+@media (min-width:768px) and (max-width:1050px) {
+ .site-shell .eco-glass-nav .eco-nav-link,.site-shell .eco-glass-nav .eco-nav-link:first-of-type,
+ .site-shell .eco-glass-nav .eco-nav-link[aria-current="page"] { font-size:.76rem !important; }
+}
+@media (max-width:767px) {
+ .site-shell .eco-glass-nav { border-radius:.38rem !important; padding-inline:.55rem !important; }
+ .site-shell .eco-glass-nav .eco-nav-link,.site-shell .eco-glass-nav .eco-nav-link:first-of-type,
+ .site-shell .eco-glass-nav .eco-nav-link[aria-current="page"] {
+  min-height:2.45rem !important; height:2.45rem !important; font-size:.78rem !important;
+ }
+}
