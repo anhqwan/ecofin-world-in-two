@@ -153,7 +153,6 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                   </div>
                 </div>
               </div>
-            </div>
             {dailyPicks.length > 0 && (
               <div className="eco-picks-strip" aria-label="Gợi ý tin đọc hôm nay">
                 {dailyPicks.map((item) => (
@@ -175,6 +174,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                 ))}
               </div>
             )}
+            </div>
             <div className="eco-feature-rule" aria-hidden="true"><span>✦</span></div>
             <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-0 lg:divide-x lg:divide-border">
               <div className="lg:pr-10">
