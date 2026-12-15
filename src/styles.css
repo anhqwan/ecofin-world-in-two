@@ -344,11 +344,10 @@ body::after{content:none}
 .eco-top-stories {
   position:relative;
   padding:1.05rem 1.1rem 1.2rem;
-  border-top:3px solid #315f7b;
-  border-bottom:1px solid rgba(49,95,123,.22);
-  background:
-    linear-gradient(115deg,rgba(226,237,242,.72) 0%,rgba(247,246,241,.94) 52%,rgba(239,234,222,.58) 100%);
-  box-shadow:0 5px 18px rgba(35,58,72,.055);
+  border-top:3px solid #171717;
+  border-bottom:1px solid rgba(0,0,0,.18);
+  background:#fff;
+  box-shadow:0 5px 18px rgba(0,0,0,.035);
 }
 .eco-top-stories::before {
   content:"";
@@ -367,7 +366,7 @@ body::after{content:none}
   align-items:center;
   gap:.45rem;
   margin-bottom:.35rem;
-  color:#426b80;
+  color:#222;
   font-size:.57rem;
   letter-spacing:.19em;
 }
@@ -379,16 +378,17 @@ body::after{content:none}
   background:#c51f32;
 }
 .eco-top-stories .eco-feature-title {
+  color:#111;
   font-size:clamp(2rem,3vw,2.65rem);
   letter-spacing:-.055em;
 }
 .eco-top-stories .eco-picks-strip {
-  background:rgba(255,253,249,.82);
-  border-top:1px solid rgba(49,95,123,.2);
-  border-bottom:1px solid rgba(49,95,123,.2);
+  background:rgba(255,255,255,.72);
+  border-top:1px solid rgba(0,0,0,.16);
+  border-bottom:1px solid rgba(0,0,0,.16);
 }
 .eco-top-stories .eco-pick-card {
-  background:rgba(255,253,249,.68);
+  background:rgba(255,255,255,.58);
 }
 .eco-top-stories .eco-feature-rule {
   margin-top:.75rem;
