@@ -137,7 +137,7 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
                 <span className="eco-feature-monogram" aria-hidden="true">EF</span>
                 <div className="min-w-0">
                   <p className="eco-feature-kicker">ECOFIN / THE DESK</p>
-                  <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>
+                  <div className="flex flex-wrap items-center gap-3">\n                    <h2 id="top-stories-h" className="eco-feature-title">{t.home.topStories}</h2>\n                    <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 font-sans text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-red-700" aria-label="Đang cập nhật trực tiếp">\n                      <span className="relative flex h-2 w-2">\n                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75 motion-reduce:animate-none" />\n                        <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />\n                      </span>\n                      LIVE\n                    </span>\n                  </div>
                 </div>
               </div>
               <p className="eco-feature-note">{t.home.topStoriesNote}</p>
