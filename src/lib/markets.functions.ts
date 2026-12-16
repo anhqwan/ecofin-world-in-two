@@ -7,7 +7,7 @@ export type MarketQuote = {
   price: number | null;
   changePct: number | null;
   unit: string;
-  category: "Vietnam" | "Indices" | "Commodities" | "FX" | "Crypto" | "Bonds";
+  category: "Vietnam" | "Stocks" | "Indices" | "Commodities" | "FX" | "Crypto" | "Bonds";
   asOf: string | null;
 };
 
@@ -86,8 +86,11 @@ function classifyAsset(quoteType: string, symbol: string): MarketQuote["category
   if (type.includes("CRYPTO")) return "Crypto";
   if (type.includes("CURRENCY")) return "FX";
   if (type.includes("INDEX")) return "Indices";
-  if (type.includes("FUTURE") || /[=^]/.test(symbol)) return "Commodities";
-  return "Indices";
+  if (type.includes("BOND")) return "Bonds";
+  if (type.includes("FUTURE")) return "Commodities";
+  if (type.includes("EQUITY") || type.includes("ETF") || type.includes("MUTUALFUND")) return "Stocks";
+  if (/^\\^/.test(symbol)) return "Indices";
+  return "Stocks";
 }
 
 function unitForAsset(category: MarketQuote["category"], currency?: string): string {
