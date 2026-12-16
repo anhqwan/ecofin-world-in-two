@@ -1922,3 +1922,40 @@ body::before {
   .market-ticker-wrap .market-ticker-price { font-size:.55rem !important; }
   .market-ticker-wrap .market-change { font-size:.48rem !important; }
 }
+
+
+/* EcoFin market ticker: strict single-row ribbon on every viewport. */
+.market-ticker-wrap .market-ticker,
+.masthead-market .market-ticker-wrap .market-ticker {
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:.65rem !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  white-space:nowrap !important;
+  scrollbar-width:none !important;
+}
+.market-ticker-wrap .market-ticker::-webkit-scrollbar { display:none !important; }
+.market-ticker-wrap .market-ticker-item,
+.masthead-market .market-ticker-wrap .market-ticker-item {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  min-width:max-content !important;
+  min-height:0 !important;
+  white-space:nowrap !important;
+  padding:.16rem .38rem !important;
+  gap:.35rem !important;
+}
+.market-ticker-wrap .market-ticker-label,
+.market-ticker-wrap .market-ticker-price,
+.market-ticker-wrap .market-change,
+.market-ticker-wrap .market-unit {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  white-space:nowrap !important;
+}
