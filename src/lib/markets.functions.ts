@@ -122,8 +122,8 @@ async function fetchVietnamFuelQuotes(query: string): Promise<MarketQuote[]> {
       ? new Date(Date.UTC(Number(dateMatch[3]), Number(dateMatch[2]) - 1, Number(dateMatch[1]), 8)).toISOString()
       : null;
     const definitions = [
-      { key: "e10v", label: "Xăng E10 RON 95-V", match: /Gasoline E10 RON 95-V\s+([\d.]+)\s+([\d.]+)\s+([^G]{0,24})/i, aliases: ["e10", "ron95-v", "ron 95-v", "xăng", "gasoline", "fuel"] },
-      { key: "e10iii", label: "Xăng E10 RON 95-III", match: /Gasoline E10 RON 95-III\s+([\d.]+)\s+([\d.]+)\s+([^G]{0,24})/i, aliases: ["e10", "ron95-iii", "ron 95-iii", "xăng", "gasoline", "fuel"] },
+      { key: "e10v", label: "Xăng E10 RON 95-V", match: /Gasoline E10 RON 95-V\s+([\d.]+)\s+([\d.]+)\s+([^G]{0,24})/i, aliases: ["e10", "ron95-v", "ron 95-v"] },
+      { key: "e10iii", label: "Xăng E10 RON 95-III", match: /Gasoline E10 RON 95-III\s+([\d.]+)\s+([\d.]+)\s+([^G]{0,24})/i, aliases: ["e10", "ron95-iii", "ron 95-iii", "xăng", "gasoline"] },
       { key: "e5", label: "Xăng E5 RON 92-II", match: /Gasoline E5 RON 92-II\s+([\d.]+)\s+([\d.]+)\s+([^D]{0,24})/i, aliases: ["e5", "ron92", "ron 92", "xăng", "gasoline", "fuel"] },
       { key: "diesel", label: "Dầu Diesel DO 0,05S-II", match: /DO 0,05S-II\s+([\d.]+)\s+([\d.]+)\s+([^K]{0,24})/i, aliases: ["diesel", "dầu diesel", "do 0,05", "fuel"] },
       { key: "do001", label: "Dầu Diesel DO 0,001S-V", match: /DO 0,001S-V\s+([\d.]+)\s+([\d.]+)\s+([^K]{0,24})/i, aliases: ["do 0,001", "fuel"] },
@@ -131,7 +131,7 @@ async function fetchVietnamFuelQuotes(query: string): Promise<MarketQuote[]> {
     ];
     const results: MarketQuote[] = [];
     for (const item of definitions) {
-      if (!item.aliases.some((alias) => term.includes(alias))) continue;
+      if (!item.aliases.some((alias) => term.includes(alias)) && !["xăng", "gasoline", "fuel"].includes(term.trim())) continue;
       const row = plain.match(item.match);
       if (!row) continue;
       const price = Number(row[1].replace(/\./g, ""));
