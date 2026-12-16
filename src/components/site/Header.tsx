@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Search, X, MessageSquare } from "lucide-react";
+import { Menu, Search, X, MessageSquare, House, Compass, ChartNoAxesColumnIncreasing, Bookmark } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n/context";
 import { CATEGORIES } from "@/lib/news/sources";
@@ -121,6 +121,26 @@ export function Header() {
         </nav>
       </div>
 
+      {/* Editorial bottom navigation for mobile */}
+      <nav aria-label="Điều hướng chính trên điện thoại" className="fixed inset-x-0 bottom-0 z-40 border-t border-[#d8d0c3] bg-[rgba(250,247,240,0.94)] pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_22px_rgba(40,34,25,0.08)] backdrop-blur-xl md:hidden">
+        <div className="mx-auto grid h-[62px] max-w-lg grid-cols-5 items-center px-2">
+          <Link to="/" activeOptions={{ exact: true }} aria-label="Trang chủ" className="flex h-full flex-col items-center justify-center gap-1 text-[10px] text-[#716b61] transition-colors" activeProps={{ className: "text-[#8f2d2d] font-semibold" }}>
+            <House className="h-[19px] w-[19px]" strokeWidth={1.8} /><span>Trang chủ</span>
+          </Link>
+          <Link to="/for-you" aria-label="Dành cho bạn" className="flex h-full flex-col items-center justify-center gap-1 text-[10px] text-[#716b61] transition-colors" activeProps={{ className: "text-[#8f2d2d] font-semibold" }}>
+            <Compass className="h-[19px] w-[19px]" strokeWidth={1.8} /><span>Khám phá</span>
+          </Link>
+          <Link to="/markets" aria-label="Thị trường" className="flex h-full flex-col items-center justify-center gap-1 text-[10px] text-[#716b61] transition-colors" activeProps={{ className: "text-[#8f2d2d] font-semibold" }}>
+            <ChartNoAxesColumnIncreasing className="h-[19px] w-[19px]" strokeWidth={1.8} /><span>Thị trường</span>
+          </Link>
+          <Link to="/saved" aria-label="Tin đã lưu" className="flex h-full flex-col items-center justify-center gap-1 text-[10px] text-[#716b61] transition-colors" activeProps={{ className: "text-[#8f2d2d] font-semibold" }}>
+            <Bookmark className="h-[19px] w-[19px]" strokeWidth={1.8} /><span>Đã lưu</span>
+          </Link>
+          <button type="button" onClick={() => setMenuOpen(true)} aria-label="Mở thêm danh mục" aria-expanded={menuOpen} className="flex h-full flex-col items-center justify-center gap-1 text-[10px] text-[#716b61] transition-colors hover:text-[#8f2d2d]">
+            <Menu className="h-[19px] w-[19px]" strokeWidth={1.8} /><span>Thêm</span>
+          </button>
+        </div>
+      </nav>
       {/* Full editorial masthead (md+) */}
       <header className="mx-auto hidden w-full px-0 md:block">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 pb-4 pt-4 sm:px-8 lg:gap-5">
@@ -248,7 +268,7 @@ export function Header() {
           </div>
         </div>
       )}
-      <a href="/feedback" aria-label="Gửi góp ý cho EcoFin" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 border border-[#8C2638]/25 bg-[#FFF1E6]/95 px-4 py-3 text-[11px] font-bold uppercase tracking-[.14em] text-[#8C2638] shadow-[0_8px_28px_rgba(28,28,28,.14)] backdrop-blur transition hover:bg-[#8C2638] hover:text-white">
+      <a href="/feedback" aria-label="Gửi góp ý cho EcoFin" className="fixed bottom-5 right-5 z-40 hidden items-center gap-2 md:inline-flex border border-[#8C2638]/25 bg-[#FFF1E6]/95 px-4 py-3 text-[11px] font-bold uppercase tracking-[.14em] text-[#8C2638] shadow-[0_8px_28px_rgba(28,28,28,.14)] backdrop-blur transition hover:bg-[#8C2638] hover:text-white">
         <MessageSquare className="h-4 w-4" /> Feedback
       </a>
     </>
