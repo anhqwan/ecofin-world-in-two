@@ -109,7 +109,7 @@ function unitForAsset(category: MarketQuote["category"], currency?: string): str
 
 async function fetchVietnamFuelQuotes(query: string): Promise<MarketQuote[]> {
   const term = query.toLocaleLowerCase();
-  const fuelTerms = ["e10", "e5", "ron95", "ron 95", "ron92", "ron 92", "xăng", "gasoline", "diesel", "dầu diesel", "dầu hỏa"];
+  const fuelTerms = ["fuel", "e10", "e5", "ron95", "ron 95", "ron92", "ron 92", "xăng", "gasoline", "diesel", "dầu diesel", "dầu hỏa"];
   if (!fuelTerms.some((word) => term.includes(word))) return [];
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 7000);
@@ -138,7 +138,8 @@ async function fetchVietnamFuelQuotes(query: string): Promise<MarketQuote[]> {
     ];
     const results: MarketQuote[] = [];
     for (const item of definitions) {
-      if (!item.aliases.some((alias) => term.includes(alias)) && !["xăng", "gasoline", "fuel"].includes(term.trim())) continue;
+      const allFuel = term.trim() === "fuel";
+      if (!allFuel && !item.aliases.some((alias) => term.includes(alias)) && !["xăng", "gasoline"].includes(term.trim())) continue;
       const row = plain.match(item.match);
       if (!row) continue;
       const price = Number(row[1].replace(/\./g, ""));
