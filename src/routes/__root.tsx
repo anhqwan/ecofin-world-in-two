@@ -144,7 +144,7 @@ function RootComponent() {
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <div className="site-shell">
             <Header />
-            <main className="editorial-main min-h-[60vh]">
+            <main className="editorial-main min-h-[60vh] pb-20 md:pb-0">
               <Outlet />
             </main>
           </div>
