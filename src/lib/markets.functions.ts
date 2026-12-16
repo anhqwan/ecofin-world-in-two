@@ -76,7 +76,14 @@ async function fetchQuote(instrument: Instrument): Promise<MarketQuote> {
 
 export const getMarketQuotes = createServerFn({ method: "GET" }).handler(async () => {
   if (cache && cache.expiresAt > Date.now()) return cache.quotes;
-  const quotes = await Promise.all(instruments.map(fetchQuote));
+  const [marketQuotes, fuelQuotes] = await Promise.all([
+    Promise.all(instruments.map(fetchQuote)),
+    fetchVietnamFuelQuotes("fuel").catch((error) => {
+      console.error("[market-data] Vietnam fuel prices unavailable:", error);
+      return [] as MarketQuote[];
+    }),
+  ]);
+  const quotes = [...marketQuotes, ...fuelQuotes];
   cache = { quotes, expiresAt: Date.now() + 60000 };
   return quotes;
 });
