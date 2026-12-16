@@ -15,7 +15,6 @@ type Instrument = Omit<MarketQuote, "price" | "changePct" | "asOf">;
 
 const instruments: Instrument[] = [
   { id: "vnindex", label: "VN-INDEX", symbol: "^VNINDEX.VN", unit: "điểm", category: "Vietnam" },
-  { id: "vn30", label: "VN30", symbol: "VN30.VN", unit: "điểm", category: "Vietnam" },
   { id: "sp500", label: "S&P 500", symbol: "^GSPC", unit: "điểm", category: "Indices" },
   { id: "nasdaq", label: "NASDAQ Composite", symbol: "^IXIC", unit: "điểm", category: "Indices" },
   { id: "dow", label: "Dow Jones", symbol: "^DJI", unit: "điểm", category: "Indices" },
@@ -172,16 +171,9 @@ export const searchMarketAssets = createServerFn({ method: "GET" })
     const fuelQuotes = await fetchVietnamFuelQuotes(term);
     if (fuelQuotes.length) return fuelQuotes;
     const normalized = term.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    if (normalized.includes("e10")) return [{
-      id: "vn-fuel-e10-official",
-      label: "Xăng E10 RON95-III · giá bán tối đa",
-      symbol: "E10 RON95-III · Việt Nam",
-      price: 18733,
-      changePct: 0.81,
-      unit: "đồng/lít",
-      category: "Vietnam",
-      asOf: "2026-12-10T15:00:00+07:00",
-    }];
+    // Never return a hard-coded fuel quote when the official source cannot be parsed.
+    // An empty result is safer than presenting stale prices as current.
+    if (normalized.includes("e10")) return [];
     const cacheKey = term.toLowerCase();
     const cached = lookupCache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) return cached.quotes;
