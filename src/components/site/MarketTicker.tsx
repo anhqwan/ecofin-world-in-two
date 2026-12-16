@@ -38,35 +38,20 @@ function Change({ value }: { value: number | null }) {
   const Icon = positive ? ArrowUpRight : negative ? ArrowDownRight : Minus;
   return <span className={"market-change " + (positive ? "market-change--up" : negative ? "market-change--down" : "market-change--muted")}><Icon aria-hidden className="h-3 w-3" />{value > 0 ? "+" : ""}{value.toFixed(2)}%</span>;
 }
-type FuelPrice = { id: string; label: string; price: number; change: number; icon: typeof Fuel };
-const fuelPrices: FuelPrice[] = [
-  { id: "e5", label: "E5 RON92", price: 17920, change: 80, icon: Fuel },
-  { id: "e10", label: "E10 RON95", price: 18730, change: 150, icon: Fuel },
-  { id: "diesel", label: "DIESEL", price: 23800, change: -980, icon: Droplet },
-];
-function FuelChange({ value }: { value: number }) {
-  const increased = value > 0;
-  const Icon = increased ? ArrowUpRight : value < 0 ? ArrowDownRight : Minus;
-  return <span className={"market-change " + (increased ? "market-change--down" : "market-change--up")}><Icon aria-hidden className="h-3 w-3" />{value > 0 ? "+" : ""}{new Intl.NumberFormat("vi-VN").format(value)}đ</span>;
-}
 export function MarketTicker() {
   const { lang } = useLang();
   const { data, isLoading, isError } = useQuery({ queryKey: ["market-quotes"], queryFn: () => getMarketQuotes(), staleTime: 60000, refetchInterval: 60000, retry: 1 });
-  const fallback: MarketQuote[] = [
-    { id: "vnindex", label: "VN-INDEX", symbol: "^VNINDEX.VN", price: null, changePct: null, currency: "VND", asOf: null },
-    { id: "sp500", label: "S&P 500", symbol: "^GSPC", price: null, changePct: null, currency: "USD", asOf: null },
-    { id: "gold", label: lang === "en" ? "GOLD" : "VÀNG", symbol: "GC=F", price: null, changePct: null, currency: "USD/oz", asOf: null },
-    { id: "usdvnd", label: "USD/VND", symbol: "USDVND=X", price: null, changePct: null, currency: "VND", asOf: null },
-  ];
-  return <div className="market-ticker-wrap"><div className="market-ticker" aria-label={lang === "en" ? "Market snapshot" : "Tóm tắt thị trường"}>
-    {(data ?? fallback).map((quote) => <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
-      <span className={"market-quote-icon market-glass-symbol market-glass-symbol--quote " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}>{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" /> : <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />}</span><span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
-      <Change value={isLoading || isError ? null : quote.changePct} />{quote.id === "gold" && <span className="market-unit">USD/oz</span>}
+  const selected = (data ?? [])
+    .filter((quote) => quote.price !== null && quote.changePct !== null && Math.abs(quote.changePct) >= 0.5)
+    .sort((a, b) => Math.abs(b.changePct ?? 0) - Math.abs(a.changePct ?? 0))
+    .slice(0, 5);
+  return <div className="market-ticker-wrap"><div className="market-ticker" aria-label={lang === "en" ? "Notable market moves" : "Biến động thị trường đáng chú ý"}>
+    {selected.map((quote) => <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
+      <span className={"market-quote-icon market-glass-symbol market-glass-symbol--quote " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}>{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" /> : <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />}</span>
+      <span className="market-ticker-label">{quote.label}</span>
+      <strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
+      <Change value={isLoading || isError ? null : quote.changePct} />
     </Link>)}
-    {fuelPrices.map((item) => { const Icon = item.icon; return <Link key={item.id} to="/markets" className="market-ticker-item" title={item.label + " · Giá bán lẻ Petrolimex vùng 1, áp dụng từ 10/12/2026"}>
-      <span className="market-glass-symbol market-glass-symbol--fuel"><Icon aria-hidden className={"h-[1.2rem] w-[1.2rem] " + (item.id === "diesel" ? "market-diesel-icon" : "market-fuel-icon")} /></span><span className="market-ticker-label">{item.label}</span>
-      <strong className="market-ticker-price">{new Intl.NumberFormat("vi-VN").format(item.price)}</strong>
-      <FuelChange value={item.change} /><span className="market-unit">đ/l</span>
-    </Link>; })}
-  </div><span className="market-ticker-source">{isError ? (lang === "en" ? "Market data temporarily unavailable" : "Dữ liệu thị trường tạm thời gián đoạn") : "Market data · Yahoo Finance · có thể trễ"} · Giá xăng dầu Petrolimex vùng 1 · 10/12/2026</span></div>;
+    {!isLoading && selected.length === 0 && <span className="market-ticker-label">{lang === "en" ? "No notable moves right now" : "Chưa có biến động đáng chú ý"}</span>}
+  </div><span className="market-ticker-source">{isError ? (lang === "en" ? "Market data temporarily unavailable" : "Dữ liệu thị trường tạm thời gián đoạn") : (lang === "en" ? "Largest daily moves · threshold ±0.5%" : "Các biến động lớn nhất trong ngày · ngưỡng ±0,5%")} · Yahoo Finance</span></div>;
 }
