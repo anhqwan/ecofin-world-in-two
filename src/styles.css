@@ -1901,3 +1901,24 @@ body::before {
   .masthead-market .market-ticker-price,
   .masthead-market .market-change { font-size:.58rem !important; }
 }
+
+/* Ticker items share one row evenly; text truncates instead of creating a second line. */
+.market-ticker-wrap .market-ticker-item {
+  flex:1 1 0 !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+}
+.market-ticker-wrap .market-ticker-label {
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  max-width:7.5rem !important;
+}
+.market-ticker-wrap .market-ticker-price,
+.market-ticker-wrap .market-change { flex:0 0 auto !important; }
+@media (max-width:767px) {
+  .market-ticker-wrap .market-ticker { gap:.12rem !important; }
+  .market-ticker-wrap .market-ticker-item { gap:.12rem !important; padding-inline:.12rem !important; }
+  .market-ticker-wrap .market-ticker-label { max-width:3.5rem !important; font-size:.5rem !important; }
+  .market-ticker-wrap .market-ticker-price { font-size:.55rem !important; }
+  .market-ticker-wrap .market-change { font-size:.48rem !important; }
+}
