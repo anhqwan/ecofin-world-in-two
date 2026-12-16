@@ -41,7 +41,7 @@ export function MarketTicker() {
         <span className={"market-quote-icon market-glass-symbol market-glass-symbol--quote " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}><QuoteIcon quote={quote} /></span>
         <span className="market-ticker-main">
           <span className="market-ticker-heading"><span className="market-ticker-label">{quote.id === "vn-fuel-e5" ? "E5 RON92" : quote.id.startsWith("vn-fuel-e10") ? "E10 RON95" : quote.id === "vn-fuel-diesel" ? "DIESEL" : quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong></span>
-          <span className="market-ticker-change"><Change value={isLoading || isError ? null : quote.changePct} amount={null} unit={quote.unit} /></span>
+          <span className="market-ticker-change"><Change value={isLoading || isError ? null : quote.changePct} amount={quote.id.startsWith("vn-fuel-") && quote.price !== null && quote.changePct !== null ? Math.round(quote.price * quote.changePct / (100 + quote.changePct)) : null} unit={quote.unit} /></span>
         </span>
       </Link>)}
       {!isLoading && selected.length === 0 && <span className="market-ticker-label">{lang === "en" ? "Market data unavailable" : "Dữ liệu thị trường chưa khả dụng"}</span>}
