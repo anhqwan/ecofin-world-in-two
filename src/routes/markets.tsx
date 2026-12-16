@@ -57,8 +57,8 @@ function MarketsPage() {
     <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filtered.map((quote) => {
       const up = (quote.changePct ?? 0) > 0, down = (quote.changePct ?? 0) < 0;
       return <article key={quote.id} className="rounded-xl border border-white/75 bg-[rgba(255,253,249,.82)] p-5 shadow-[0_8px_26px_rgba(54,75,91,.06)] backdrop-blur-xl">
-        <div className="flex items-start justify-between gap-3"><div><p className="kicker">{quote.category}</p><h2 className="mt-1 font-display text-lg font-semibold text-ink">{quote.label}</h2></div><span className="rounded bg-sky/10 px-2 py-1 text-[0.65rem] font-semibold text-cobalt">{quote.symbol}</span></div>
-        <p className="mt-4 break-words font-display text-2xl font-semibold tabular-nums text-ink sm:text-3xl">{money(quote.price, quote.unit)}</p>
+        <div className="flex items-start justify-between gap-3"><div><p className="font-sans text-[0.68rem] font-bold uppercase tracking-[0.13em] text-slate">{quote.category}</p><h2 className="mt-1 font-sans text-base font-bold leading-snug text-[#172a45]">{quote.label}</h2></div><span className="rounded bg-sky/10 px-2 py-1 text-[0.65rem] font-semibold text-cobalt">{quote.symbol}</span></div>
+        <p className="mt-4 break-words font-sans text-[1.9rem] font-extrabold tracking-tight tabular-nums text-[#172a45] sm:text-[2.15rem]">{money(quote.price, quote.unit)}</p>
         <p className={"mt-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold " + (up ? "bg-emerald-500/10 text-emerald-700" : down ? "bg-rose-500/10 text-rose-700" : "bg-slate-500/10 text-slate-600")}>
           {up ? <ArrowUpRight className="h-3.5 w-3.5" /> : down ? <ArrowDownRight className="h-3.5 w-3.5" /> : null}{quote.changePct === null ? "—" : (quote.changePct > 0 ? "+" : "") + quote.changePct.toFixed(2) + "%"}</p>
         <p className="meta mt-4">{quote.asOf ? new Date(quote.asOf).toLocaleString(lang === "vi" ? "vi-VN" : "en-US") : (lang === "vi" ? "Chưa có thời điểm cập nhật" : "Update time unavailable")}</p>
