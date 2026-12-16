@@ -27,46 +27,71 @@ function GoldNugget() {
     </svg>
   </span>;
 }
+
 function formatPrice(quote: MarketQuote) {
   if (quote.price === null) return "—";
   if (quote.id === "vnindex" || quote.id === "sp500" || quote.id === "gold") return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(quote.price);
   return new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 }).format(quote.price);
 }
-function Change({ value }: { value: number | null }) {
-  if (value === null) return <span className="market-change market-change--muted">—</span>;
-  const positive = value > 0, negative = value < 0;
+function Change({ quote }: { quote: MarketQuote }) {
+  if (quote.changePct === null) return <span className="market-change market-change--muted">—</span>;
+  const isFuel = quote.id.startsWith("vn-fuel-");
+  const amount = isFuel && quote.price !== null
+    ? Math.round(quote.price * quote.changePct / (100 + quote.changePct))
+    : null;
+  const positive = isFuel ? (amount ?? 0) < 0 : quote.changePct > 0;
+  const negative = isFuel ? (amount ?? 0) > 0 : quote.changePct < 0;
   const Icon = positive ? ArrowUpRight : negative ? ArrowDownRight : Minus;
-  return <span className={"market-change " + (positive ? "market-change--up" : negative ? "market-change--down" : "market-change--muted")}><Icon aria-hidden className="h-3 w-3" />{value > 0 ? "+" : ""}{value.toFixed(2)}%</span>;
+  const label = isFuel && amount !== null
+    ? `${amount > 0 ? "+" : ""}${new Intl.NumberFormat("vi-VN").format(amount)}đ`
+    : `${quote.changePct > 0 ? "+" : ""}${quote.changePct.toFixed(2)}%`;
+  return <span className={"market-change " + (positive ? "market-change--up" : negative ? "market-change--down" : "market-change--muted")}><Icon aria-hidden className="h-3 w-3" />{label}</span>;
 }
-type FuelPrice = { id: string; label: string; price: number; change: number; icon: typeof Fuel };
-const fuelPrices: FuelPrice[] = [
-  { id: "e5", label: "E5 RON92", price: 17920, change: 80, icon: Fuel },
-  { id: "e10", label: "E10 RON95", price: 18730, change: 150, icon: Fuel },
-  { id: "diesel", label: "DIESEL", price: 23800, change: -980, icon: Droplet },
-];
-function FuelChange({ value }: { value: number }) {
-  const increased = value > 0;
-  const Icon = increased ? ArrowUpRight : value < 0 ? ArrowDownRight : Minus;
-  return <span className={"market-change " + (increased ? "market-change--down" : "market-change--up")}><Icon aria-hidden className="h-3 w-3" />{value > 0 ? "+" : ""}{new Intl.NumberFormat("vi-VN").format(value)}đ</span>;
+function QuoteIcon({ quote }: { quote: MarketQuote }) {
+  if (quote.id === "gold") return <GoldNugget />;
+  if (quote.id === "usdvnd") return <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" />;
+  if (quote.id.startsWith("vn-fuel-e5") || quote.id.startsWith("vn-fuel-e10")) return <Fuel aria-hidden className="market-symbol-svg market-fuel-icon" />;
+  if (quote.id.startsWith("vn-fuel-diesel")) return <Droplet aria-hidden className="market-symbol-svg market-diesel-icon" />;
+  return <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />;
+}
+const TICKER_ORDER = ["vnindex", "sp500", "gold", "usdvnd", "vn-fuel-e5", "vn-fuel-e10iii", "vn-fuel-diesel"];
+function pickTickerQuotes(data: MarketQuote[] | undefined): MarketQuote[] {
+  if (!data) return [];
+  return TICKER_ORDER.map((id) => data.find((quote) => id === "vn-fuel-e10iii"
+    ? quote.id === id || quote.id === "vn-fuel-e10v"
+    : quote.id === id)).filter((quote): quote is MarketQuote => Boolean(quote && quote.price !== null));
 }
 export function MarketTicker() {
   const { lang } = useLang();
-  const { data, isLoading, isError } = useQuery({ queryKey: ["market-quotes"], queryFn: () => getMarketQuotes(), staleTime: 60000, refetchInterval: 60000, retry: 1 });
-  const fallback: MarketQuote[] = [
-    { id: "vnindex", label: "VN-INDEX", symbol: "^VNINDEX.VN", price: null, changePct: null, currency: "VND", asOf: null },
-    { id: "sp500", label: "S&P 500", symbol: "^GSPC", price: null, changePct: null, currency: "USD", asOf: null },
-    { id: "gold", label: lang === "en" ? "GOLD" : "VÀNG", symbol: "GC=F", price: null, changePct: null, currency: "USD/oz", asOf: null },
-    { id: "usdvnd", label: "USD/VND", symbol: "USDVND=X", price: null, changePct: null, currency: "VND", asOf: null },
-  ];
-  return <div className="market-ticker-wrap"><div className="market-ticker" aria-label={lang === "en" ? "Market snapshot" : "Tóm tắt thị trường"}>
-    {(data ?? fallback).map((quote) => <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
-      <span className={"market-quote-icon market-glass-symbol market-glass-symbol--quote " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}>{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" /> : <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />}</span><span className="market-ticker-label">{quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
-      <Change value={isLoading || isError ? null : quote.changePct} />{quote.id === "gold" && <span className="market-unit">USD/oz</span>}
-    </Link>)}
-    {fuelPrices.map((item) => { const Icon = item.icon; return <Link key={item.id} to="/markets" className="market-ticker-item" title={item.label + " · Giá bán lẻ Petrolimex vùng 1, áp dụng từ 10/12/2026"}>
-      <span className="market-glass-symbol market-glass-symbol--fuel"><Icon aria-hidden className={"h-[1.2rem] w-[1.2rem] " + (item.id === "diesel" ? "market-diesel-icon" : "market-fuel-icon")} /></span><span className="market-ticker-label">{item.label}</span>
-      <strong className="market-ticker-price">{new Intl.NumberFormat("vi-VN").format(item.price)}</strong>
-      <FuelChange value={item.change} /><span className="market-unit">đ/l</span>
-    </Link>; })}
-  </div><span className="market-ticker-source">{isError ? (lang === "en" ? "Market data temporarily unavailable" : "Dữ liệu thị trường tạm thời gián đoạn") : "Market data · Yahoo Finance · có thể trễ"} · Giá xăng dầu Petrolimex vùng 1 · 10/12/2026</span></div>;
+  const { data, isLoading, isError, dataUpdatedAt } = useQuery({
+    queryKey: ["market-quotes"],
+    queryFn: () => getMarketQuotes(),
+    staleTime: 30000,
+    refetchInterval: 60000,
+    refetchIntervalInBackground: false,
+    refetchOnWindowFocus: true,
+    retry: 1,
+  });
+  const selected = pickTickerQuotes(data);
+  return <div className="market-ticker-wrap">
+    <div className="market-ticker" aria-label={lang === "en" ? "Market snapshot" : "Tóm tắt thị trường"}>
+      {selected.map((quote) => {
+        const label = quote.id === "gold" ? (lang === "en" ? "GOLD" : "VÀNG")
+          : quote.id === "vn-fuel-e5" ? "E5 RON92"
+          : quote.id.startsWith("vn-fuel-e10") ? "E10 RON95"
+          : quote.id.startsWith("vn-fuel-diesel") ? "DIESEL"
+          : quote.label;
+        return <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
+          <span className={"market-quote-icon market-glass-symbol market-glass-symbol--quote " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}><QuoteIcon quote={quote} /></span>
+          <span className="market-ticker-label">{label}</span>
+          <strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong>
+          <Change quote={quote} />
+          {quote.id === "gold" && <span className="market-unit">USD/oz</span>}
+          {quote.id.startsWith("vn-fuel-") && <span className="market-unit">đ/l</span>}
+        </Link>;
+      })}
+      {!isLoading && selected.length === 0 && <span className="market-ticker-empty">{isError ? (lang === "en" ? "Market data temporarily unavailable" : "Dữ liệu thị trường tạm gián đoạn") : (lang === "en" ? "Waiting for market data…" : "Đang chờ dữ liệu thị trường…")}</span>}
+    </div>
+    <span className="market-ticker-source">{isError ? (lang === "en" ? "Market data temporarily unavailable" : "Dữ liệu thị trường tạm gián đoạn") : (lang === "en" ? "Market data · refreshes every 60s · may be delayed" : "DỮ LIỆU THỊ TRƯỜNG · làm mới mỗi 60 giây · có thể trễ")} · {dataUpdatedAt ? new Date(dataUpdatedAt).toLocaleTimeString(lang === "en" ? "en-US" : "vi-VN", { hour: "2-digit", minute: "2-digit" }) : ""}</span>
+  </div>;
 }
