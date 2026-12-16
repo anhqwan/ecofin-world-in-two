@@ -100,12 +100,68 @@ function unitForAsset(category: MarketQuote["category"], currency?: string): str
   return currency || "USD";
 }
 
+async function fetchVietnamFuelQuotes(query: string): Promise<MarketQuote[]> {
+  const term = query.toLocaleLowerCase();
+  const fuelTerms = ["e10", "e5", "ron95", "ron 95", "ron92", "ron 92", "xăng", "gasoline", "diesel", "dầu diesel", "dầu hỏa"];
+  if (!fuelTerms.some((word) => term.includes(word))) return [];
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 7000);
+  try {
+    const response = await fetch("https://congdongdoanhnghiep.vn/en/gia-xang-dau", {
+      signal: controller.signal,
+      headers: { Accept: "text/html", "User-Agent": "EcoFin/1.0 fuel-price lookup" },
+    });
+    if (!response.ok) throw new Error("Fuel price source HTTP " + response.status);
+    const html = await response.text();
+    const plain = html.replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+      .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/&amp;/gi, "&").replace(/\\s+/g, " ");
+    const dateMatch = plain.match(/Fuel prices today\\s+(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/i);
+    const asOf = dateMatch
+      ? new Date(Date.UTC(Number(dateMatch[3]), Number(dateMatch[2]) - 1, Number(dateMatch[1]), 8)).toISOString()
+      : null;
+    const definitions = [
+      { key: "e10v", label: "Xăng E10 RON 95-V", match: /Gasoline E10 RON 95-V\\s+([\\d.]+)\\s+([\\d.]+)\\s+([^G]{0,24})/i, aliases: ["e10", "ron95-v", "ron 95-v"] },
+      { key: "e10iii", label: "Xăng E10 RON 95-III", match: /Gasoline E10 RON 95-III\\s+([\\d.]+)\\s+([\\d.]+)\\s+([^G]{0,24})/i, aliases: ["e10", "ron95-iii", "ron 95-iii"] },
+      { key: "e5", label: "Xăng E5 RON 92-II", match: /Gasoline E5 RON 92-II\\s+([\\d.]+)\\s+([\\d.]+)\\s+([^D]{0,24})/i, aliases: ["e5", "ron92", "ron 92"] },
+      { key: "diesel", label: "Dầu Diesel DO 0,05S-II", match: /DO 0,05S-II\\s+([\\d.]+)\\s+([\\d.]+)\\s+([^K]{0,24})/i, aliases: ["diesel", "dầu diesel", "do 0,05"] },
+      { key: "do001", label: "Dầu Diesel DO 0,001S-V", match: /DO 0,001S-V\\s+([\\d.]+)\\s+([\\d.]+)\\s+([^K]{0,24})/i, aliases: ["do 0,001"] },
+      { key: "kerosene", label: "Dầu hỏa 2-K", match: /Kerosene 2-K\\s+([\\d.]+)\\s+([\\d.]+)\\s+([^S]{0,24})/i, aliases: ["dầu hỏa", "kerosene"] },
+    ];
+    const results: MarketQuote[] = [];
+    for (const item of definitions) {
+      if (!item.aliases.some((alias) => term.includes(alias))) continue;
+      const row = plain.match(item.match);
+      if (!row) continue;
+      const price = Number(row[1].replace(/\\./g, ""));
+      const changeText = row[3].trim();
+      const changeMatch = changeText.match(/([+−-]?[\\d.]+)/);
+      const changeAmount = changeMatch ? Number(changeMatch[1].replace(/\\./g, "")) : 0;
+      const previous = price - changeAmount;
+      results.push({
+        id: "vn-fuel-" + item.key,
+        label: item.label,
+        symbol: item.key.toUpperCase(),
+        price,
+        changePct: previous > 0 ? (changeAmount / previous) * 100 : 0,
+        unit: "đồng/lít · Vùng 1",
+        category: "Vietnam",
+        asOf,
+      });
+    }
+    return results;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export const searchMarketAssets = createServerFn({ method: "GET" })
   .inputValidator((data: { query: string }) => data)
   .handler(async ({ data }) => {
     const term = data.query.trim().slice(0, 100);
     if (!term) return [];
-    const cacheKey = term.toLowerCase();
+    const fuelQuotes = await fetchVietnamFuelQuotes(term);\n    if (fuelQuotes.length) return fuelQuotes;\n    const cacheKey = term.toLowerCase();
     const cached = lookupCache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) return cached.quotes;
 
