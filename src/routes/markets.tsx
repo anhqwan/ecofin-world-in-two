@@ -7,7 +7,7 @@ import { useLang } from "@/lib/i18n/context";
 
 export const Route = createFileRoute("/markets")({ component: MarketsPage });
 
-const categories = ["All", "Vietnam", "Indices", "Commodities", "FX", "Crypto", "Bonds"] as const;
+const categories = ["All", "Vietnam", "Stocks", "Indices", "Commodities", "FX", "Crypto", "Bonds"] as const;
 
 function MarketsPage() {
   const { lang } = useLang();
@@ -36,10 +36,10 @@ function MarketsPage() {
   };
   const categoryLabel = (category: string) => {
     if (lang !== "vi") return category;
-    return ({ All: "Tất cả", Vietnam: "Việt Nam", Indices: "Chỉ số", Commodities: "Hàng hóa", FX: "Ngoại hối", Crypto: "Tiền mã hóa", Bonds: "Trái phiếu" } as Record<string, string>)[category] ?? category;
+    return ({ All: "Tất cả", Vietnam: "Việt Nam", Stocks: "Cổ phiếu", Indices: "Chỉ số", Commodities: "Hàng hóa", FX: "Ngoại hối", Crypto: "Tiền mã hóa", Bonds: "Trái phiếu" } as Record<string, string>)[category] ?? category;
   };
   const assetCategory = (category: string) => lang === "vi"
-    ? ({ Vietnam: "Việt Nam", Indices: "Chỉ số", Commodities: "Hàng hóa", FX: "Ngoại hối", Crypto: "Tiền mã hóa", Bonds: "Trái phiếu" } as Record<string, string>)[category] ?? category
+    ? ({ Vietnam: "Việt Nam", Stocks: "Cổ phiếu", Indices: "Chỉ số", Commodities: "Hàng hóa", FX: "Ngoại hối", Crypto: "Tiền mã hóa", Bonds: "Trái phiếu" } as Record<string, string>)[category] ?? category
     : category;
   const renderQuote = (quote: (typeof quotes)[number], compact = false) => {
     const up = (quote.changePct ?? 0) > 0, down = (quote.changePct ?? 0) < 0;
