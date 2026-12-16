@@ -44,7 +44,7 @@ export function MarketTicker() {
   const selected = (data ?? [])
     .filter((quote) => quote.price !== null && quote.changePct !== null && Math.abs(quote.changePct) >= 0.5)
     .sort((a, b) => Math.abs(b.changePct ?? 0) - Math.abs(a.changePct ?? 0))
-    .slice(0, 5);
+    .slice(0, 4);
   return <div className="market-ticker-wrap"><div className="market-ticker" aria-label={lang === "en" ? "Notable market moves" : "Biến động thị trường đáng chú ý"}>
     {selected.map((quote) => <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
       <span className={"market-quote-icon market-glass-symbol market-glass-symbol--quote " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}>{quote.id === "gold" ? <GoldNugget /> : quote.id === "usdvnd" ? <CircleDollarSign aria-hidden className="market-symbol-svg market-currency-svg" /> : <ChartNoAxesCombined aria-hidden className="market-symbol-svg market-index-svg" />}</span>
