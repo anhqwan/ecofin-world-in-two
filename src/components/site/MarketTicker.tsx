@@ -33,14 +33,14 @@ function QuoteIcon({ quote }: { quote: MarketQuote }) {
 export function MarketTicker() {
   const { lang } = useLang();
   const { data, isLoading, isError } = useQuery({ queryKey: ["market-quotes"], queryFn: () => getMarketQuotes(), staleTime: 60000, refetchInterval: 60000, retry: 1 });
-  const order = ["vnindex", "sp500", "gold", "usdvnd", "vn-fuel-e5", "vn-fuel-e10", "vn-fuel-diesel"];
+  const order = ["vnindex", "sp500", "gold", "usdvnd", "vn-fuel-e5", "vn-fuel-e10iii", "vn-fuel-diesel"];
   const selected = order.map((id) => (data ?? []).find((quote) => quote.id === id)).filter((quote): quote is MarketQuote => Boolean(quote));
   return <div className="market-ticker-wrap">
     <div className="market-ticker" aria-label={lang === "en" ? "Market overview" : "Tổng quan thị trường"}>
       {selected.map((quote) => <Link key={quote.id} to="/markets" className="market-ticker-item" title={quote.label + " · " + quote.symbol}>
         <span className={"market-quote-icon market-glass-symbol market-glass-symbol--quote " + (quote.id === "gold" ? "market-glass-symbol--gold" : "")}><QuoteIcon quote={quote} /></span>
         <span className="market-ticker-main">
-          <span className="market-ticker-heading"><span className="market-ticker-label">{quote.id === "vn-fuel-e5" ? "E5 RON92" : quote.id === "vn-fuel-e10" ? "E10 RON95" : quote.id === "vn-fuel-diesel" ? "DIESEL" : quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong></span>
+          <span className="market-ticker-heading"><span className="market-ticker-label">{quote.id === "vn-fuel-e5" ? "E5 RON92" : quote.id.startsWith("vn-fuel-e10") ? "E10 RON95" : quote.id === "vn-fuel-diesel" ? "DIESEL" : quote.label}</span><strong className="market-ticker-price">{isLoading ? "…" : formatPrice(quote)}</strong></span>
           <span className="market-ticker-change"><Change value={isLoading || isError ? null : quote.changePct} amount={null} unit={quote.unit} /></span>
         </span>
       </Link>)}
