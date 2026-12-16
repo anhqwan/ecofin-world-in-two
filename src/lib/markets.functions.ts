@@ -173,7 +173,8 @@ export const searchMarketAssets = createServerFn({ method: "GET" })
       unit: "đồng/lít",
       category: "Vietnam",
       asOf: "2026-12-10T15:00:00+07:00",
-    }];\n    const cacheKey = term.toLowerCase();
+    }];
+    const cacheKey = term.toLowerCase();
     const cached = lookupCache.get(cacheKey);
     if (cached && cached.expiresAt > Date.now()) return cached.quotes;
 
