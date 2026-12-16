@@ -1855,3 +1855,49 @@ body::before {
 .site-shell {
   box-shadow:0 14px 42px rgba(55,45,34,.11) !important;
 }
+
+
+/* Market ticker: one compact row, no wrapping or oversized multi-row grid. */
+.market-ticker-wrap .market-ticker {
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:.45rem !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+  white-space:nowrap !important;
+}
+.market-ticker-wrap .market-ticker-item {
+  display:inline-flex !important;
+  flex:0 1 auto !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:.28rem !important;
+  min-width:0 !important;
+  padding:.12rem .28rem !important;
+  white-space:nowrap !important;
+  border-right:1px solid rgba(0,0,0,.1) !important;
+}
+.market-ticker-wrap .market-ticker-label {
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  font-size:.58rem !important;
+}
+.market-ticker-wrap .market-ticker-price { font-size:.65rem !important; font-weight:600 !important; }
+.market-ticker-wrap .market-change { font-size:.56rem !important; font-weight:500 !important; }
+.market-ticker-wrap .market-unit { display:none !important; }
+.market-ticker-wrap .market-quote-icon { display:none !important; }
+.market-ticker-wrap .market-ticker-source {
+  margin-top:.16rem !important;
+  padding-top:.12rem !important;
+  font-size:.45rem !important;
+}
+@media (min-width:768px) {
+  .masthead-market .market-ticker { display:flex !important; flex-wrap:nowrap !important; overflow:hidden !important; }
+  .masthead-market .market-ticker-item { flex:0 1 auto !important; flex-wrap:nowrap !important; justify-content:flex-start !important; white-space:nowrap !important; }
+  .masthead-market .market-ticker-label,
+  .masthead-market .market-ticker-price,
+  .masthead-market .market-change { font-size:.58rem !important; }
+}
