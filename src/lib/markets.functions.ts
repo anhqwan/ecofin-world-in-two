@@ -163,7 +163,7 @@ export const searchMarketAssets = createServerFn({ method: "GET" })
     if (!term) return [];
     const fuelQuotes = await fetchVietnamFuelQuotes(term);
     if (fuelQuotes.length) return fuelQuotes;
-    const normalized = term.toLocaleLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+    const normalized = term.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (normalized.includes("e10")) return [{
       id: "vn-fuel-e10-official",
       label: "Xăng E10 RON95-III · giá bán tối đa",
