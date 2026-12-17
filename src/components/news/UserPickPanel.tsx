@@ -23,7 +23,7 @@ export function UserPickPanel({ candidates }: { candidates: NewsItem[] }) {
     setTotals((data ?? []) as PickTotal[]);
     if (user) {
       const { data: own, error: ownError } = await supabase.from("user_picks").select("article_id").eq("user_id", user.id);
-      if (!ownError) setMine(new Set((own ?? []).map((row: any) => row.article_id)));
+      if (!ownError) setMine(new Set((own ?? []).map((row) => row.article_id)));
     } else setMine(new Set());
   }, [user]);
 
