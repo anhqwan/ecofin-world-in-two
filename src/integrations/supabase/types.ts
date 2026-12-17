@@ -14,6 +14,103 @@ export type Database = {
   }
   public: {
     Tables: {
+      feedback_comments: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedback_comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "feedback_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feedback_posts: {
+        Row: {
+          body: string
+          category: string
+          created_at: string
+          id: string
+          is_pinned: boolean
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          category: string
+          created_at?: string
+          id?: string
+          is_pinned?: boolean
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          created_at?: string
+          id?: string
+          is_pinned?: boolean
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      feedback_votes: {
+        Row: {
+          created_at: string
+          post_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedback_votes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "feedback_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reader_bookmarks: {
         Row: {
           canonical_url: string
@@ -82,9 +179,72 @@ export type Database = {
         }
         Relationships: []
       }
+      user_picks: {
+        Row: {
+          article_id: string
+          category: string
+          created_at: string
+          published_at: string | null
+          source: string
+          title: string
+          url: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id: string
+          category: string
+          created_at?: string
+          published_at?: string | null
+          source: string
+          title: string
+          url: string
+          user_id: string
+        }
+        Update: {
+          article_id?: string
+          category?: string
+          created_at?: string
+          published_at?: string | null
+          source?: string
+          title?: string
+          url?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      feedback_vote_totals: {
+        Row: {
+          post_id: string | null
+          vote_count: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "feedback_votes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "feedback_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_pick_totals: {
+        Row: {
+          article_id: string | null
+          category: string | null
+          last_picked_at: string | null
+          pick_count: number | null
+          published_at: string | null
+          source: string | null
+          title: string | null
+          url: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never
