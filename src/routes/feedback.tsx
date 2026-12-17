@@ -53,12 +53,12 @@ function FeedbackPage() {
       supabase.from("feedback_vote_totals").select("post_id,vote_count"),
     ]);
     if (postError || totalsError) { setError("Chưa thể tải diễn đàn. Hãy tải lại trang sau ít phút."); setLoading(false); return; }
-    const ids = (rows ?? []).map((p: any) => p.id);
+    const ids = (rows ?? []).map((p) => p.id);
     const [{ data: commentRows }, { data: mine }] = await Promise.all([
       ids.length ? supabase.from("feedback_comments").select("post_id").in("post_id", ids) : Promise.resolve({ data: [] }),
       user && ids.length ? supabase.from("feedback_votes").select("post_id").eq("user_id", user.id).in("post_id", ids) : Promise.resolve({ data: [] }),
     ]);
-    const totalMap = new Map((totals ?? []).map((x: any) => [x.post_id, Number(x.vote_count)]));
+    const totalMap = new Map((totals ?? []).map((x) => [x.post_id, Number(x.vote_count)]));
     const commentMap = new Map<string, number>();
     for (const c of commentRows ?? []) commentMap.set((c).post_id, (commentMap.get((c).post_id) ?? 0) + 1);
     const mineSet = new Set((mine ?? []).map((x: any) => x.post_id));
