@@ -49,18 +49,18 @@ function FeedbackPage() {
   const loadPosts = useCallback(async () => {
     setLoading(true); setError("");
     const [{ data: rows, error: postError }, { data: totals, error: totalsError }] = await Promise.all([
-      supabase.from("feedback_posts" as any).select("id,user_id,title,body,category,status,is_pinned,created_at").limit(100),
-      supabase.from("feedback_vote_totals" as any).select("post_id,vote_count"),
+      supabase.from("feedback_posts").select("id,user_id,title,body,category,status,is_pinned,created_at").limit(100),
+      supabase.from("feedback_vote_totals").select("post_id,vote_count"),
     ]);
     if (postError || totalsError) { setError("Chưa thể tải diễn đàn. Hãy tải lại trang sau ít phút."); setLoading(false); return; }
     const ids = (rows ?? []).map((p: any) => p.id);
     const [{ data: commentRows }, { data: mine }] = await Promise.all([
-      ids.length ? supabase.from("feedback_comments" as any).select("post_id").in("post_id", ids) : Promise.resolve({ data: [] }),
-      user && ids.length ? supabase.from("feedback_votes" as any).select("post_id").eq("user_id", user.id).in("post_id", ids) : Promise.resolve({ data: [] }),
+      ids.length ? supabase.from("feedback_comments").select("post_id").in("post_id", ids) : Promise.resolve({ data: [] }),
+      user && ids.length ? supabase.from("feedback_votes").select("post_id").eq("user_id", user.id).in("post_id", ids) : Promise.resolve({ data: [] }),
     ]);
     const totalMap = new Map((totals ?? []).map((x: any) => [x.post_id, Number(x.vote_count)]));
     const commentMap = new Map<string, number>();
-    for (const c of commentRows ?? []) commentMap.set((c as any).post_id, (commentMap.get((c as any).post_id) ?? 0) + 1);
+    for (const c of commentRows ?? []) commentMap.set((c).post_id, (commentMap.get((c).post_id) ?? 0) + 1);
     const mineSet = new Set((mine ?? []).map((x: any) => x.post_id));
     setPosts((rows ?? []).map((p: any) => ({
       ...p, vote_count: totalMap.get(p.id) ?? 0, comment_count: commentMap.get(p.id) ?? 0, voted: mineSet.has(p.id),
@@ -78,7 +78,7 @@ function FeedbackPage() {
     event.preventDefault();
     if (!user) return;
     setSubmitting(true); setError("");
-    const { error: insertError } = await supabase.from("feedback_posts" as any).insert({ user_id: user.id, title: title.trim(), body: body.trim(), category });
+    const { error: insertError } = await supabase.from("feedback_posts").insert({ user_id: user.id, title: title.trim(), body: body.trim(), category });
     setSubmitting(false);
     if (insertError) { setError(insertError.message.includes("violates check") ? "Tiêu đề cần 8–120 ký tự, nội dung 20–3.000 ký tự." : "Không thể đăng góp ý. Vui lòng thử lại."); return; }
     setTitle(""); setBody(""); setCategory("feature"); setShowComposer(false); await loadPosts();
@@ -88,8 +88,8 @@ function FeedbackPage() {
     if (!user) return;
     setBusy(post.id);
     const result = post.voted
-      ? await supabase.from("feedback_votes" as any).delete().eq("post_id", post.id).eq("user_id", user.id)
-      : await supabase.from("feedback_votes" as any).insert({ post_id: post.id, user_id: user.id });
+      ? await supabase.from("feedback_votes").delete().eq("post_id", post.id).eq("user_id", user.id)
+      : await supabase.from("feedback_votes").insert({ post_id: post.id, user_id: user.id });
     setBusy(null);
     if (result.error) { setError("Không thể ghi nhận bình chọn. Vui lòng thử lại."); return; }
     await loadPosts();
@@ -99,7 +99,7 @@ function FeedbackPage() {
     if (expanded === postId) { setExpanded(null); return; }
     setExpanded(postId);
     if (comments[postId]) return;
-    const { data, error: commentError } = await supabase.from("feedback_comments" as any).select("id,user_id,body,created_at").eq("post_id", postId).order("created_at", { ascending: true });
+    const { data, error: commentError } = await supabase.from("feedback_comments").select("id,user_id,body,created_at").eq("post_id", postId).order("created_at", { ascending: true });
     if (commentError) { setError("Không thể tải bình luận."); return; }
     setComments((old) => ({ ...old, [postId]: (data ?? []) as Comment[] }));
   }
@@ -107,18 +107,18 @@ function FeedbackPage() {
   async function submitComment(postId: string) {
     if (!user || commentDraft.trim().length < 2) return;
     setBusy(postId);
-    const { error: insertError } = await supabase.from("feedback_comments" as any).insert({ post_id: postId, user_id: user.id, body: commentDraft.trim() });
+    const { error: insertError } = await supabase.from("feedback_comments").insert({ post_id: postId, user_id: user.id, body: commentDraft.trim() });
     setBusy(null);
     if (insertError) { setError("Không thể gửi bình luận."); return; }
     setCommentDraft("");
-    const { data } = await supabase.from("feedback_comments" as any).select("id,user_id,body,created_at").eq("post_id", postId).order("created_at", { ascending: true });
+    const { data } = await supabase.from("feedback_comments").select("id,user_id,body,created_at").eq("post_id", postId).order("created_at", { ascending: true });
     setComments((old) => ({ ...old, [postId]: (data ?? []) as Comment[] }));
     await loadPosts();
   }
 
   async function moderate(postId: string, patch: { status?: Status; is_pinned?: boolean }) {
     if (!isAdmin) return;
-    const { error: updateError } = await supabase.from("feedback_posts" as any).update({ ...patch, updated_at: new Date().toISOString() }).eq("id", postId);
+    const { error: updateError } = await supabase.from("feedback_posts").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", postId);
     if (updateError) { setError("Không thể cập nhật trạng thái."); return; }
     await loadPosts();
   }
