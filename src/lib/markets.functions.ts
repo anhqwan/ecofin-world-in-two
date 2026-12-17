@@ -44,7 +44,7 @@ const instruments: Instrument[] = [
   { id: "ethereum", label: "Ethereum", symbol: "ETH-USD", unit: "USD", category: "Crypto" },
   { id: "solana", label: "Solana", symbol: "SOL-USD", unit: "USD", category: "Crypto" },
   { id: "us10y", label: "US 10Y Treasury", symbol: "^TNX", unit: "%", category: "Bonds" },
-  { id: "us2y", label: "US 2Y Treasury", symbol: "^IRX", unit: "%", category: "Bonds" },
+  { id: "us13w", label: "US 13-Week Treasury Bill", symbol: "^IRX", unit: "%", category: "Bonds" },
 ];
 
 let cache: { expiresAt: number; quotes: MarketQuote[] } | null = null;
