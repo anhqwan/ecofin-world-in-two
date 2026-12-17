@@ -16,13 +16,13 @@ export function UserPickPanel({ candidates }: { candidates: NewsItem[] }) {
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
-    const { data, error: loadError } = await supabase.from("user_pick_totals" as any)
+    const { data, error: loadError } = await supabase.from("user_pick_totals")
       .select("article_id,title,url,source,category,published_at,pick_count")
       .order("pick_count", { ascending: false }).order("published_at", { ascending: false }).limit(5);
     if (loadError) { setError("Chưa tải được User's Pick."); return; }
     setTotals((data ?? []) as PickTotal[]);
     if (user) {
-      const { data: own, error: ownError } = await supabase.from("user_picks" as any).select("article_id").eq("user_id", user.id);
+      const { data: own, error: ownError } = await supabase.from("user_picks").select("article_id").eq("user_id", user.id);
       if (!ownError) setMine(new Set((own ?? []).map((row: any) => row.article_id)));
     } else setMine(new Set());
   }, [user]);
@@ -38,8 +38,8 @@ export function UserPickPanel({ candidates }: { candidates: NewsItem[] }) {
     if (!user) { window.location.assign("/auth"); return; }
     setBusy(item.id); setError("");
     const result = mine.has(item.id)
-      ? await supabase.from("user_picks" as any).delete().eq("user_id", user.id).eq("article_id", item.id)
-      : await supabase.from("user_picks" as any).insert({
+      ? await supabase.from("user_picks").delete().eq("user_id", user.id).eq("article_id", item.id)
+      : await supabase.from("user_picks").insert({
           user_id: user.id, article_id: item.id, title: item.title, url: item.url,
           source: item.source, category: item.category, published_at: item.publishedAt,
         });
@@ -51,7 +51,7 @@ export function UserPickPanel({ candidates }: { candidates: NewsItem[] }) {
   async function removeArchivedPick(articleId: string) {
     if (!user) return;
     setBusy(articleId); setError("");
-    const { error: removeError } = await supabase.from("user_picks" as any).delete().eq("user_id", user.id).eq("article_id", articleId);
+    const { error: removeError } = await supabase.from("user_picks").delete().eq("user_id", user.id).eq("article_id", articleId);
     setBusy(null);
     if (removeError) { setError("Không thể bỏ lựa chọn. Thử lại nhé."); return; }
     await load();
