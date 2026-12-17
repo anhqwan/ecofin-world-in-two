@@ -61,8 +61,8 @@ function FeedbackPage() {
     const totalMap = new Map((totals ?? []).map((x) => [x.post_id, Number(x.vote_count)]));
     const commentMap = new Map<string, number>();
     for (const c of commentRows ?? []) commentMap.set((c).post_id, (commentMap.get((c).post_id) ?? 0) + 1);
-    const mineSet = new Set((mine ?? []).map((x: any) => x.post_id));
-    setPosts((rows ?? []).map((p: any) => ({
+    const mineSet = new Set((mine ?? []).map((x) => x.post_id));
+    setPosts((rows ?? []).map((p) => ({
       ...p, vote_count: totalMap.get(p.id) ?? 0, comment_count: commentMap.get(p.id) ?? 0, voted: mineSet.has(p.id),
     })));
     setLoading(false);
