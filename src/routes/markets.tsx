@@ -21,7 +21,7 @@ function MarketsPage() {
     enabled: lookupTerm.trim().length > 0,
     staleTime: 60000,
   });
-  const quotes = query.data ?? [];
+  const quotes = useMemo(() => query.data ?? [], [query.data]);
   const filtered = useMemo(() => quotes.filter((quote) => {
     const matchesCategory = activeCategory === "All" || quote.category === activeCategory;
     const term = search.trim().toLocaleLowerCase();
