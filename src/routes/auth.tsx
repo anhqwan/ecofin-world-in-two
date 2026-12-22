@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Mail, LogOut, Bookmark, Sparkles } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -36,6 +36,16 @@ function ReaderAccount() {
   const { t } = useLang();
   const { user, ready, authError, signOut } = useReader();
   const pending = usePendingBookmark(user?.id, ready && !authError);
+
+  useEffect(() => {
+    if (!ready || !user) return;
+    const returnTo = window.sessionStorage.getItem("ecofin_auth_return_to");
+    if (!returnTo) return;
+    window.sessionStorage.removeItem("ecofin_auth_return_to");
+    if (returnTo.startsWith("/") && !returnTo.startsWith("//")) {
+      window.location.replace(returnTo);
+    }
+  }, [ready, user]);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
