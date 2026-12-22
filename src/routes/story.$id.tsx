@@ -2,6 +2,7 @@ import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { StoryImage, StoryLink, StoryMeta, StoryRow } from "@/components/news/Story";
+import { UserPickButton } from "@/components/news/UserPickButton";
 import { useImageDimensions } from "@/components/news/useImageDimensions";
 import { dedupeImages } from "@/lib/imageDedupe";
 import { useLang } from "@/lib/i18n/context";
@@ -207,6 +208,7 @@ function Story() {
         ) : (
           <p className="meta mt-10">{t.story.noExcerpt(item.source)}</p>
         )}
+        <UserPickButton item={item} />
         <a
           href={item.url}
           target="_blank"
