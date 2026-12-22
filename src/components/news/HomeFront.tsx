@@ -13,6 +13,7 @@ import {
   imageMeetsSlot,
 } from "@/lib/imageQuality";
 import { useImageDimensions } from "./useImageDimensions";
+import { UserPickPanel } from "./UserPickPanel";
 import { Freshness } from "./Freshness";
 import { EmptyNews } from "./NewsFront";
 import {
@@ -189,6 +190,8 @@ export function HomeFront({ items: raw, meta }: { items: NewsItem[]; meta: NewsM
               </div>
             </section>
           )}
+
+          <UserPickPanel candidates={rankedTop} />
 
           {/* VIETNAM (mosaic) + ECONOMY (text-led policy desk) */}
           {(vietnamStories.length > 0 || economyStories.length > 0) && (

@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Search, X, MessageSquare } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n/context";
 import { formatLongDay } from "@/lib/i18n/format";
@@ -108,6 +108,7 @@ export function Header() {
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
+            <a href="/feedback" className={navCls}>Cộng đồng</a>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -158,6 +159,7 @@ export function Header() {
             </Link>
             <span aria-hidden className="eco-nav-separator">•</span>
             <Link to="/for-you" className={navCls} activeProps={activeCls}>Dành cho bạn</Link>
+            <a href="/feedback" className={navCls}>Cộng đồng</a>
             {CATEGORIES.map((c) => (
               <Link
                 key={c.id}
@@ -244,11 +246,15 @@ export function Header() {
                 >
                   {t.nav.sourcesMethod}
                 </Link>
+                <a href="/feedback" className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-slate hover:text-cobalt">Cộng đồng & góp ý</a>
               </div>
             </nav>
           </div>
         </div>
       )}
+      <a href="/feedback" aria-label="Gửi góp ý cho EcoFin" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 border border-[#8C2638]/25 bg-[#FFF1E6]/95 px-4 py-3 text-[11px] font-bold uppercase tracking-[.14em] text-[#8C2638] shadow-[0_8px_28px_rgba(28,28,28,.14)] backdrop-blur transition hover:bg-[#8C2638] hover:text-white">
+        <MessageSquare className="h-4 w-4" /> Feedback
+      </a>
     </>
   );
 }
@@ -276,6 +282,7 @@ export function Footer() {
               <Link to="/sources" className="text-ink hover:text-cobalt">
                 {t.nav.sourcesMethod}
               </Link>
+              <a href="/feedback" className="text-ink hover:text-cobalt">Cộng đồng</a>
             </nav>
           </div>
         </div>
