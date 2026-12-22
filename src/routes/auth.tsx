@@ -39,9 +39,9 @@ function ReaderAccount() {
 
   useEffect(() => {
     if (!ready || !user) return;
-    const returnTo = window.sessionStorage.getItem("ecofin_auth_return_to");
+    const returnTo = window.localStorage.getItem("ecofin_auth_return_to");
     if (!returnTo) return;
-    window.sessionStorage.removeItem("ecofin_auth_return_to");
+    window.localStorage.removeItem("ecofin_auth_return_to");
     if (returnTo.startsWith("/") && !returnTo.startsWith("//")) {
       window.location.replace(returnTo);
     }

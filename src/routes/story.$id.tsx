@@ -2,7 +2,6 @@ import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { StoryImage, StoryLink, StoryMeta, StoryRow } from "@/components/news/Story";
-import { UserPickButton } from "@/components/news/UserPickButton";
 import { useImageDimensions } from "@/components/news/useImageDimensions";
 import { dedupeImages } from "@/lib/imageDedupe";
 import { useLang } from "@/lib/i18n/context";
@@ -160,7 +159,6 @@ function Story() {
           <span>{t.story.originalLang(origLang)}</span>
         </div>
       </header>
-      <UserPickButton item={item} />
       {item.image && (
         <figure className="mx-auto mt-8 max-w-[1000px] sm:mt-10">
           <StoryImage

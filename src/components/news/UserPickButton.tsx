@@ -50,7 +50,7 @@ export function UserPickButton({ item }: { item: NewsItem }) {
 
   async function togglePick() {
     if (!user) {
-      window.sessionStorage.setItem(
+      window.localStorage.setItem(
         "ecofin_auth_return_to",
         window.location.pathname + window.location.search,
       );
